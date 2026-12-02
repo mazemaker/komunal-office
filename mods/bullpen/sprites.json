@@ -1,0 +1,5299 @@
+{
+ "crop": [
+  30,
+  140,
+  1190,
+  960
+ ],
+ "scale": 4,
+ "groups": {
+  "desk": {
+   "slots": [
+    {
+     "id": "w1:p1",
+     "sx": 0.5103,
+     "sy": 0.21,
+     "scale": 1
+    },
+    {
+     "id": "w1:p2",
+     "sx": 0.5515,
+     "sy": 0.2412,
+     "scale": 1.0148
+    },
+    {
+     "id": "w1:p3",
+     "sx": 0.5948,
+     "sy": 0.2738,
+     "scale": 1.0299
+    },
+    {
+     "id": "w2:p1",
+     "sx": 0.3966,
+     "sy": 0.2826,
+     "scale": 1.0339
+    },
+    {
+     "id": "w1:p4",
+     "sx": 0.6403,
+     "sy": 0.3082,
+     "scale": 1.0452
+    },
+    {
+     "id": "w2:p2",
+     "sx": 0.4373,
+     "sy": 0.3175,
+     "scale": 1.0492
+    },
+    {
+     "id": "w3:p1",
+     "sx": 0.5233,
+     "sy": 0.3911,
+     "scale": 1.0798
+    },
+    {
+     "id": "w3:p2",
+     "sx": 0.5709,
+     "sy": 0.4319,
+     "scale": 1.0956
+    },
+    {
+     "id": "w3:p3",
+     "sx": 0.6213,
+     "sy": 0.475,
+     "scale": 1.1114
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "working": [
+      {
+       "file": "sprites/desk-nova-working-0.png",
+       "w": 126,
+       "h": 198,
+       "ax": 60.6,
+       "ay": 163.8
+      },
+      {
+       "file": "sprites/desk-nova-working-1.png",
+       "w": 122,
+       "h": 197,
+       "ax": 60.6,
+       "ay": 162.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-nova-done-0.png",
+       "w": 124,
+       "h": 199,
+       "ax": 64.6,
+       "ay": 164.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-nova-idle-0.png",
+       "w": 124,
+       "h": 200,
+       "ax": 64.6,
+       "ay": 165.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-nova-blocked-0.png",
+       "w": 126,
+       "h": 200,
+       "ax": 66.6,
+       "ay": 173.8
+      },
+      {
+       "file": "sprites/desk-nova-blocked-1.png",
+       "w": 140,
+       "h": 201,
+       "ax": 80.6,
+       "ay": 173.8
+      }
+     ]
+    },
+    "moss": {
+     "working": [
+      {
+       "file": "sprites/desk-moss-working-0.png",
+       "w": 114,
+       "h": 202,
+       "ax": 51.6,
+       "ay": 167.8
+      },
+      {
+       "file": "sprites/desk-moss-working-1.png",
+       "w": 112,
+       "h": 202,
+       "ax": 50.6,
+       "ay": 167.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-moss-done-0.png",
+       "w": 113,
+       "h": 201,
+       "ax": 53.6,
+       "ay": 166.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-moss-idle-0.png",
+       "w": 113,
+       "h": 201,
+       "ax": 53.6,
+       "ay": 166.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-moss-blocked-0.png",
+       "w": 123,
+       "h": 200,
+       "ax": 63.6,
+       "ay": 173.8
+      },
+      {
+       "file": "sprites/desk-moss-blocked-1.png",
+       "w": 137,
+       "h": 200,
+       "ax": 77.6,
+       "ay": 172.8
+      }
+     ]
+    },
+    "pixel": {
+     "working": [
+      {
+       "file": "sprites/desk-pixel-working-0.png",
+       "w": 126,
+       "h": 198,
+       "ax": 60.6,
+       "ay": 163.8
+      },
+      {
+       "file": "sprites/desk-pixel-working-1.png",
+       "w": 122,
+       "h": 197,
+       "ax": 60.6,
+       "ay": 162.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-pixel-done-0.png",
+       "w": 124,
+       "h": 199,
+       "ax": 64.6,
+       "ay": 164.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-pixel-idle-0.png",
+       "w": 124,
+       "h": 200,
+       "ax": 64.6,
+       "ay": 165.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-pixel-blocked-0.png",
+       "w": 126,
+       "h": 200,
+       "ax": 66.6,
+       "ay": 173.8
+      },
+      {
+       "file": "sprites/desk-pixel-blocked-1.png",
+       "w": 140,
+       "h": 201,
+       "ax": 80.6,
+       "ay": 173.8
+      }
+     ]
+    },
+    "rivet": {
+     "working": [
+      {
+       "file": "sprites/desk-rivet-working-0.png",
+       "w": 117,
+       "h": 214,
+       "ax": 51.6,
+       "ay": 179.8
+      },
+      {
+       "file": "sprites/desk-rivet-working-1.png",
+       "w": 112,
+       "h": 214,
+       "ax": 50.6,
+       "ay": 179.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-rivet-done-0.png",
+       "w": 113,
+       "h": 213,
+       "ax": 53.6,
+       "ay": 178.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-rivet-idle-0.png",
+       "w": 113,
+       "h": 213,
+       "ax": 53.6,
+       "ay": 178.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-rivet-blocked-0.png",
+       "w": 126,
+       "h": 211,
+       "ax": 66.6,
+       "ay": 184.8
+      },
+      {
+       "file": "sprites/desk-rivet-blocked-1.png",
+       "w": 140,
+       "h": 212,
+       "ax": 80.6,
+       "ay": 184.8
+      }
+     ]
+    },
+    "juno": {
+     "working": [
+      {
+       "file": "sprites/desk-juno-working-0.png",
+       "w": 125,
+       "h": 202,
+       "ax": 59.6,
+       "ay": 167.8
+      },
+      {
+       "file": "sprites/desk-juno-working-1.png",
+       "w": 121,
+       "h": 201,
+       "ax": 59.6,
+       "ay": 166.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-juno-done-0.png",
+       "w": 122,
+       "h": 203,
+       "ax": 62.6,
+       "ay": 168.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-juno-idle-0.png",
+       "w": 122,
+       "h": 203,
+       "ax": 62.6,
+       "ay": 168.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-juno-blocked-0.png",
+       "w": 126,
+       "h": 204,
+       "ax": 66.6,
+       "ay": 177.8
+      },
+      {
+       "file": "sprites/desk-juno-blocked-1.png",
+       "w": 140,
+       "h": 204,
+       "ax": 80.6,
+       "ay": 176.8
+      }
+     ]
+    },
+    "koda": {
+     "working": [
+      {
+       "file": "sprites/desk-koda-working-0.png",
+       "w": 126,
+       "h": 220,
+       "ax": 60.6,
+       "ay": 185.8
+      },
+      {
+       "file": "sprites/desk-koda-working-1.png",
+       "w": 122,
+       "h": 220,
+       "ax": 60.6,
+       "ay": 185.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-koda-done-0.png",
+       "w": 124,
+       "h": 219,
+       "ax": 64.6,
+       "ay": 184.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-koda-idle-0.png",
+       "w": 124,
+       "h": 219,
+       "ax": 64.6,
+       "ay": 184.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-koda-blocked-0.png",
+       "w": 126,
+       "h": 217,
+       "ax": 66.6,
+       "ay": 190.8
+      },
+      {
+       "file": "sprites/desk-koda-blocked-1.png",
+       "w": 140,
+       "h": 218,
+       "ax": 80.6,
+       "ay": 190.8
+      }
+     ]
+    },
+    "luma": {
+     "working": [
+      {
+       "file": "sprites/desk-luma-working-0.png",
+       "w": 148,
+       "h": 198,
+       "ax": 82.6,
+       "ay": 163.8
+      },
+      {
+       "file": "sprites/desk-luma-working-1.png",
+       "w": 143,
+       "h": 197,
+       "ax": 81.6,
+       "ay": 162.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-luma-done-0.png",
+       "w": 145,
+       "h": 199,
+       "ax": 85.6,
+       "ay": 164.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-luma-idle-0.png",
+       "w": 145,
+       "h": 200,
+       "ax": 85.6,
+       "ay": 165.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-luma-blocked-0.png",
+       "w": 146,
+       "h": 200,
+       "ax": 86.6,
+       "ay": 173.8
+      },
+      {
+       "file": "sprites/desk-luma-blocked-1.png",
+       "w": 147,
+       "h": 201,
+       "ax": 87.6,
+       "ay": 173.8
+      }
+     ]
+    },
+    "ember": {
+     "working": [
+      {
+       "file": "sprites/desk-ember-working-0.png",
+       "w": 126,
+       "h": 198,
+       "ax": 60.6,
+       "ay": 163.8
+      },
+      {
+       "file": "sprites/desk-ember-working-1.png",
+       "w": 122,
+       "h": 197,
+       "ax": 60.6,
+       "ay": 162.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-ember-done-0.png",
+       "w": 124,
+       "h": 199,
+       "ax": 64.6,
+       "ay": 164.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-ember-idle-0.png",
+       "w": 124,
+       "h": 200,
+       "ax": 64.6,
+       "ay": 165.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-ember-blocked-0.png",
+       "w": 126,
+       "h": 200,
+       "ax": 66.6,
+       "ay": 173.8
+      },
+      {
+       "file": "sprites/desk-ember-blocked-1.png",
+       "w": 140,
+       "h": 201,
+       "ax": 80.6,
+       "ay": 173.8
+      }
+     ]
+    },
+    "milo": {
+     "working": [
+      {
+       "file": "sprites/desk-milo-working-0.png",
+       "w": 132,
+       "h": 247,
+       "ax": 66.6,
+       "ay": 212.8
+      },
+      {
+       "file": "sprites/desk-milo-working-1.png",
+       "w": 128,
+       "h": 247,
+       "ax": 66.6,
+       "ay": 212.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-milo-done-0.png",
+       "w": 132,
+       "h": 245,
+       "ax": 72.6,
+       "ay": 210.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-milo-idle-0.png",
+       "w": 132,
+       "h": 245,
+       "ax": 72.6,
+       "ay": 210.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-milo-blocked-0.png",
+       "w": 134,
+       "h": 243,
+       "ax": 74.6,
+       "ay": 216.8
+      },
+      {
+       "file": "sprites/desk-milo-blocked-1.png",
+       "w": 140,
+       "h": 243,
+       "ax": 80.6,
+       "ay": 215.8
+      }
+     ]
+    },
+    "echo": {
+     "working": [
+      {
+       "file": "sprites/desk-echo-working-0.png",
+       "w": 130,
+       "h": 201,
+       "ax": 64.6,
+       "ay": 166.8
+      },
+      {
+       "file": "sprites/desk-echo-working-1.png",
+       "w": 126,
+       "h": 200,
+       "ax": 64.6,
+       "ay": 165.8
+      }
+     ],
+     "done": [
+      {
+       "file": "sprites/desk-echo-done-0.png",
+       "w": 128,
+       "h": 202,
+       "ax": 68.6,
+       "ay": 167.8
+      }
+     ],
+     "idle": [
+      {
+       "file": "sprites/desk-echo-idle-0.png",
+       "w": 128,
+       "h": 203,
+       "ax": 68.6,
+       "ay": 168.8
+      }
+     ],
+     "blocked": [
+      {
+       "file": "sprites/desk-echo-blocked-0.png",
+       "w": 129,
+       "h": 204,
+       "ax": 69.6,
+       "ay": 177.8
+      },
+      {
+       "file": "sprites/desk-echo-blocked-1.png",
+       "w": 140,
+       "h": 204,
+       "ax": 80.6,
+       "ay": 176.8
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/desk-fx-ring.png",
+     "w": 120,
+     "h": 60,
+     "ax": 60.6,
+     "ay": 33.8,
+     "cx": 60.3,
+     "cy": 29.4
+    },
+    "beam": {
+     "file": "sprites/desk-fx-beam.png",
+     "w": 87,
+     "h": 217,
+     "ax": 50.6,
+     "ay": 201.8,
+     "cx": 50.3,
+     "cy": 197.4
+    }
+   }
+  },
+  "queue": {
+   "slots": [
+    {
+     "id": "q-0",
+     "sx": 0.4661,
+     "sy": 0.8222,
+     "scale": 1
+    },
+    {
+     "id": "q-1",
+     "sx": 0.4898,
+     "sy": 0.8053,
+     "scale": 0.9973
+    },
+    {
+     "id": "q-2",
+     "sx": 0.5081,
+     "sy": 0.7833,
+     "scale": 0.9936
+    },
+    {
+     "id": "q-3",
+     "sx": 0.531,
+     "sy": 0.7671,
+     "scale": 0.9907
+    },
+    {
+     "id": "q-4",
+     "sx": 0.5484,
+     "sy": 0.7459,
+     "scale": 0.9869
+    },
+    {
+     "id": "q-5",
+     "sx": 0.5705,
+     "sy": 0.7304,
+     "scale": 0.9839
+    },
+    {
+     "id": "q-6",
+     "sx": 0.5872,
+     "sy": 0.7101,
+     "scale": 0.9799
+    },
+    {
+     "id": "q-7",
+     "sx": 0.6085,
+     "sy": 0.6952,
+     "scale": 0.9768
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "blocked": [
+      {
+       "file": "sprites/queue-nova-blocked-0.png",
+       "w": 171,
+       "h": 314,
+       "ax": 101.6,
+       "ay": 279.7
+      },
+      {
+       "file": "sprites/queue-nova-blocked-1.png",
+       "w": 194,
+       "h": 314,
+       "ax": 102.6,
+       "ay": 278.7
+      }
+     ]
+    },
+    "moss": {
+     "blocked": [
+      {
+       "file": "sprites/queue-moss-blocked-0.png",
+       "w": 153,
+       "h": 308,
+       "ax": 87.6,
+       "ay": 273.7
+      },
+      {
+       "file": "sprites/queue-moss-blocked-1.png",
+       "w": 176,
+       "h": 308,
+       "ax": 88.6,
+       "ay": 272.7
+      }
+     ]
+    },
+    "pixel": {
+     "blocked": [
+      {
+       "file": "sprites/queue-pixel-blocked-0.png",
+       "w": 166,
+       "h": 314,
+       "ax": 96.6,
+       "ay": 279.7
+      },
+      {
+       "file": "sprites/queue-pixel-blocked-1.png",
+       "w": 188,
+       "h": 314,
+       "ax": 96.6,
+       "ay": 278.7
+      }
+     ]
+    },
+    "rivet": {
+     "blocked": [
+      {
+       "file": "sprites/queue-rivet-blocked-0.png",
+       "w": 157,
+       "h": 300,
+       "ax": 87.6,
+       "ay": 265.7
+      },
+      {
+       "file": "sprites/queue-rivet-blocked-1.png",
+       "w": 180,
+       "h": 301,
+       "ax": 88.6,
+       "ay": 265.7
+      }
+     ]
+    },
+    "juno": {
+     "blocked": [
+      {
+       "file": "sprites/queue-juno-blocked-0.png",
+       "w": 170,
+       "h": 319,
+       "ax": 100.6,
+       "ay": 284.7
+      },
+      {
+       "file": "sprites/queue-juno-blocked-1.png",
+       "w": 191,
+       "h": 319,
+       "ax": 99.6,
+       "ay": 283.7
+      }
+     ]
+    },
+    "koda": {
+     "blocked": [
+      {
+       "file": "sprites/queue-koda-blocked-0.png",
+       "w": 166,
+       "h": 327,
+       "ax": 96.6,
+       "ay": 292.7
+      },
+      {
+       "file": "sprites/queue-koda-blocked-1.png",
+       "w": 188,
+       "h": 327,
+       "ax": 96.6,
+       "ay": 291.7
+      }
+     ]
+    },
+    "luma": {
+     "blocked": [
+      {
+       "file": "sprites/queue-luma-blocked-0.png",
+       "w": 191,
+       "h": 314,
+       "ax": 96.6,
+       "ay": 279.7
+      },
+      {
+       "file": "sprites/queue-luma-blocked-1.png",
+       "w": 191,
+       "h": 314,
+       "ax": 96.6,
+       "ay": 278.7
+      }
+     ]
+    },
+    "ember": {
+     "blocked": [
+      {
+       "file": "sprites/queue-ember-blocked-0.png",
+       "w": 168,
+       "h": 314,
+       "ax": 98.6,
+       "ay": 279.7
+      },
+      {
+       "file": "sprites/queue-ember-blocked-1.png",
+       "w": 190,
+       "h": 314,
+       "ax": 98.6,
+       "ay": 278.7
+      }
+     ]
+    },
+    "milo": {
+     "blocked": [
+      {
+       "file": "sprites/queue-milo-blocked-0.png",
+       "w": 186,
+       "h": 355,
+       "ax": 115.6,
+       "ay": 320.7
+      },
+      {
+       "file": "sprites/queue-milo-blocked-1.png",
+       "w": 208,
+       "h": 356,
+       "ax": 116.6,
+       "ay": 320.7
+      }
+     ]
+    },
+    "echo": {
+     "blocked": [
+      {
+       "file": "sprites/queue-echo-blocked-0.png",
+       "w": 174,
+       "h": 320,
+       "ax": 104.6,
+       "ay": 285.7
+      },
+      {
+       "file": "sprites/queue-echo-blocked-1.png",
+       "w": 197,
+       "h": 319,
+       "ax": 105.6,
+       "ay": 283.7
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/queue-fx-ring.png",
+     "w": 172,
+     "h": 125,
+     "ax": 86.6,
+     "ay": 65.7,
+     "cx": 86.2,
+     "cy": 61.8
+    },
+    "beam": {
+     "file": "sprites/queue-fx-beam.png",
+     "w": 130,
+     "h": 290,
+     "ax": 77.6,
+     "ay": 254.7,
+     "cx": 77.2,
+     "cy": 250.8
+    }
+   }
+  },
+  "sofa": {
+   "slots": [
+    {
+     "id": "sofa-0",
+     "sx": 0.2364,
+     "sy": 0.3523,
+     "scale": 1
+    },
+    {
+     "id": "sofa-1",
+     "sx": 0.2512,
+     "sy": 0.3671,
+     "scale": 1.0057
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/sofa-nova-idle-0.png",
+       "w": 128,
+       "h": 244,
+       "ax": 86,
+       "ay": 179.5
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/sofa-moss-idle-0.png",
+       "w": 112,
+       "h": 245,
+       "ax": 77,
+       "ay": 180.5
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/sofa-pixel-idle-0.png",
+       "w": 124,
+       "h": 244,
+       "ax": 82,
+       "ay": 179.5
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/sofa-rivet-idle-0.png",
+       "w": 113,
+       "h": 242,
+       "ax": 76,
+       "ay": 177.5
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/sofa-juno-idle-0.png",
+       "w": 131,
+       "h": 248,
+       "ax": 90,
+       "ay": 183.5
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/sofa-koda-idle-0.png",
+       "w": 124,
+       "h": 261,
+       "ax": 82,
+       "ay": 196.5
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/sofa-luma-idle-0.png",
+       "w": 143,
+       "h": 244,
+       "ax": 82,
+       "ay": 179.5
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/sofa-ember-idle-0.png",
+       "w": 125,
+       "h": 244,
+       "ax": 83,
+       "ay": 179.5
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/sofa-milo-idle-0.png",
+       "w": 139,
+       "h": 285,
+       "ax": 98,
+       "ay": 220.5
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/sofa-echo-idle-0.png",
+       "w": 136,
+       "h": 248,
+       "ax": 88,
+       "ay": 183.5
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/sofa-fx-ring.png",
+     "w": 134,
+     "h": 73,
+     "ax": 68,
+     "ay": 40.5,
+     "cx": 67.1,
+     "cy": 35.9
+    },
+    "beam": {
+     "file": "sprites/sofa-fx-beam.png",
+     "w": 121,
+     "h": 236,
+     "ax": 80,
+     "ay": 217.5,
+     "cx": 79.1,
+     "cy": 212.9
+    }
+   }
+  },
+  "armchair": {
+   "slots": [
+    {
+     "id": "armchair",
+     "sx": 0.2115,
+     "sy": 0.4361,
+     "scale": 1
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/armchair-nova-idle-0.png",
+       "w": 129,
+       "h": 233,
+       "ax": 90.2,
+       "ay": 182.4
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/armchair-moss-idle-0.png",
+       "w": 120,
+       "h": 239,
+       "ax": 88.2,
+       "ay": 188.4
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/armchair-pixel-idle-0.png",
+       "w": 129,
+       "h": 233,
+       "ax": 90.2,
+       "ay": 182.4
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/armchair-rivet-idle-0.png",
+       "w": 123,
+       "h": 229,
+       "ax": 90.2,
+       "ay": 178.4
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/armchair-juno-idle-0.png",
+       "w": 139,
+       "h": 237,
+       "ax": 102.2,
+       "ay": 186.4
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/armchair-koda-idle-0.png",
+       "w": 129,
+       "h": 252,
+       "ax": 90.2,
+       "ay": 201.4
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/armchair-luma-idle-0.png",
+       "w": 129,
+       "h": 233,
+       "ax": 90.2,
+       "ay": 182.4
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/armchair-ember-idle-0.png",
+       "w": 129,
+       "h": 233,
+       "ax": 90.2,
+       "ay": 182.4
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/armchair-milo-idle-0.png",
+       "w": 131,
+       "h": 270,
+       "ax": 97.2,
+       "ay": 219.4
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/armchair-echo-idle-0.png",
+       "w": 134,
+       "h": 237,
+       "ax": 90.2,
+       "ay": 186.4
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/armchair-fx-ring.png",
+     "w": 142,
+     "h": 82,
+     "ax": 72.2,
+     "ay": 45.4,
+     "cx": 71.2,
+     "cy": 40.6
+    },
+    "beam": {
+     "file": "sprites/armchair-fx-beam.png",
+     "w": 130,
+     "h": 247,
+     "ax": 87.2,
+     "ay": 226.4,
+     "cx": 86.2,
+     "cy": 221.6
+    }
+   }
+  },
+  "game": {
+   "slots": [
+    {
+     "id": "game-0",
+     "sx": 0.4545,
+     "sy": 0.6623,
+     "scale": 1
+    },
+    {
+     "id": "game-1",
+     "sx": 0.4337,
+     "sy": 0.6798,
+     "scale": 1.0039
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/game-nova-idle-0.png",
+       "w": 166,
+       "h": 249,
+       "ax": 106,
+       "ay": 207.4
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/game-moss-idle-0.png",
+       "w": 156,
+       "h": 246,
+       "ax": 101,
+       "ay": 204.4
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/game-pixel-idle-0.png",
+       "w": 166,
+       "h": 249,
+       "ax": 106,
+       "ay": 207.4
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/game-rivet-idle-0.png",
+       "w": 166,
+       "h": 239,
+       "ax": 106,
+       "ay": 197.4
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/game-juno-idle-0.png",
+       "w": 166,
+       "h": 253,
+       "ax": 106,
+       "ay": 211.4
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/game-koda-idle-0.png",
+       "w": 166,
+       "h": 265,
+       "ax": 106,
+       "ay": 223.4
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/game-luma-idle-0.png",
+       "w": 166,
+       "h": 249,
+       "ax": 106,
+       "ay": 207.4
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/game-ember-idle-0.png",
+       "w": 166,
+       "h": 249,
+       "ax": 106,
+       "ay": 207.4
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/game-milo-idle-0.png",
+       "w": 174,
+       "h": 286,
+       "ax": 107,
+       "ay": 244.4
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/game-echo-idle-0.png",
+       "w": 173,
+       "h": 253,
+       "ax": 106,
+       "ay": 211.4
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/game-fx-ring.png",
+     "w": 160,
+     "h": 106,
+     "ax": 81,
+     "ay": 57.4,
+     "cx": 80.4,
+     "cy": 52.3
+    },
+    "beam": {
+     "file": "sprites/game-fx-beam.png",
+     "w": 122,
+     "h": 275,
+     "ax": 73,
+     "ay": 246.4,
+     "cx": 72.4,
+     "cy": 241.3
+    }
+   }
+  },
+  "meetN": {
+   "slots": [
+    {
+     "id": "mt-0--1",
+     "sx": 0.3205,
+     "sy": 0.4859,
+     "scale": 1
+    },
+    {
+     "id": "mt-1--1",
+     "sx": 0.3396,
+     "sy": 0.5056,
+     "scale": 1.0061
+    },
+    {
+     "id": "mt-2--1",
+     "sx": 0.3591,
+     "sy": 0.5259,
+     "scale": 1.0123
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/meetN-nova-idle-0.png",
+       "w": 140,
+       "h": 264,
+       "ax": 90.1,
+       "ay": 191.8
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/meetN-moss-idle-0.png",
+       "w": 122,
+       "h": 261,
+       "ax": 80.1,
+       "ay": 188.8
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/meetN-pixel-idle-0.png",
+       "w": 136,
+       "h": 264,
+       "ax": 86.1,
+       "ay": 191.8
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/meetN-rivet-idle-0.png",
+       "w": 122,
+       "h": 257,
+       "ax": 80.1,
+       "ay": 184.8
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/meetN-juno-idle-0.png",
+       "w": 139,
+       "h": 268,
+       "ax": 90.1,
+       "ay": 195.8
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/meetN-koda-idle-0.png",
+       "w": 136,
+       "h": 277,
+       "ax": 86.1,
+       "ay": 204.8
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/meetN-luma-idle-0.png",
+       "w": 159,
+       "h": 264,
+       "ax": 86.1,
+       "ay": 191.8
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/meetN-ember-idle-0.png",
+       "w": 136,
+       "h": 264,
+       "ax": 86.1,
+       "ay": 191.8
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/meetN-milo-idle-0.png",
+       "w": 155,
+       "h": 302,
+       "ax": 104.1,
+       "ay": 229.8
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/meetN-echo-idle-0.png",
+       "w": 150,
+       "h": 269,
+       "ax": 93.1,
+       "ay": 196.8
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/meetN-fx-ring.png",
+     "w": 146,
+     "h": 87,
+     "ax": 74.1,
+     "ay": 47.8,
+     "cx": 73.3,
+     "cy": 42.9
+    },
+    "beam": {
+     "file": "sprites/meetN-fx-beam.png",
+     "w": 123,
+     "h": 253,
+     "ax": 79.1,
+     "ay": 230.8,
+     "cx": 78.3,
+     "cy": 225.9
+    }
+   }
+  },
+  "meetS": {
+   "slots": [
+    {
+     "id": "mt-0-1",
+     "sx": 0.2642,
+     "sy": 0.5259,
+     "scale": 1
+    },
+    {
+     "id": "mt-1-1",
+     "sx": 0.283,
+     "sy": 0.5467,
+     "scale": 1.006
+    },
+    {
+     "id": "mt-2-1",
+     "sx": 0.3023,
+     "sy": 0.568,
+     "scale": 1.012
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/meetS-nova-idle-0.png",
+       "w": 177,
+       "h": 235,
+       "ax": 97.8,
+       "ay": 194.9
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/meetS-moss-idle-0.png",
+       "w": 164,
+       "h": 232,
+       "ax": 84.8,
+       "ay": 191.9
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/meetS-pixel-idle-0.png",
+       "w": 177,
+       "h": 235,
+       "ax": 97.8,
+       "ay": 194.9
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/meetS-rivet-idle-0.png",
+       "w": 164,
+       "h": 245,
+       "ax": 84.8,
+       "ay": 204.9
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/meetS-juno-idle-0.png",
+       "w": 174,
+       "h": 239,
+       "ax": 94.8,
+       "ay": 198.9
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/meetS-koda-idle-0.png",
+       "w": 177,
+       "h": 252,
+       "ax": 97.8,
+       "ay": 211.9
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/meetS-luma-idle-0.png",
+       "w": 201,
+       "h": 235,
+       "ax": 121.8,
+       "ay": 194.9
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/meetS-ember-idle-0.png",
+       "w": 177,
+       "h": 235,
+       "ax": 97.8,
+       "ay": 194.9
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/meetS-milo-idle-0.png",
+       "w": 188,
+       "h": 283,
+       "ax": 108.8,
+       "ay": 242.9
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/meetS-echo-idle-0.png",
+       "w": 182,
+       "h": 239,
+       "ax": 102.8,
+       "ay": 198.9
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/meetS-fx-ring.png",
+     "w": 150,
+     "h": 91,
+     "ax": 75.8,
+     "ay": 49.9,
+     "cx": 74.8,
+     "cy": 45
+    },
+    "beam": {
+     "file": "sprites/meetS-fx-beam.png",
+     "w": 133,
+     "h": 259,
+     "ax": 87.8,
+     "ay": 234.9,
+     "cx": 86.8,
+     "cy": 230
+    }
+   }
+  },
+  "coffeeA": {
+   "slots": [
+    {
+     "id": "coffee-0",
+     "sx": 0.2635,
+     "sy": 0.3573,
+     "scale": 1
+    },
+    {
+     "id": "coffee-1",
+     "sx": 0.2899,
+     "sy": 0.4354,
+     "scale": 1.0289
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-nova-idle-0.png",
+       "w": 135,
+       "h": 244,
+       "ax": 94.6,
+       "ay": 228.8
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-moss-idle-0.png",
+       "w": 122,
+       "h": 245,
+       "ax": 85.6,
+       "ay": 229.8
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-pixel-idle-0.png",
+       "w": 134,
+       "h": 244,
+       "ax": 93.6,
+       "ay": 228.8
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-rivet-idle-0.png",
+       "w": 129,
+       "h": 243,
+       "ax": 88.6,
+       "ay": 227.8
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-juno-idle-0.png",
+       "w": 137,
+       "h": 248,
+       "ax": 96.6,
+       "ay": 232.8
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-koda-idle-0.png",
+       "w": 134,
+       "h": 262,
+       "ax": 93.6,
+       "ay": 246.8
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-luma-idle-0.png",
+       "w": 134,
+       "h": 244,
+       "ax": 93.6,
+       "ay": 228.8
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-ember-idle-0.png",
+       "w": 134,
+       "h": 244,
+       "ax": 93.6,
+       "ay": 228.8
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-milo-idle-0.png",
+       "w": 149,
+       "h": 282,
+       "ax": 108.6,
+       "ay": 266.8
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/coffeeA-echo-idle-0.png",
+       "w": 141,
+       "h": 248,
+       "ax": 100.6,
+       "ay": 232.8
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/coffeeA-fx-ring.png",
+     "w": 132,
+     "h": 72,
+     "ax": 66.6,
+     "ay": 38.8,
+     "cx": 65.9,
+     "cy": 35.4
+    },
+    "beam": {
+     "file": "sprites/coffeeA-fx-beam.png",
+     "w": 117,
+     "h": 232,
+     "ax": 76.6,
+     "ay": 212.8,
+     "cx": 75.9,
+     "cy": 209.4
+    }
+   }
+  },
+  "coffeeB": {
+   "slots": [
+    {
+     "id": "coffee-2",
+     "sx": 0.2436,
+     "sy": 0.4759,
+     "scale": 1
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-nova-idle-0.png",
+       "w": 144,
+       "h": 262,
+       "ax": 104.4,
+       "ay": 243.1
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-moss-idle-0.png",
+       "w": 135,
+       "h": 262,
+       "ax": 96.4,
+       "ay": 243.1
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-pixel-idle-0.png",
+       "w": 143,
+       "h": 262,
+       "ax": 103.4,
+       "ay": 243.1
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-rivet-idle-0.png",
+       "w": 140,
+       "h": 255,
+       "ax": 100.4,
+       "ay": 236.1
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-juno-idle-0.png",
+       "w": 150,
+       "h": 266,
+       "ax": 110.4,
+       "ay": 247.1
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-koda-idle-0.png",
+       "w": 143,
+       "h": 278,
+       "ax": 103.4,
+       "ay": 259.1
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-luma-idle-0.png",
+       "w": 143,
+       "h": 262,
+       "ax": 103.4,
+       "ay": 243.1
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-ember-idle-0.png",
+       "w": 143,
+       "h": 262,
+       "ax": 103.4,
+       "ay": 243.1
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-milo-idle-0.png",
+       "w": 160,
+       "h": 297,
+       "ax": 120.4,
+       "ay": 278.1
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/coffeeB-echo-idle-0.png",
+       "w": 153,
+       "h": 266,
+       "ax": 110.4,
+       "ay": 247.1
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/coffeeB-fx-ring.png",
+     "w": 143,
+     "h": 84,
+     "ax": 72.4,
+     "ay": 45.1,
+     "cx": 71.7,
+     "cy": 41.5
+    },
+    "beam": {
+     "file": "sprites/coffeeB-fx-beam.png",
+     "w": 128,
+     "h": 248,
+     "ax": 84.4,
+     "ay": 225.1,
+     "cx": 83.7,
+     "cy": 221.5
+    }
+   }
+  },
+  "coffeeC": {
+   "slots": [
+    {
+     "id": "coffee-3",
+     "sx": 0.1635,
+     "sy": 0.4517,
+     "scale": 1
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-nova-idle-0.png",
+       "w": 147,
+       "h": 256,
+       "ax": 109.6,
+       "ay": 235.7
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-moss-idle-0.png",
+       "w": 137,
+       "h": 256,
+       "ax": 101.6,
+       "ay": 235.7
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-pixel-idle-0.png",
+       "w": 147,
+       "h": 256,
+       "ax": 109.6,
+       "ay": 235.7
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-rivet-idle-0.png",
+       "w": 140,
+       "h": 260,
+       "ax": 102.6,
+       "ay": 239.7
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-juno-idle-0.png",
+       "w": 148,
+       "h": 259,
+       "ax": 110.6,
+       "ay": 238.7
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-koda-idle-0.png",
+       "w": 147,
+       "h": 276,
+       "ax": 109.6,
+       "ay": 255.7
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-luma-idle-0.png",
+       "w": 165,
+       "h": 256,
+       "ax": 109.6,
+       "ay": 235.7
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-ember-idle-0.png",
+       "w": 147,
+       "h": 256,
+       "ax": 109.6,
+       "ay": 235.7
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-milo-idle-0.png",
+       "w": 164,
+       "h": 304,
+       "ax": 126.6,
+       "ay": 283.7
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/coffeeC-echo-idle-0.png",
+       "w": 155,
+       "h": 259,
+       "ax": 117.6,
+       "ay": 238.7
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/coffeeC-fx-ring.png",
+     "w": 143,
+     "h": 81,
+     "ax": 72.6,
+     "ay": 43.7,
+     "cx": 71.7,
+     "cy": 40.1
+    },
+    "beam": {
+     "file": "sprites/coffeeC-fx-beam.png",
+     "w": 134,
+     "h": 245,
+     "ax": 91.6,
+     "ay": 222.7,
+     "cx": 90.7,
+     "cy": 219.1
+    }
+   }
+  },
+  "bed": {
+   "slots": [
+    {
+     "id": "bed",
+     "sx": 0.1136,
+     "sy": 0.4174,
+     "scale": 1
+    }
+   ],
+   "sprites": {
+    "nova": {
+     "idle": [
+      {
+       "file": "sprites/bed-nova-idle-0.png",
+       "w": 285,
+       "h": 177,
+       "ax": 204.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "moss": {
+     "idle": [
+      {
+       "file": "sprites/bed-moss-idle-0.png",
+       "w": 287,
+       "h": 168,
+       "ax": 206.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "pixel": {
+     "idle": [
+      {
+       "file": "sprites/bed-pixel-idle-0.png",
+       "w": 285,
+       "h": 177,
+       "ax": 204.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "rivet": {
+     "idle": [
+      {
+       "file": "sprites/bed-rivet-idle-0.png",
+       "w": 281,
+       "h": 168,
+       "ax": 200.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "juno": {
+     "idle": [
+      {
+       "file": "sprites/bed-juno-idle-0.png",
+       "w": 290,
+       "h": 184,
+       "ax": 209.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "koda": {
+     "idle": [
+      {
+       "file": "sprites/bed-koda-idle-0.png",
+       "w": 303,
+       "h": 177,
+       "ax": 222.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "luma": {
+     "idle": [
+      {
+       "file": "sprites/bed-luma-idle-0.png",
+       "w": 285,
+       "h": 177,
+       "ax": 204.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "ember": {
+     "idle": [
+      {
+       "file": "sprites/bed-ember-idle-0.png",
+       "w": 285,
+       "h": 177,
+       "ax": 204.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "milo": {
+     "idle": [
+      {
+       "file": "sprites/bed-milo-idle-0.png",
+       "w": 328,
+       "h": 191,
+       "ax": 247.3,
+       "ay": 69.1
+      }
+     ]
+    },
+    "echo": {
+     "idle": [
+      {
+       "file": "sprites/bed-echo-idle-0.png",
+       "w": 289,
+       "h": 181,
+       "ax": 208.3,
+       "ay": 69.1
+      }
+     ]
+    }
+   },
+   "fx": {
+    "ring": {
+     "file": "sprites/bed-fx-ring.png",
+     "w": 144,
+     "h": 80,
+     "ax": 73.3,
+     "ay": 44.1,
+     "cx": 72,
+     "cy": 39.3
+    },
+    "beam": {
+     "file": "sprites/bed-fx-beam.png",
+     "w": 140,
+     "h": 246,
+     "ax": 97.3,
+     "ay": 225.1,
+     "cx": 96,
+     "cy": 220.3
+    }
+   }
+  }
+ },
+ "occluders": [
+  {
+   "id": "meeting-table",
+   "file": "sprites/occ-meeting-table.png",
+   "w": 474,
+   "h": 372,
+   "ax": 252.1,
+   "ay": 244.8,
+   "sx": 0.3138,
+   "sy": 0.5439
+  },
+  {
+   "id": "desk-chair-0",
+   "file": "sprites/occ-desk-chair-0.png",
+   "w": 105,
+   "h": 148,
+   "ax": 59.8,
+   "ay": 131.2,
+   "sx": 0.5112,
+   "sy": 0.229
+  },
+  {
+   "id": "desk-chair-1",
+   "file": "sprites/occ-desk-chair-1.png",
+   "w": 106,
+   "h": 151,
+   "ax": 58.0,
+   "ay": 133.2,
+   "sx": 0.5522,
+   "sy": 0.2604
+  },
+  {
+   "id": "desk-chair-2",
+   "file": "sprites/occ-desk-chair-2.png",
+   "w": 107,
+   "h": 153,
+   "ax": 56.7,
+   "ay": 134.4,
+   "sx": 0.5952,
+   "sy": 0.2934
+  },
+  {
+   "id": "desk-chair-3",
+   "file": "sprites/occ-desk-chair-3.png",
+   "w": 108,
+   "h": 158,
+   "ax": 55.6,
+   "ay": 137.1,
+   "sx": 0.6404,
+   "sy": 0.3281
+  },
+  {
+   "id": "desk-chair-4",
+   "file": "sprites/occ-desk-chair-4.png",
+   "w": 115,
+   "h": 155,
+   "ax": 69.9,
+   "ay": 135.5,
+   "sx": 0.3983,
+   "sy": 0.3023
+  },
+  {
+   "id": "desk-chair-5",
+   "file": "sprites/occ-desk-chair-5.png",
+   "w": 116,
+   "h": 159,
+   "ax": 68.7,
+   "ay": 137.7,
+   "sx": 0.4387,
+   "sy": 0.3374
+  },
+  {
+   "id": "desk-chair-6",
+   "file": "sprites/occ-desk-chair-6.png",
+   "w": 119,
+   "h": 165,
+   "ax": 66.6,
+   "ay": 141.1,
+   "sx": 0.5243,
+   "sy": 0.4116
+  },
+  {
+   "id": "desk-chair-7",
+   "file": "sprites/occ-desk-chair-7.png",
+   "w": 120,
+   "h": 169,
+   "ax": 65.1,
+   "ay": 143.7,
+   "sx": 0.5716,
+   "sy": 0.4527
+  },
+  {
+   "id": "desk-chair-8",
+   "file": "sprites/occ-desk-chair-8.png",
+   "w": 122,
+   "h": 172,
+   "ax": 63.2,
+   "ay": 145.0,
+   "sx": 0.6216,
+   "sy": 0.4961
+  },
+  {
+   "id": "easel",
+   "file": "sprites/occ-easel.png",
+   "w": 192,
+   "h": 257,
+   "ax": 122.8,
+   "ay": 248.2,
+   "sx": 0.3295,
+   "sy": 0.4354
+  },
+  {
+   "id": "help-desk",
+   "file": "sprites/occ-help-desk.png",
+   "w": 413,
+   "h": 447,
+   "ax": 227.5,
+   "ay": 297.5,
+   "sx": 0.4415,
+   "sy": 0.8553
+  }
+ ],
+ "screens": {
+  "w1:p1": {
+   "sx": 0.5241,
+   "sy": 0.1741,
+   "working": [
+    {
+     "file": "sprites/screen-0-working-0.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    },
+    {
+     "file": "sprites/screen-0-working-1.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    },
+    {
+     "file": "sprites/screen-0-working-2.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    },
+    {
+     "file": "sprites/screen-0-working-3.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    },
+    {
+     "file": "sprites/screen-0-working-4.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    },
+    {
+     "file": "sprites/screen-0-working-5.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-0-done-0.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    },
+    {
+     "file": "sprites/screen-0-done-1.png",
+     "w": 66,
+     "h": 83,
+     "ax": 33,
+     "ay": 41
+    }
+   ]
+  },
+  "w1:p2": {
+   "sx": 0.5656,
+   "sy": 0.2043,
+   "working": [
+    {
+     "file": "sprites/screen-1-working-0.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    },
+    {
+     "file": "sprites/screen-1-working-1.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    },
+    {
+     "file": "sprites/screen-1-working-2.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    },
+    {
+     "file": "sprites/screen-1-working-3.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    },
+    {
+     "file": "sprites/screen-1-working-4.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    },
+    {
+     "file": "sprites/screen-1-working-5.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-1-done-0.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    },
+    {
+     "file": "sprites/screen-1-done-1.png",
+     "w": 69,
+     "h": 86,
+     "ax": 34.3,
+     "ay": 43
+    }
+   ]
+  },
+  "w1:p3": {
+   "sx": 0.6091,
+   "sy": 0.236,
+   "working": [
+    {
+     "file": "sprites/screen-2-working-0.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    },
+    {
+     "file": "sprites/screen-2-working-1.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    },
+    {
+     "file": "sprites/screen-2-working-2.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    },
+    {
+     "file": "sprites/screen-2-working-3.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    },
+    {
+     "file": "sprites/screen-2-working-4.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    },
+    {
+     "file": "sprites/screen-2-working-5.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-2-done-0.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    },
+    {
+     "file": "sprites/screen-2-done-1.png",
+     "w": 71,
+     "h": 88,
+     "ax": 35.3,
+     "ay": 43.9
+    }
+   ]
+  },
+  "w1:p4": {
+   "sx": 0.6549,
+   "sy": 0.2693,
+   "working": [
+    {
+     "file": "sprites/screen-3-working-0.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    },
+    {
+     "file": "sprites/screen-3-working-1.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    },
+    {
+     "file": "sprites/screen-3-working-2.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    },
+    {
+     "file": "sprites/screen-3-working-3.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    },
+    {
+     "file": "sprites/screen-3-working-4.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    },
+    {
+     "file": "sprites/screen-3-working-5.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-3-done-0.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    },
+    {
+     "file": "sprites/screen-3-done-1.png",
+     "w": 74,
+     "h": 91,
+     "ax": 36.6,
+     "ay": 45.2
+    }
+   ]
+  },
+  "w2:p1": {
+   "sx": 0.4116,
+   "sy": 0.2445,
+   "working": [
+    {
+     "file": "sprites/screen-4-working-0.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    },
+    {
+     "file": "sprites/screen-4-working-1.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    },
+    {
+     "file": "sprites/screen-4-working-2.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    },
+    {
+     "file": "sprites/screen-4-working-3.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    },
+    {
+     "file": "sprites/screen-4-working-4.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    },
+    {
+     "file": "sprites/screen-4-working-5.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-4-done-0.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    },
+    {
+     "file": "sprites/screen-4-done-1.png",
+     "w": 69,
+     "h": 89,
+     "ax": 34.7,
+     "ay": 44.9
+    }
+   ]
+  },
+  "w2:p2": {
+   "sx": 0.4525,
+   "sy": 0.2782,
+   "working": [
+    {
+     "file": "sprites/screen-5-working-0.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    },
+    {
+     "file": "sprites/screen-5-working-1.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    },
+    {
+     "file": "sprites/screen-5-working-2.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    },
+    {
+     "file": "sprites/screen-5-working-3.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    },
+    {
+     "file": "sprites/screen-5-working-4.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    },
+    {
+     "file": "sprites/screen-5-working-5.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-5-done-0.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    },
+    {
+     "file": "sprites/screen-5-done-1.png",
+     "w": 71,
+     "h": 91,
+     "ax": 35.8,
+     "ay": 45.6
+    }
+   ]
+  },
+  "w3:p1": {
+   "sx": 0.5391,
+   "sy": 0.3496,
+   "working": [
+    {
+     "file": "sprites/screen-6-working-0.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    },
+    {
+     "file": "sprites/screen-6-working-1.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    },
+    {
+     "file": "sprites/screen-6-working-2.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    },
+    {
+     "file": "sprites/screen-6-working-3.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    },
+    {
+     "file": "sprites/screen-6-working-4.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    },
+    {
+     "file": "sprites/screen-6-working-5.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-6-done-0.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    },
+    {
+     "file": "sprites/screen-6-done-1.png",
+     "w": 77,
+     "h": 98,
+     "ax": 38.5,
+     "ay": 48.6
+    }
+   ]
+  },
+  "w3:p2": {
+   "sx": 0.587,
+   "sy": 0.3891,
+   "working": [
+    {
+     "file": "sprites/screen-7-working-0.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    },
+    {
+     "file": "sprites/screen-7-working-1.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    },
+    {
+     "file": "sprites/screen-7-working-2.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    },
+    {
+     "file": "sprites/screen-7-working-3.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    },
+    {
+     "file": "sprites/screen-7-working-4.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    },
+    {
+     "file": "sprites/screen-7-working-5.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-7-done-0.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    },
+    {
+     "file": "sprites/screen-7-done-1.png",
+     "w": 80,
+     "h": 101,
+     "ax": 39.8,
+     "ay": 50.1
+    }
+   ]
+  },
+  "w3:p3": {
+   "sx": 0.6377,
+   "sy": 0.4308,
+   "working": [
+    {
+     "file": "sprites/screen-8-working-0.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    },
+    {
+     "file": "sprites/screen-8-working-1.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    },
+    {
+     "file": "sprites/screen-8-working-2.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    },
+    {
+     "file": "sprites/screen-8-working-3.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    },
+    {
+     "file": "sprites/screen-8-working-4.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    },
+    {
+     "file": "sprites/screen-8-working-5.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    }
+   ],
+   "done": [
+    {
+     "file": "sprites/screen-8-done-0.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    },
+    {
+     "file": "sprites/screen-8-done-1.png",
+     "w": 82,
+     "h": 104,
+     "ax": 40.9,
+     "ay": 52
+    }
+   ]
+  }
+ },
+ "cat": {
+  "spots": [
+   {
+    "sx": 0.8229,
+    "sy": 0.3802,
+    "sleepy": 0.6,
+    "gaming": false,
+    "at": {
+     "x": 15.35,
+     "y": 0,
+     "z": 0.4499999999999993
+    },
+    "floor": {
+     "x": 15.35,
+     "z": 0.4499999999999993
+    },
+    "perch": null,
+    "sit": [
+     {
+      "file": "sprites/cat-0-sit-0.png",
+      "w": 66,
+      "h": 61,
+      "ax": 41.1,
+      "ay": 51.0
+     },
+     {
+      "file": "sprites/cat-0-sit-1.png",
+      "w": 64,
+      "h": 58,
+      "ax": 41.1,
+      "ay": 48.0
+     }
+    ],
+    "groom": [
+     {
+      "file": "sprites/cat-0-groom-0.png",
+      "w": 67,
+      "h": 60,
+      "ax": 41.1,
+      "ay": 50.0
+     },
+     {
+      "file": "sprites/cat-0-groom-1.png",
+      "w": 66,
+      "h": 61,
+      "ax": 41.1,
+      "ay": 51.0
+     }
+    ],
+    "sleep": [
+     {
+      "file": "sprites/cat-0-sleep-0.png",
+      "w": 72,
+      "h": 46,
+      "ax": 40.1,
+      "ay": 32.0
+     }
+    ]
+   },
+   {
+    "sx": 0.2337,
+    "sy": 0.4319,
+    "sleepy": 0.4,
+    "gaming": false,
+    "at": {
+     "x": 3.3,
+     "y": 0,
+     "z": 15.5
+    },
+    "floor": {
+     "x": 3.3,
+     "z": 15.5
+    },
+    "perch": null,
+    "sit": [
+     {
+      "file": "sprites/cat-1-sit-0.png",
+      "w": 66,
+      "h": 65,
+      "ax": 45.4,
+      "ay": 54.5
+     },
+     {
+      "file": "sprites/cat-1-sit-1.png",
+      "w": 65,
+      "h": 63,
+      "ax": 44.4,
+      "ay": 52.5
+     }
+    ],
+    "groom": [
+     {
+      "file": "sprites/cat-1-groom-0.png",
+      "w": 64,
+      "h": 64,
+      "ax": 44.4,
+      "ay": 53.5
+     },
+     {
+      "file": "sprites/cat-1-groom-1.png",
+      "w": 65,
+      "h": 64,
+      "ax": 45.4,
+      "ay": 54.5
+     }
+    ],
+    "sleep": [
+     {
+      "file": "sprites/cat-1-sleep-0.png",
+      "w": 78,
+      "h": 46,
+      "ax": 45.4,
+      "ay": 31.5
+     }
+    ]
+   },
+   {
+    "sx": 0.5301,
+    "sy": 0.7984,
+    "sleepy": 0.3,
+    "gaming": false,
+    "at": {
+     "x": 18.9,
+     "y": 0,
+     "z": 16.4
+    },
+    "floor": {
+     "x": 18.9,
+     "z": 16.4
+    },
+    "perch": null,
+    "sit": [
+     {
+      "file": "sprites/cat-2-sit-0.png",
+      "w": 80,
+      "h": 75,
+      "ax": 53.5,
+      "ay": 58.6
+     },
+     {
+      "file": "sprites/cat-2-sit-1.png",
+      "w": 79,
+      "h": 72,
+      "ax": 52.5,
+      "ay": 55.6
+     }
+    ],
+    "groom": [
+     {
+      "file": "sprites/cat-2-groom-0.png",
+      "w": 81,
+      "h": 75,
+      "ax": 52.5,
+      "ay": 58.6
+     },
+     {
+      "file": "sprites/cat-2-groom-1.png",
+      "w": 80,
+      "h": 76,
+      "ax": 52.5,
+      "ay": 59.6
+     }
+    ],
+    "sleep": [
+     {
+      "file": "sprites/cat-2-sleep-0.png",
+      "w": 93,
+      "h": 64,
+      "ax": 52.5,
+      "ay": 41.6
+     }
+    ]
+   },
+   {
+    "sx": 0.2464,
+    "sy": 0.4064,
+    "sleepy": 0.2,
+    "gaming": false,
+    "at": {
+     "x": 2.6999999999999993,
+     "y": 0,
+     "z": 14.65
+    },
+    "floor": {
+     "x": 2.6999999999999993,
+     "z": 14.65
+    },
+    "perch": null,
+    "sit": [
+     {
+      "file": "sprites/cat-3-sit-0.png",
+      "w": 64,
+      "h": 63,
+      "ax": 44.3,
+      "ay": 53.1
+     },
+     {
+      "file": "sprites/cat-3-sit-1.png",
+      "w": 63,
+      "h": 62,
+      "ax": 43.3,
+      "ay": 52.1
+     }
+    ],
+    "groom": [
+     {
+      "file": "sprites/cat-3-groom-0.png",
+      "w": 63,
+      "h": 63,
+      "ax": 43.3,
+      "ay": 53.1
+     },
+     {
+      "file": "sprites/cat-3-groom-1.png",
+      "w": 64,
+      "h": 64,
+      "ax": 44.3,
+      "ay": 54.1
+     }
+    ],
+    "sleep": [
+     {
+      "file": "sprites/cat-3-sleep-0.png",
+      "w": 77,
+      "h": 45,
+      "ax": 44.3,
+      "ay": 31.1
+     }
+    ]
+   },
+   {
+    "sx": 0.1033,
+    "sy": 0.4304,
+    "sleepy": 0.8,
+    "gaming": false,
+    "at": {
+     "x": 1.0999999999999996,
+     "y": 0.56,
+     "z": 18.75
+    },
+    "floor": {
+     "x": 1.799999999999999,
+     "z": 18.75
+    },
+    "perch": {
+     "x": 1.0999999999999996,
+     "y": 0.56,
+     "z": 18.75
+    },
+    "sit": [
+     {
+      "file": "sprites/cat-4-sit-0.png",
+      "w": 68,
+      "h": 66,
+      "ax": 47.4,
+      "ay": 55.8
+     },
+     {
+      "file": "sprites/cat-4-sit-1.png",
+      "w": 68,
+      "h": 67,
+      "ax": 46.4,
+      "ay": 54.8
+     }
+    ],
+    "groom": [
+     {
+      "file": "sprites/cat-4-groom-0.png",
+      "w": 66,
+      "h": 67,
+      "ax": 46.4,
+      "ay": 54.8
+     },
+     {
+      "file": "sprites/cat-4-groom-1.png",
+      "w": 67,
+      "h": 66,
+      "ax": 47.4,
+      "ay": 55.8
+     }
+    ],
+    "sleep": [
+     {
+      "file": "sprites/cat-4-sleep-0.png",
+      "w": 82,
+      "h": 46,
+      "ax": 47.4,
+      "ay": 31.8
+     }
+    ]
+   },
+   {
+    "sx": 0.3976,
+    "sy": 0.7042,
+    "sleepy": 0.2,
+    "gaming": true,
+    "at": {
+     "x": 14.425,
+     "y": 0,
+     "z": 17.29
+    },
+    "floor": {
+     "x": 14.425,
+     "z": 17.29
+    },
+    "perch": null,
+    "sit": [
+     {
+      "file": "sprites/cat-5-sit-0.png",
+      "w": 65,
+      "h": 100,
+      "ax": 27.0,
+      "ay": 67.9
+     },
+     {
+      "file": "sprites/cat-5-sit-1.png",
+      "w": 65,
+      "h": 102,
+      "ax": 27.0,
+      "ay": 69.9
+     }
+    ]
+   }
+  ],
+  "walk": {
+   "ref": {
+    "x": 9.4125,
+    "z": 12.3,
+    "unit": 30.361778320799658
+   },
+   "dirs": {
+    "+x": [
+     {
+      "file": "sprites/cat-walk-px-0.png",
+      "w": 81,
+      "h": 83,
+      "ax": 49.2,
+      "ay": 67.1
+     },
+     {
+      "file": "sprites/cat-walk-px-1.png",
+      "w": 81,
+      "h": 83,
+      "ax": 49.2,
+      "ay": 68.1
+     },
+     {
+      "file": "sprites/cat-walk-px-2.png",
+      "w": 81,
+      "h": 82,
+      "ax": 49.2,
+      "ay": 68.1
+     },
+     {
+      "file": "sprites/cat-walk-px-3.png",
+      "w": 81,
+      "h": 81,
+      "ax": 49.2,
+      "ay": 68.1
+     },
+     {
+      "file": "sprites/cat-walk-px-4.png",
+      "w": 81,
+      "h": 78,
+      "ax": 49.2,
+      "ay": 67.1
+     }
+    ],
+    "-x": [
+     {
+      "file": "sprites/cat-walk-nx-0.png",
+      "w": 77,
+      "h": 73,
+      "ax": 39.2,
+      "ay": 63.1
+     },
+     {
+      "file": "sprites/cat-walk-nx-1.png",
+      "w": 77,
+      "h": 76,
+      "ax": 39.2,
+      "ay": 64.1
+     },
+     {
+      "file": "sprites/cat-walk-nx-2.png",
+      "w": 77,
+      "h": 78,
+      "ax": 39.2,
+      "ay": 64.1
+     },
+     {
+      "file": "sprites/cat-walk-nx-3.png",
+      "w": 77,
+      "h": 79,
+      "ax": 39.2,
+      "ay": 64.1
+     },
+     {
+      "file": "sprites/cat-walk-nx-4.png",
+      "w": 77,
+      "h": 79,
+      "ax": 39.2,
+      "ay": 63.1
+     }
+    ],
+    "+z": [
+     {
+      "file": "sprites/cat-walk-pz-0.png",
+      "w": 71,
+      "h": 88,
+      "ax": 44.2,
+      "ay": 77.1
+     },
+     {
+      "file": "sprites/cat-walk-pz-1.png",
+      "w": 72,
+      "h": 91,
+      "ax": 45.2,
+      "ay": 79.1
+     },
+     {
+      "file": "sprites/cat-walk-pz-2.png",
+      "w": 71,
+      "h": 94,
+      "ax": 44.2,
+      "ay": 79.1
+     },
+     {
+      "file": "sprites/cat-walk-pz-3.png",
+      "w": 71,
+      "h": 94,
+      "ax": 44.2,
+      "ay": 79.1
+     },
+     {
+      "file": "sprites/cat-walk-pz-4.png",
+      "w": 75,
+      "h": 93,
+      "ax": 44.2,
+      "ay": 77.1
+     }
+    ],
+    "-z": [
+     {
+      "file": "sprites/cat-walk-nz-0.png",
+      "w": 73,
+      "h": 79,
+      "ax": 36.2,
+      "ay": 63.1
+     },
+     {
+      "file": "sprites/cat-walk-nz-1.png",
+      "w": 73,
+      "h": 79,
+      "ax": 36.2,
+      "ay": 64.1
+     },
+     {
+      "file": "sprites/cat-walk-nz-2.png",
+      "w": 73,
+      "h": 78,
+      "ax": 36.2,
+      "ay": 64.1
+     },
+     {
+      "file": "sprites/cat-walk-nz-3.png",
+      "w": 73,
+      "h": 76,
+      "ax": 36.2,
+      "ay": 64.1
+     },
+     {
+      "file": "sprites/cat-walk-nz-4.png",
+      "w": 73,
+      "h": 72,
+      "ax": 36.2,
+      "ay": 62.1
+     }
+    ]
+   }
+  },
+  "world": {
+   "m": [
+    1.5412340012798864,
+    -1.4237309848370348,
+    -0.5777352977119263,
+    -0.5773502691896257,
+    -1.2099399412382848e-16,
+    2.8474619696740686,
+    -0.5777352977119262,
+    -0.5773502691896256,
+    -1.5412340012798873,
+    -1.423730984837034,
+    -0.5777352977119261,
+    -0.5773502691896255,
+    -11.395445095222259,
+    27.335634908871064,
+    59.117118058415194,
+    59.27765313468416
+   ],
+   "W": 1600,
+   "H": 1000,
+   "front": 12.3,
+   "corridorX": 18.9,
+   "crop": [
+    30,
+    140,
+    1190,
+    960
+   ],
+   "speed": 0.95
+  }
+ },
+ "themes": {
+  "oak": {
+   "name": "Warm oak",
+   "swatch": [
+    "#a8794f",
+    "#d8d0bf",
+    "#f0a63a"
+   ],
+   "office": "office.png"
+  },
+  "nordic": {
+   "name": "Nordic",
+   "swatch": [
+    "#d8c9b0",
+    "#eceae4",
+    "#9fc4d6"
+   ],
+   "office": "themes/nordic.png",
+   "occluders": [
+    {
+     "id": "meeting-table",
+     "file": "sprites/occ-nordic-meeting-table.png",
+     "w": 474,
+     "h": 372,
+     "ax": 252.1,
+     "ay": 244.8,
+     "sx": 0.3138,
+     "sy": 0.5439
+    },
+    {
+     "id": "desk-chair-0",
+     "file": "sprites/occ-nordic-desk-chair-0.png",
+     "w": 105,
+     "h": 148,
+     "ax": 59.8,
+     "ay": 131.2,
+     "sx": 0.5112,
+     "sy": 0.229
+    },
+    {
+     "id": "desk-chair-1",
+     "file": "sprites/occ-nordic-desk-chair-1.png",
+     "w": 106,
+     "h": 151,
+     "ax": 58.0,
+     "ay": 133.2,
+     "sx": 0.5522,
+     "sy": 0.2604
+    },
+    {
+     "id": "desk-chair-2",
+     "file": "sprites/occ-nordic-desk-chair-2.png",
+     "w": 107,
+     "h": 153,
+     "ax": 56.7,
+     "ay": 134.4,
+     "sx": 0.5952,
+     "sy": 0.2934
+    },
+    {
+     "id": "desk-chair-3",
+     "file": "sprites/occ-nordic-desk-chair-3.png",
+     "w": 108,
+     "h": 158,
+     "ax": 55.6,
+     "ay": 137.1,
+     "sx": 0.6404,
+     "sy": 0.3281
+    },
+    {
+     "id": "desk-chair-4",
+     "file": "sprites/occ-nordic-desk-chair-4.png",
+     "w": 115,
+     "h": 155,
+     "ax": 69.9,
+     "ay": 135.5,
+     "sx": 0.3983,
+     "sy": 0.3023
+    },
+    {
+     "id": "desk-chair-5",
+     "file": "sprites/occ-nordic-desk-chair-5.png",
+     "w": 116,
+     "h": 159,
+     "ax": 68.7,
+     "ay": 137.7,
+     "sx": 0.4387,
+     "sy": 0.3374
+    },
+    {
+     "id": "desk-chair-6",
+     "file": "sprites/occ-nordic-desk-chair-6.png",
+     "w": 119,
+     "h": 165,
+     "ax": 66.6,
+     "ay": 141.1,
+     "sx": 0.5243,
+     "sy": 0.4116
+    },
+    {
+     "id": "desk-chair-7",
+     "file": "sprites/occ-nordic-desk-chair-7.png",
+     "w": 120,
+     "h": 169,
+     "ax": 65.1,
+     "ay": 143.7,
+     "sx": 0.5716,
+     "sy": 0.4527
+    },
+    {
+     "id": "desk-chair-8",
+     "file": "sprites/occ-nordic-desk-chair-8.png",
+     "w": 122,
+     "h": 172,
+     "ax": 63.2,
+     "ay": 145.0,
+     "sx": 0.6216,
+     "sy": 0.4961
+    },
+    {
+     "id": "easel",
+     "file": "sprites/occ-nordic-easel.png",
+     "w": 192,
+     "h": 257,
+     "ax": 122.8,
+     "ay": 248.2,
+     "sx": 0.3295,
+     "sy": 0.4354
+    },
+    {
+     "id": "help-desk",
+     "file": "sprites/occ-nordic-help-desk.png",
+     "w": 413,
+     "h": 447,
+     "ax": 227.5,
+     "ay": 297.5,
+     "sx": 0.4415,
+     "sy": 0.8553
+    }
+   ]
+  },
+  "walnut": {
+   "name": "Walnut",
+   "swatch": [
+    "#5a3a26",
+    "#cfc6b4",
+    "#c98c71"
+   ],
+   "office": "themes/walnut.png",
+   "occluders": [
+    {
+     "id": "meeting-table",
+     "file": "sprites/occ-walnut-meeting-table.png",
+     "w": 474,
+     "h": 372,
+     "ax": 252.1,
+     "ay": 244.8,
+     "sx": 0.3138,
+     "sy": 0.5439
+    },
+    {
+     "id": "desk-chair-0",
+     "file": "sprites/occ-walnut-desk-chair-0.png",
+     "w": 105,
+     "h": 148,
+     "ax": 59.8,
+     "ay": 131.2,
+     "sx": 0.5112,
+     "sy": 0.229
+    },
+    {
+     "id": "desk-chair-1",
+     "file": "sprites/occ-walnut-desk-chair-1.png",
+     "w": 106,
+     "h": 151,
+     "ax": 58.0,
+     "ay": 133.2,
+     "sx": 0.5522,
+     "sy": 0.2604
+    },
+    {
+     "id": "desk-chair-2",
+     "file": "sprites/occ-walnut-desk-chair-2.png",
+     "w": 107,
+     "h": 153,
+     "ax": 56.7,
+     "ay": 134.4,
+     "sx": 0.5952,
+     "sy": 0.2934
+    },
+    {
+     "id": "desk-chair-3",
+     "file": "sprites/occ-walnut-desk-chair-3.png",
+     "w": 108,
+     "h": 158,
+     "ax": 55.6,
+     "ay": 137.1,
+     "sx": 0.6404,
+     "sy": 0.3281
+    },
+    {
+     "id": "desk-chair-4",
+     "file": "sprites/occ-walnut-desk-chair-4.png",
+     "w": 115,
+     "h": 155,
+     "ax": 69.9,
+     "ay": 135.5,
+     "sx": 0.3983,
+     "sy": 0.3023
+    },
+    {
+     "id": "desk-chair-5",
+     "file": "sprites/occ-walnut-desk-chair-5.png",
+     "w": 116,
+     "h": 159,
+     "ax": 68.7,
+     "ay": 137.7,
+     "sx": 0.4387,
+     "sy": 0.3374
+    },
+    {
+     "id": "desk-chair-6",
+     "file": "sprites/occ-walnut-desk-chair-6.png",
+     "w": 119,
+     "h": 165,
+     "ax": 66.6,
+     "ay": 141.1,
+     "sx": 0.5243,
+     "sy": 0.4116
+    },
+    {
+     "id": "desk-chair-7",
+     "file": "sprites/occ-walnut-desk-chair-7.png",
+     "w": 120,
+     "h": 169,
+     "ax": 65.1,
+     "ay": 143.7,
+     "sx": 0.5716,
+     "sy": 0.4527
+    },
+    {
+     "id": "desk-chair-8",
+     "file": "sprites/occ-walnut-desk-chair-8.png",
+     "w": 122,
+     "h": 172,
+     "ax": 63.2,
+     "ay": 145.0,
+     "sx": 0.6216,
+     "sy": 0.4961
+    },
+    {
+     "id": "easel",
+     "file": "sprites/occ-walnut-easel.png",
+     "w": 192,
+     "h": 257,
+     "ax": 122.8,
+     "ay": 248.2,
+     "sx": 0.3295,
+     "sy": 0.4354
+    },
+    {
+     "id": "help-desk",
+     "file": "sprites/occ-walnut-help-desk.png",
+     "w": 413,
+     "h": 447,
+     "ax": 227.5,
+     "ay": 297.5,
+     "sx": 0.4415,
+     "sy": 0.8553
+    }
+   ]
+  },
+  "studio": {
+   "name": "Studio",
+   "swatch": [
+    "#b4b2ad",
+    "#e4e2dd",
+    "#7f8c99"
+   ],
+   "office": "themes/studio.png",
+   "occluders": [
+    {
+     "id": "meeting-table",
+     "file": "sprites/occ-studio-meeting-table.png",
+     "w": 474,
+     "h": 372,
+     "ax": 252.1,
+     "ay": 244.8,
+     "sx": 0.3138,
+     "sy": 0.5439
+    },
+    {
+     "id": "desk-chair-0",
+     "file": "sprites/occ-studio-desk-chair-0.png",
+     "w": 105,
+     "h": 148,
+     "ax": 59.8,
+     "ay": 131.2,
+     "sx": 0.5112,
+     "sy": 0.229
+    },
+    {
+     "id": "desk-chair-1",
+     "file": "sprites/occ-studio-desk-chair-1.png",
+     "w": 106,
+     "h": 151,
+     "ax": 58.0,
+     "ay": 133.2,
+     "sx": 0.5522,
+     "sy": 0.2604
+    },
+    {
+     "id": "desk-chair-2",
+     "file": "sprites/occ-studio-desk-chair-2.png",
+     "w": 107,
+     "h": 153,
+     "ax": 56.7,
+     "ay": 134.4,
+     "sx": 0.5952,
+     "sy": 0.2934
+    },
+    {
+     "id": "desk-chair-3",
+     "file": "sprites/occ-studio-desk-chair-3.png",
+     "w": 108,
+     "h": 158,
+     "ax": 55.6,
+     "ay": 137.1,
+     "sx": 0.6404,
+     "sy": 0.3281
+    },
+    {
+     "id": "desk-chair-4",
+     "file": "sprites/occ-studio-desk-chair-4.png",
+     "w": 115,
+     "h": 155,
+     "ax": 69.9,
+     "ay": 135.5,
+     "sx": 0.3983,
+     "sy": 0.3023
+    },
+    {
+     "id": "desk-chair-5",
+     "file": "sprites/occ-studio-desk-chair-5.png",
+     "w": 116,
+     "h": 159,
+     "ax": 68.7,
+     "ay": 137.7,
+     "sx": 0.4387,
+     "sy": 0.3374
+    },
+    {
+     "id": "desk-chair-6",
+     "file": "sprites/occ-studio-desk-chair-6.png",
+     "w": 119,
+     "h": 165,
+     "ax": 66.6,
+     "ay": 141.1,
+     "sx": 0.5243,
+     "sy": 0.4116
+    },
+    {
+     "id": "desk-chair-7",
+     "file": "sprites/occ-studio-desk-chair-7.png",
+     "w": 120,
+     "h": 169,
+     "ax": 65.1,
+     "ay": 143.7,
+     "sx": 0.5716,
+     "sy": 0.4527
+    },
+    {
+     "id": "desk-chair-8",
+     "file": "sprites/occ-studio-desk-chair-8.png",
+     "w": 122,
+     "h": 172,
+     "ax": 63.2,
+     "ay": 145.0,
+     "sx": 0.6216,
+     "sy": 0.4961
+    },
+    {
+     "id": "easel",
+     "file": "sprites/occ-studio-easel.png",
+     "w": 192,
+     "h": 257,
+     "ax": 122.8,
+     "ay": 248.2,
+     "sx": 0.3295,
+     "sy": 0.4354
+    },
+    {
+     "id": "help-desk",
+     "file": "sprites/occ-studio-help-desk.png",
+     "w": 413,
+     "h": 447,
+     "ax": 227.5,
+     "ay": 297.5,
+     "sx": 0.4415,
+     "sy": 0.8553
+    }
+   ]
+  },
+  "sakura": {
+   "name": "Sakura",
+   "swatch": [
+    "#c9a08a",
+    "#f0e2e2",
+    "#e8a0b4"
+   ],
+   "office": "themes/sakura.png",
+   "occluders": [
+    {
+     "id": "meeting-table",
+     "file": "sprites/occ-sakura-meeting-table.png",
+     "w": 474,
+     "h": 372,
+     "ax": 252.1,
+     "ay": 244.8,
+     "sx": 0.3138,
+     "sy": 0.5439
+    },
+    {
+     "id": "desk-chair-0",
+     "file": "sprites/occ-sakura-desk-chair-0.png",
+     "w": 105,
+     "h": 148,
+     "ax": 59.8,
+     "ay": 131.2,
+     "sx": 0.5112,
+     "sy": 0.229
+    },
+    {
+     "id": "desk-chair-1",
+     "file": "sprites/occ-sakura-desk-chair-1.png",
+     "w": 106,
+     "h": 151,
+     "ax": 58.0,
+     "ay": 133.2,
+     "sx": 0.5522,
+     "sy": 0.2604
+    },
+    {
+     "id": "desk-chair-2",
+     "file": "sprites/occ-sakura-desk-chair-2.png",
+     "w": 107,
+     "h": 153,
+     "ax": 56.7,
+     "ay": 134.4,
+     "sx": 0.5952,
+     "sy": 0.2934
+    },
+    {
+     "id": "desk-chair-3",
+     "file": "sprites/occ-sakura-desk-chair-3.png",
+     "w": 108,
+     "h": 158,
+     "ax": 55.6,
+     "ay": 137.1,
+     "sx": 0.6404,
+     "sy": 0.3281
+    },
+    {
+     "id": "desk-chair-4",
+     "file": "sprites/occ-sakura-desk-chair-4.png",
+     "w": 115,
+     "h": 155,
+     "ax": 69.9,
+     "ay": 135.5,
+     "sx": 0.3983,
+     "sy": 0.3023
+    },
+    {
+     "id": "desk-chair-5",
+     "file": "sprites/occ-sakura-desk-chair-5.png",
+     "w": 116,
+     "h": 159,
+     "ax": 68.7,
+     "ay": 137.7,
+     "sx": 0.4387,
+     "sy": 0.3374
+    },
+    {
+     "id": "desk-chair-6",
+     "file": "sprites/occ-sakura-desk-chair-6.png",
+     "w": 119,
+     "h": 165,
+     "ax": 66.6,
+     "ay": 141.1,
+     "sx": 0.5243,
+     "sy": 0.4116
+    },
+    {
+     "id": "desk-chair-7",
+     "file": "sprites/occ-sakura-desk-chair-7.png",
+     "w": 120,
+     "h": 169,
+     "ax": 65.1,
+     "ay": 143.7,
+     "sx": 0.5716,
+     "sy": 0.4527
+    },
+    {
+     "id": "desk-chair-8",
+     "file": "sprites/occ-sakura-desk-chair-8.png",
+     "w": 122,
+     "h": 172,
+     "ax": 63.2,
+     "ay": 145.0,
+     "sx": 0.6216,
+     "sy": 0.4961
+    },
+    {
+     "id": "easel",
+     "file": "sprites/occ-sakura-easel.png",
+     "w": 192,
+     "h": 257,
+     "ax": 122.8,
+     "ay": 248.2,
+     "sx": 0.3295,
+     "sy": 0.4354
+    },
+    {
+     "id": "help-desk",
+     "file": "sprites/occ-sakura-help-desk.png",
+     "w": 413,
+     "h": 447,
+     "ax": 227.5,
+     "ay": 297.5,
+     "sx": 0.4415,
+     "sy": 0.8553
+    }
+   ]
+  },
+  "midnight": {
+   "name": "Midnight",
+   "swatch": [
+    "#3d4250",
+    "#4a5062",
+    "#2b3040"
+   ],
+   "office": "themes/midnight.png",
+   "occluders": [
+    {
+     "id": "meeting-table",
+     "file": "sprites/occ-midnight-meeting-table.png",
+     "w": 474,
+     "h": 372,
+     "ax": 252.1,
+     "ay": 244.8,
+     "sx": 0.3138,
+     "sy": 0.5439
+    },
+    {
+     "id": "desk-chair-0",
+     "file": "sprites/occ-midnight-desk-chair-0.png",
+     "w": 105,
+     "h": 148,
+     "ax": 59.8,
+     "ay": 131.2,
+     "sx": 0.5112,
+     "sy": 0.229
+    },
+    {
+     "id": "desk-chair-1",
+     "file": "sprites/occ-midnight-desk-chair-1.png",
+     "w": 106,
+     "h": 151,
+     "ax": 58.0,
+     "ay": 133.2,
+     "sx": 0.5522,
+     "sy": 0.2604
+    },
+    {
+     "id": "desk-chair-2",
+     "file": "sprites/occ-midnight-desk-chair-2.png",
+     "w": 107,
+     "h": 153,
+     "ax": 56.7,
+     "ay": 134.4,
+     "sx": 0.5952,
+     "sy": 0.2934
+    },
+    {
+     "id": "desk-chair-3",
+     "file": "sprites/occ-midnight-desk-chair-3.png",
+     "w": 108,
+     "h": 158,
+     "ax": 55.6,
+     "ay": 137.1,
+     "sx": 0.6404,
+     "sy": 0.3281
+    },
+    {
+     "id": "desk-chair-4",
+     "file": "sprites/occ-midnight-desk-chair-4.png",
+     "w": 115,
+     "h": 155,
+     "ax": 69.9,
+     "ay": 135.5,
+     "sx": 0.3983,
+     "sy": 0.3023
+    },
+    {
+     "id": "desk-chair-5",
+     "file": "sprites/occ-midnight-desk-chair-5.png",
+     "w": 116,
+     "h": 159,
+     "ax": 68.7,
+     "ay": 137.7,
+     "sx": 0.4387,
+     "sy": 0.3374
+    },
+    {
+     "id": "desk-chair-6",
+     "file": "sprites/occ-midnight-desk-chair-6.png",
+     "w": 119,
+     "h": 165,
+     "ax": 66.6,
+     "ay": 141.1,
+     "sx": 0.5243,
+     "sy": 0.4116
+    },
+    {
+     "id": "desk-chair-7",
+     "file": "sprites/occ-midnight-desk-chair-7.png",
+     "w": 120,
+     "h": 169,
+     "ax": 65.1,
+     "ay": 143.7,
+     "sx": 0.5716,
+     "sy": 0.4527
+    },
+    {
+     "id": "desk-chair-8",
+     "file": "sprites/occ-midnight-desk-chair-8.png",
+     "w": 122,
+     "h": 172,
+     "ax": 63.2,
+     "ay": 145.0,
+     "sx": 0.6216,
+     "sy": 0.4961
+    },
+    {
+     "id": "easel",
+     "file": "sprites/occ-midnight-easel.png",
+     "w": 192,
+     "h": 257,
+     "ax": 122.8,
+     "ay": 248.2,
+     "sx": 0.3295,
+     "sy": 0.4354
+    },
+    {
+     "id": "help-desk",
+     "file": "sprites/occ-midnight-help-desk.png",
+     "w": 413,
+     "h": 447,
+     "ax": 227.5,
+     "ay": 297.5,
+     "sx": 0.4415,
+     "sy": 0.8553
+    }
+   ]
+  },
+  "linen": {
+   "name": "Linen",
+   "swatch": [
+    "#c4b8a6",
+    "#e9e5de",
+    "#b8b0a4"
+   ],
+   "office": "themes/linen.png",
+   "occluders": [
+    {
+     "id": "meeting-table",
+     "file": "sprites/occ-linen-meeting-table.png",
+     "w": 474,
+     "h": 372,
+     "ax": 252.1,
+     "ay": 244.8,
+     "sx": 0.3138,
+     "sy": 0.5439
+    },
+    {
+     "id": "desk-chair-0",
+     "file": "sprites/occ-linen-desk-chair-0.png",
+     "w": 105,
+     "h": 148,
+     "ax": 59.8,
+     "ay": 131.2,
+     "sx": 0.5112,
+     "sy": 0.229
+    },
+    {
+     "id": "desk-chair-1",
+     "file": "sprites/occ-linen-desk-chair-1.png",
+     "w": 106,
+     "h": 151,
+     "ax": 58.0,
+     "ay": 133.2,
+     "sx": 0.5522,
+     "sy": 0.2604
+    },
+    {
+     "id": "desk-chair-2",
+     "file": "sprites/occ-linen-desk-chair-2.png",
+     "w": 107,
+     "h": 153,
+     "ax": 56.7,
+     "ay": 134.4,
+     "sx": 0.5952,
+     "sy": 0.2934
+    },
+    {
+     "id": "desk-chair-3",
+     "file": "sprites/occ-linen-desk-chair-3.png",
+     "w": 108,
+     "h": 158,
+     "ax": 55.6,
+     "ay": 137.1,
+     "sx": 0.6404,
+     "sy": 0.3281
+    },
+    {
+     "id": "desk-chair-4",
+     "file": "sprites/occ-linen-desk-chair-4.png",
+     "w": 115,
+     "h": 155,
+     "ax": 69.9,
+     "ay": 135.5,
+     "sx": 0.3983,
+     "sy": 0.3023
+    },
+    {
+     "id": "desk-chair-5",
+     "file": "sprites/occ-linen-desk-chair-5.png",
+     "w": 116,
+     "h": 159,
+     "ax": 68.7,
+     "ay": 137.7,
+     "sx": 0.4387,
+     "sy": 0.3374
+    },
+    {
+     "id": "desk-chair-6",
+     "file": "sprites/occ-linen-desk-chair-6.png",
+     "w": 119,
+     "h": 165,
+     "ax": 66.6,
+     "ay": 141.1,
+     "sx": 0.5243,
+     "sy": 0.4116
+    },
+    {
+     "id": "desk-chair-7",
+     "file": "sprites/occ-linen-desk-chair-7.png",
+     "w": 120,
+     "h": 169,
+     "ax": 65.1,
+     "ay": 143.7,
+     "sx": 0.5716,
+     "sy": 0.4527
+    },
+    {
+     "id": "desk-chair-8",
+     "file": "sprites/occ-linen-desk-chair-8.png",
+     "w": 122,
+     "h": 172,
+     "ax": 63.2,
+     "ay": 145.0,
+     "sx": 0.6216,
+     "sy": 0.4961
+    },
+    {
+     "id": "easel",
+     "file": "sprites/occ-linen-easel.png",
+     "w": 192,
+     "h": 257,
+     "ax": 122.8,
+     "ay": 248.2,
+     "sx": 0.3295,
+     "sy": 0.4354
+    },
+    {
+     "id": "help-desk",
+     "file": "sprites/occ-linen-help-desk.png",
+     "w": 413,
+     "h": 447,
+     "ax": 227.5,
+     "ay": 297.5,
+     "sx": 0.4415,
+     "sy": 0.8553
+    }
+   ]
+  }
+ },
+ "themeDefault": "oak",
+ "bg": {
+  "full": [
+   4640,
+   3280
+  ],
+  "lo": [
+   2320,
+   1640
+  ],
+  "tiles": [
+   4,
+   4
+  ]
+ },
+ "helpers": {
+  "ref": {
+   "unit": 27.2177
+  },
+  "desks": [
+   [
+    {
+     "sx": 0.4985,
+     "sy": 0.2093,
+     "unit": 27.2177
+    },
+    {
+     "sx": 0.4807,
+     "sy": 0.21,
+     "unit": 27.2262
+    },
+    {
+     "sx": 0.478,
+     "sy": 0.2224,
+     "unit": 27.3887
+    }
+   ],
+   [
+    {
+     "sx": 0.5386,
+     "sy": 0.2398,
+     "unit": 27.6129
+    },
+    {
+     "sx": 0.5203,
+     "sy": 0.2405,
+     "unit": 27.6216
+    },
+    {
+     "sx": 0.5179,
+     "sy": 0.2535,
+     "unit": 27.7867
+    }
+   ],
+   [
+    {
+     "sx": 0.5806,
+     "sy": 0.2717,
+     "unit": 28.0145
+    },
+    {
+     "sx": 0.5619,
+     "sy": 0.2724,
+     "unit": 28.0233
+    },
+    {
+     "sx": 0.5599,
+     "sy": 0.2861,
+     "unit": 28.191
+    }
+   ],
+   [
+    {
+     "sx": 0.3867,
+     "sy": 0.2803,
+     "unit": 28.1202
+    },
+    {
+     "sx": 0.3678,
+     "sy": 0.281,
+     "unit": 28.1291
+    },
+    {
+     "sx": 0.3638,
+     "sy": 0.2949,
+     "unit": 28.2974
+    }
+   ],
+   [
+    {
+     "sx": 0.6247,
+     "sy": 0.3053,
+     "unit": 28.422
+    },
+    {
+     "sx": 0.6056,
+     "sy": 0.306,
+     "unit": 28.4309
+    },
+    {
+     "sx": 0.604,
+     "sy": 0.3204,
+     "unit": 28.6008
+    }
+   ],
+   [
+    {
+     "sx": 0.4263,
+     "sy": 0.3143,
+     "unit": 28.5291
+    },
+    {
+     "sx": 0.4069,
+     "sy": 0.3151,
+     "unit": 28.5381
+    },
+    {
+     "sx": 0.4032,
+     "sy": 0.3296,
+     "unit": 28.7085
+    }
+   ],
+   [
+    {
+     "sx": 0.5097,
+     "sy": 0.386,
+     "unit": 29.3426
+    },
+    {
+     "sx": 0.4893,
+     "sy": 0.3869,
+     "unit": 29.3518
+    },
+    {
+     "sx": 0.4863,
+     "sy": 0.403,
+     "unit": 29.5252
+    }
+   ],
+   [
+    {
+     "sx": 0.5557,
+     "sy": 0.4256,
+     "unit": 29.7632
+    },
+    {
+     "sx": 0.5349,
+     "sy": 0.4265,
+     "unit": 29.7724
+    },
+    {
+     "sx": 0.5323,
+     "sy": 0.4435,
+     "unit": 29.9466
+    }
+   ],
+   [
+    {
+     "sx": 0.6044,
+     "sy": 0.4675,
+     "unit": 30.1852
+    },
+    {
+     "sx": 0.583,
+     "sy": 0.4684,
+     "unit": 30.1944
+    },
+    {
+     "sx": 0.5809,
+     "sy": 0.4864,
+     "unit": 30.3687
+    }
+   ]
+  ],
+  "sprites": {
+   "nova": [
+    {
+     "file": "sprites/helper-nova-0.png",
+     "w": 94,
+     "h": 183,
+     "ax": 53.2,
+     "ay": 170.6
+    },
+    {
+     "file": "sprites/helper-nova-1.png",
+     "w": 97,
+     "h": 183,
+     "ax": 54.2,
+     "ay": 170.6
+    }
+   ],
+   "moss": [
+    {
+     "file": "sprites/helper-moss-0.png",
+     "w": 84,
+     "h": 183,
+     "ax": 46.2,
+     "ay": 170.6
+    },
+    {
+     "file": "sprites/helper-moss-1.png",
+     "w": 86,
+     "h": 184,
+     "ax": 46.2,
+     "ay": 171.6
+    }
+   ],
+   "pixel": [
+    {
+     "file": "sprites/helper-pixel-0.png",
+     "w": 94,
+     "h": 183,
+     "ax": 53.2,
+     "ay": 170.6
+    },
+    {
+     "file": "sprites/helper-pixel-1.png",
+     "w": 97,
+     "h": 183,
+     "ax": 54.2,
+     "ay": 170.6
+    }
+   ],
+   "rivet": [
+    {
+     "file": "sprites/helper-rivet-0.png",
+     "w": 87,
+     "h": 192,
+     "ax": 46.2,
+     "ay": 179.6
+    },
+    {
+     "file": "sprites/helper-rivet-1.png",
+     "w": 89,
+     "h": 193,
+     "ax": 46.2,
+     "ay": 180.6
+    }
+   ],
+   "juno": [
+    {
+     "file": "sprites/helper-juno-0.png",
+     "w": 93,
+     "h": 186,
+     "ax": 52.2,
+     "ay": 173.6
+    },
+    {
+     "file": "sprites/helper-juno-1.png",
+     "w": 95,
+     "h": 186,
+     "ax": 52.2,
+     "ay": 173.6
+    }
+   ],
+   "koda": [
+    {
+     "file": "sprites/helper-koda-0.png",
+     "w": 94,
+     "h": 196,
+     "ax": 53.2,
+     "ay": 183.6
+    },
+    {
+     "file": "sprites/helper-koda-1.png",
+     "w": 97,
+     "h": 196,
+     "ax": 54.2,
+     "ay": 183.6
+    }
+   ],
+   "luma": [
+    {
+     "file": "sprites/helper-luma-0.png",
+     "w": 94,
+     "h": 183,
+     "ax": 53.2,
+     "ay": 170.6
+    },
+    {
+     "file": "sprites/helper-luma-1.png",
+     "w": 97,
+     "h": 183,
+     "ax": 54.2,
+     "ay": 170.6
+    }
+   ],
+   "ember": [
+    {
+     "file": "sprites/helper-ember-0.png",
+     "w": 94,
+     "h": 183,
+     "ax": 53.2,
+     "ay": 170.6
+    },
+    {
+     "file": "sprites/helper-ember-1.png",
+     "w": 97,
+     "h": 183,
+     "ax": 54.2,
+     "ay": 170.6
+    }
+   ],
+   "milo": [
+    {
+     "file": "sprites/helper-milo-0.png",
+     "w": 101,
+     "h": 219,
+     "ax": 60.2,
+     "ay": 206.6
+    },
+    {
+     "file": "sprites/helper-milo-1.png",
+     "w": 104,
+     "h": 219,
+     "ax": 61.2,
+     "ay": 206.6
+    }
+   ],
+   "echo": [
+    {
+     "file": "sprites/helper-echo-0.png",
+     "w": 97,
+     "h": 186,
+     "ax": 56.2,
+     "ay": 173.6
+    },
+    {
+     "file": "sprites/helper-echo-1.png",
+     "w": 100,
+     "h": 185,
+     "ax": 57.2,
+     "ay": 172.6
+    }
+   ]
+  }
+ },
+ "select": {
+  "w": 320,
+  "h": 740,
+  "fps": 10,
+  "characters": {
+   "nova": {
+    "name": "Nova",
+    "title": "Neon Runner",
+    "number": "01",
+    "quote": "Fast feet. Bright ideas.",
+    "bio": "A fearless courier who can find a shortcut through any sector.",
+    "stats": {
+     "speed": 94,
+     "spark": 78,
+     "grit": 72
+    },
+    "shirt": "#ff5b36",
+    "accent": "#ffca3a",
+    "frames": [
+     "select/nova-00.png",
+     "select/nova-01.png",
+     "select/nova-02.png",
+     "select/nova-03.png",
+     "select/nova-04.png",
+     "select/nova-05.png",
+     "select/nova-06.png",
+     "select/nova-07.png",
+     "select/nova-08.png",
+     "select/nova-09.png",
+     "select/nova-10.png",
+     "select/nova-11.png",
+     "select/nova-12.png",
+     "select/nova-13.png",
+     "select/nova-14.png",
+     "select/nova-15.png",
+     "select/nova-16.png",
+     "select/nova-17.png",
+     "select/nova-18.png",
+     "select/nova-19.png",
+     "select/nova-20.png",
+     "select/nova-21.png",
+     "select/nova-22.png",
+     "select/nova-23.png",
+     "select/nova-24.png",
+     "select/nova-25.png",
+     "select/nova-26.png",
+     "select/nova-27.png",
+     "select/nova-28.png",
+     "select/nova-29.png",
+     "select/nova-30.png",
+     "select/nova-31.png",
+     "select/nova-32.png",
+     "select/nova-33.png",
+     "select/nova-34.png",
+     "select/nova-35.png",
+     "select/nova-36.png",
+     "select/nova-37.png",
+     "select/nova-38.png",
+     "select/nova-39.png",
+     "select/nova-40.png",
+     "select/nova-41.png",
+     "select/nova-42.png",
+     "select/nova-43.png",
+     "select/nova-44.png",
+     "select/nova-45.png",
+     "select/nova-46.png",
+     "select/nova-47.png",
+     "select/nova-48.png",
+     "select/nova-49.png",
+     "select/nova-50.png",
+     "select/nova-51.png",
+     "select/nova-52.png",
+     "select/nova-53.png",
+     "select/nova-54.png",
+     "select/nova-55.png",
+     "select/nova-56.png",
+     "select/nova-57.png",
+     "select/nova-58.png",
+     "select/nova-59.png"
+    ]
+   },
+   "moss": {
+    "name": "Moss",
+    "title": "Wild Signal",
+    "number": "02",
+    "quote": "Stay strange. Stay growing.",
+    "bio": "A tiny forest scout tuned into every frequency in the wild.",
+    "stats": {
+     "speed": 70,
+     "spark": 96,
+     "grit": 74
+    },
+    "shirt": "#557f22",
+    "accent": "#d9f05c",
+    "frames": [
+     "select/moss-00.png",
+     "select/moss-01.png",
+     "select/moss-02.png",
+     "select/moss-03.png",
+     "select/moss-04.png",
+     "select/moss-05.png",
+     "select/moss-06.png",
+     "select/moss-07.png",
+     "select/moss-08.png",
+     "select/moss-09.png",
+     "select/moss-10.png",
+     "select/moss-11.png",
+     "select/moss-12.png",
+     "select/moss-13.png",
+     "select/moss-14.png",
+     "select/moss-15.png",
+     "select/moss-16.png",
+     "select/moss-17.png",
+     "select/moss-18.png",
+     "select/moss-19.png",
+     "select/moss-20.png",
+     "select/moss-21.png",
+     "select/moss-22.png",
+     "select/moss-23.png",
+     "select/moss-24.png",
+     "select/moss-25.png",
+     "select/moss-26.png",
+     "select/moss-27.png",
+     "select/moss-28.png",
+     "select/moss-29.png",
+     "select/moss-30.png",
+     "select/moss-31.png",
+     "select/moss-32.png",
+     "select/moss-33.png",
+     "select/moss-34.png",
+     "select/moss-35.png",
+     "select/moss-36.png",
+     "select/moss-37.png",
+     "select/moss-38.png",
+     "select/moss-39.png",
+     "select/moss-40.png",
+     "select/moss-41.png",
+     "select/moss-42.png",
+     "select/moss-43.png",
+     "select/moss-44.png",
+     "select/moss-45.png",
+     "select/moss-46.png",
+     "select/moss-47.png",
+     "select/moss-48.png",
+     "select/moss-49.png",
+     "select/moss-50.png",
+     "select/moss-51.png",
+     "select/moss-52.png",
+     "select/moss-53.png",
+     "select/moss-54.png",
+     "select/moss-55.png",
+     "select/moss-56.png",
+     "select/moss-57.png",
+     "select/moss-58.png",
+     "select/moss-59.png"
+    ]
+   },
+   "pixel": {
+    "name": "Pixel",
+    "title": "Arcade Ace",
+    "number": "03",
+    "quote": "One more round.",
+    "bio": "A combo-chasing champion with a headset full of victory music.",
+    "stats": {
+     "speed": 82,
+     "spark": 89,
+     "grit": 76
+    },
+    "shirt": "#3367ff",
+    "accent": "#3de1e8",
+    "frames": [
+     "select/pixel-00.png",
+     "select/pixel-01.png",
+     "select/pixel-02.png",
+     "select/pixel-03.png",
+     "select/pixel-04.png",
+     "select/pixel-05.png",
+     "select/pixel-06.png",
+     "select/pixel-07.png",
+     "select/pixel-08.png",
+     "select/pixel-09.png",
+     "select/pixel-10.png",
+     "select/pixel-11.png",
+     "select/pixel-12.png",
+     "select/pixel-13.png",
+     "select/pixel-14.png",
+     "select/pixel-15.png",
+     "select/pixel-16.png",
+     "select/pixel-17.png",
+     "select/pixel-18.png",
+     "select/pixel-19.png",
+     "select/pixel-20.png",
+     "select/pixel-21.png",
+     "select/pixel-22.png",
+     "select/pixel-23.png",
+     "select/pixel-24.png",
+     "select/pixel-25.png",
+     "select/pixel-26.png",
+     "select/pixel-27.png",
+     "select/pixel-28.png",
+     "select/pixel-29.png",
+     "select/pixel-30.png",
+     "select/pixel-31.png",
+     "select/pixel-32.png",
+     "select/pixel-33.png",
+     "select/pixel-34.png",
+     "select/pixel-35.png",
+     "select/pixel-36.png",
+     "select/pixel-37.png",
+     "select/pixel-38.png",
+     "select/pixel-39.png",
+     "select/pixel-40.png",
+     "select/pixel-41.png",
+     "select/pixel-42.png",
+     "select/pixel-43.png",
+     "select/pixel-44.png",
+     "select/pixel-45.png",
+     "select/pixel-46.png",
+     "select/pixel-47.png",
+     "select/pixel-48.png",
+     "select/pixel-49.png",
+     "select/pixel-50.png",
+     "select/pixel-51.png",
+     "select/pixel-52.png",
+     "select/pixel-53.png",
+     "select/pixel-54.png",
+     "select/pixel-55.png",
+     "select/pixel-56.png",
+     "select/pixel-57.png",
+     "select/pixel-58.png",
+     "select/pixel-59.png"
+    ]
+   },
+   "rivet": {
+    "name": "Rivet",
+    "title": "Chrome Heart",
+    "number": "04",
+    "quote": "Built to be kind.",
+    "bio": "An old workshop bot with new tricks and impeccably good manners.",
+    "stats": {
+     "speed": 55,
+     "spark": 84,
+     "grit": 99
+    },
+    "shirt": "#505961",
+    "accent": "#f5b927",
+    "frames": [
+     "select/rivet-00.png",
+     "select/rivet-01.png",
+     "select/rivet-02.png",
+     "select/rivet-03.png",
+     "select/rivet-04.png",
+     "select/rivet-05.png",
+     "select/rivet-06.png",
+     "select/rivet-07.png",
+     "select/rivet-08.png",
+     "select/rivet-09.png",
+     "select/rivet-10.png",
+     "select/rivet-11.png",
+     "select/rivet-12.png",
+     "select/rivet-13.png",
+     "select/rivet-14.png",
+     "select/rivet-15.png",
+     "select/rivet-16.png",
+     "select/rivet-17.png",
+     "select/rivet-18.png",
+     "select/rivet-19.png",
+     "select/rivet-20.png",
+     "select/rivet-21.png",
+     "select/rivet-22.png",
+     "select/rivet-23.png",
+     "select/rivet-24.png",
+     "select/rivet-25.png",
+     "select/rivet-26.png",
+     "select/rivet-27.png",
+     "select/rivet-28.png",
+     "select/rivet-29.png",
+     "select/rivet-30.png",
+     "select/rivet-31.png",
+     "select/rivet-32.png",
+     "select/rivet-33.png",
+     "select/rivet-34.png",
+     "select/rivet-35.png",
+     "select/rivet-36.png",
+     "select/rivet-37.png",
+     "select/rivet-38.png",
+     "select/rivet-39.png",
+     "select/rivet-40.png",
+     "select/rivet-41.png",
+     "select/rivet-42.png",
+     "select/rivet-43.png",
+     "select/rivet-44.png",
+     "select/rivet-45.png",
+     "select/rivet-46.png",
+     "select/rivet-47.png",
+     "select/rivet-48.png",
+     "select/rivet-49.png",
+     "select/rivet-50.png",
+     "select/rivet-51.png",
+     "select/rivet-52.png",
+     "select/rivet-53.png",
+     "select/rivet-54.png",
+     "select/rivet-55.png",
+     "select/rivet-56.png",
+     "select/rivet-57.png",
+     "select/rivet-58.png",
+     "select/rivet-59.png"
+    ]
+   },
+   "juno": {
+    "name": "Juno",
+    "title": "Sky Captain",
+    "number": "05",
+    "quote": "Eyes up, crew.",
+    "bio": "A cool-headed pilot who never leaves a teammate behind.",
+    "stats": {
+     "speed": 77,
+     "spark": 85,
+     "grit": 88
+    },
+    "shirt": "#25b98b",
+    "accent": "#ffc94d",
+    "frames": [
+     "select/juno-00.png",
+     "select/juno-01.png",
+     "select/juno-02.png",
+     "select/juno-03.png",
+     "select/juno-04.png",
+     "select/juno-05.png",
+     "select/juno-06.png",
+     "select/juno-07.png",
+     "select/juno-08.png",
+     "select/juno-09.png",
+     "select/juno-10.png",
+     "select/juno-11.png",
+     "select/juno-12.png",
+     "select/juno-13.png",
+     "select/juno-14.png",
+     "select/juno-15.png",
+     "select/juno-16.png",
+     "select/juno-17.png",
+     "select/juno-18.png",
+     "select/juno-19.png",
+     "select/juno-20.png",
+     "select/juno-21.png",
+     "select/juno-22.png",
+     "select/juno-23.png",
+     "select/juno-24.png",
+     "select/juno-25.png",
+     "select/juno-26.png",
+     "select/juno-27.png",
+     "select/juno-28.png",
+     "select/juno-29.png",
+     "select/juno-30.png",
+     "select/juno-31.png",
+     "select/juno-32.png",
+     "select/juno-33.png",
+     "select/juno-34.png",
+     "select/juno-35.png",
+     "select/juno-36.png",
+     "select/juno-37.png",
+     "select/juno-38.png",
+     "select/juno-39.png",
+     "select/juno-40.png",
+     "select/juno-41.png",
+     "select/juno-42.png",
+     "select/juno-43.png",
+     "select/juno-44.png",
+     "select/juno-45.png",
+     "select/juno-46.png",
+     "select/juno-47.png",
+     "select/juno-48.png",
+     "select/juno-49.png",
+     "select/juno-50.png",
+     "select/juno-51.png",
+     "select/juno-52.png",
+     "select/juno-53.png",
+     "select/juno-54.png",
+     "select/juno-55.png",
+     "select/juno-56.png",
+     "select/juno-57.png",
+     "select/juno-58.png",
+     "select/juno-59.png"
+    ]
+   },
+   "koda": {
+    "name": "Koda",
+    "title": "Street Legend",
+    "number": "06",
+    "quote": "Make some noise.",
+    "bio": "Part beat-maker, part board-rider, and always the main event.",
+    "stats": {
+     "speed": 90,
+     "spark": 91,
+     "grit": 68
+    },
+    "shirt": "#f3bd18",
+    "accent": "#823ce0",
+    "frames": [
+     "select/koda-00.png",
+     "select/koda-01.png",
+     "select/koda-02.png",
+     "select/koda-03.png",
+     "select/koda-04.png",
+     "select/koda-05.png",
+     "select/koda-06.png",
+     "select/koda-07.png",
+     "select/koda-08.png",
+     "select/koda-09.png",
+     "select/koda-10.png",
+     "select/koda-11.png",
+     "select/koda-12.png",
+     "select/koda-13.png",
+     "select/koda-14.png",
+     "select/koda-15.png",
+     "select/koda-16.png",
+     "select/koda-17.png",
+     "select/koda-18.png",
+     "select/koda-19.png",
+     "select/koda-20.png",
+     "select/koda-21.png",
+     "select/koda-22.png",
+     "select/koda-23.png",
+     "select/koda-24.png",
+     "select/koda-25.png",
+     "select/koda-26.png",
+     "select/koda-27.png",
+     "select/koda-28.png",
+     "select/koda-29.png",
+     "select/koda-30.png",
+     "select/koda-31.png",
+     "select/koda-32.png",
+     "select/koda-33.png",
+     "select/koda-34.png",
+     "select/koda-35.png",
+     "select/koda-36.png",
+     "select/koda-37.png",
+     "select/koda-38.png",
+     "select/koda-39.png",
+     "select/koda-40.png",
+     "select/koda-41.png",
+     "select/koda-42.png",
+     "select/koda-43.png",
+     "select/koda-44.png",
+     "select/koda-45.png",
+     "select/koda-46.png",
+     "select/koda-47.png",
+     "select/koda-48.png",
+     "select/koda-49.png",
+     "select/koda-50.png",
+     "select/koda-51.png",
+     "select/koda-52.png",
+     "select/koda-53.png",
+     "select/koda-54.png",
+     "select/koda-55.png",
+     "select/koda-56.png",
+     "select/koda-57.png",
+     "select/koda-58.png",
+     "select/koda-59.png"
+    ]
+   },
+   "luma": {
+    "name": "Luma",
+    "title": "Dream Coder",
+    "number": "07",
+    "quote": "Imagine it. Build it.",
+    "bio": "A soft-spoken inventor whose pocket-sized ideas become big adventures.",
+    "stats": {
+     "speed": 68,
+     "spark": 100,
+     "grit": 71
+    },
+    "shirt": "#a85de1",
+    "accent": "#66e3d1",
+    "frames": [
+     "select/luma-00.png",
+     "select/luma-01.png",
+     "select/luma-02.png",
+     "select/luma-03.png",
+     "select/luma-04.png",
+     "select/luma-05.png",
+     "select/luma-06.png",
+     "select/luma-07.png",
+     "select/luma-08.png",
+     "select/luma-09.png",
+     "select/luma-10.png",
+     "select/luma-11.png",
+     "select/luma-12.png",
+     "select/luma-13.png",
+     "select/luma-14.png",
+     "select/luma-15.png",
+     "select/luma-16.png",
+     "select/luma-17.png",
+     "select/luma-18.png",
+     "select/luma-19.png",
+     "select/luma-20.png",
+     "select/luma-21.png",
+     "select/luma-22.png",
+     "select/luma-23.png",
+     "select/luma-24.png",
+     "select/luma-25.png",
+     "select/luma-26.png",
+     "select/luma-27.png",
+     "select/luma-28.png",
+     "select/luma-29.png",
+     "select/luma-30.png",
+     "select/luma-31.png",
+     "select/luma-32.png",
+     "select/luma-33.png",
+     "select/luma-34.png",
+     "select/luma-35.png",
+     "select/luma-36.png",
+     "select/luma-37.png",
+     "select/luma-38.png",
+     "select/luma-39.png",
+     "select/luma-40.png",
+     "select/luma-41.png",
+     "select/luma-42.png",
+     "select/luma-43.png",
+     "select/luma-44.png",
+     "select/luma-45.png",
+     "select/luma-46.png",
+     "select/luma-47.png",
+     "select/luma-48.png",
+     "select/luma-49.png",
+     "select/luma-50.png",
+     "select/luma-51.png",
+     "select/luma-52.png",
+     "select/luma-53.png",
+     "select/luma-54.png",
+     "select/luma-55.png",
+     "select/luma-56.png",
+     "select/luma-57.png",
+     "select/luma-58.png",
+     "select/luma-59.png"
+    ]
+   },
+   "ember": {
+    "name": "Ember",
+    "title": "Heat Seeker",
+    "number": "08",
+    "quote": "Turn it all the way up.",
+    "bio": "A bold mechanic who treats every impossible job like a warm-up.",
+    "stats": {
+     "speed": 73,
+     "spark": 79,
+     "grit": 97
+    },
+    "shirt": "#ef4b2f",
+    "accent": "#ffe05c",
+    "frames": [
+     "select/ember-00.png",
+     "select/ember-01.png",
+     "select/ember-02.png",
+     "select/ember-03.png",
+     "select/ember-04.png",
+     "select/ember-05.png",
+     "select/ember-06.png",
+     "select/ember-07.png",
+     "select/ember-08.png",
+     "select/ember-09.png",
+     "select/ember-10.png",
+     "select/ember-11.png",
+     "select/ember-12.png",
+     "select/ember-13.png",
+     "select/ember-14.png",
+     "select/ember-15.png",
+     "select/ember-16.png",
+     "select/ember-17.png",
+     "select/ember-18.png",
+     "select/ember-19.png",
+     "select/ember-20.png",
+     "select/ember-21.png",
+     "select/ember-22.png",
+     "select/ember-23.png",
+     "select/ember-24.png",
+     "select/ember-25.png",
+     "select/ember-26.png",
+     "select/ember-27.png",
+     "select/ember-28.png",
+     "select/ember-29.png",
+     "select/ember-30.png",
+     "select/ember-31.png",
+     "select/ember-32.png",
+     "select/ember-33.png",
+     "select/ember-34.png",
+     "select/ember-35.png",
+     "select/ember-36.png",
+     "select/ember-37.png",
+     "select/ember-38.png",
+     "select/ember-39.png",
+     "select/ember-40.png",
+     "select/ember-41.png",
+     "select/ember-42.png",
+     "select/ember-43.png",
+     "select/ember-44.png",
+     "select/ember-45.png",
+     "select/ember-46.png",
+     "select/ember-47.png",
+     "select/ember-48.png",
+     "select/ember-49.png",
+     "select/ember-50.png",
+     "select/ember-51.png",
+     "select/ember-52.png",
+     "select/ember-53.png",
+     "select/ember-54.png",
+     "select/ember-55.png",
+     "select/ember-56.png",
+     "select/ember-57.png",
+     "select/ember-58.png",
+     "select/ember-59.png"
+    ]
+   },
+   "milo": {
+    "name": "Milo",
+    "title": "Cozy Wizard",
+    "number": "09",
+    "quote": "Magic likes a little mess.",
+    "bio": "A wandering spell collector with deep pockets and zero sense of direction.",
+    "stats": {
+     "speed": 58,
+     "spark": 98,
+     "grit": 82
+    },
+    "shirt": "#594337",
+    "accent": "#84b94a",
+    "frames": [
+     "select/milo-00.png",
+     "select/milo-01.png",
+     "select/milo-02.png",
+     "select/milo-03.png",
+     "select/milo-04.png",
+     "select/milo-05.png",
+     "select/milo-06.png",
+     "select/milo-07.png",
+     "select/milo-08.png",
+     "select/milo-09.png",
+     "select/milo-10.png",
+     "select/milo-11.png",
+     "select/milo-12.png",
+     "select/milo-13.png",
+     "select/milo-14.png",
+     "select/milo-15.png",
+     "select/milo-16.png",
+     "select/milo-17.png",
+     "select/milo-18.png",
+     "select/milo-19.png",
+     "select/milo-20.png",
+     "select/milo-21.png",
+     "select/milo-22.png",
+     "select/milo-23.png",
+     "select/milo-24.png",
+     "select/milo-25.png",
+     "select/milo-26.png",
+     "select/milo-27.png",
+     "select/milo-28.png",
+     "select/milo-29.png",
+     "select/milo-30.png",
+     "select/milo-31.png",
+     "select/milo-32.png",
+     "select/milo-33.png",
+     "select/milo-34.png",
+     "select/milo-35.png",
+     "select/milo-36.png",
+     "select/milo-37.png",
+     "select/milo-38.png",
+     "select/milo-39.png",
+     "select/milo-40.png",
+     "select/milo-41.png",
+     "select/milo-42.png",
+     "select/milo-43.png",
+     "select/milo-44.png",
+     "select/milo-45.png",
+     "select/milo-46.png",
+     "select/milo-47.png",
+     "select/milo-48.png",
+     "select/milo-49.png",
+     "select/milo-50.png",
+     "select/milo-51.png",
+     "select/milo-52.png",
+     "select/milo-53.png",
+     "select/milo-54.png",
+     "select/milo-55.png",
+     "select/milo-56.png",
+     "select/milo-57.png",
+     "select/milo-58.png",
+     "select/milo-59.png"
+    ]
+   },
+   "echo": {
+    "name": "Echo",
+    "title": "Night Scout",
+    "number": "10",
+    "quote": "Quiet is a superpower.",
+    "bio": "A rooftop explorer who maps the city while everybody else sleeps.",
+    "stats": {
+     "speed": 88,
+     "spark": 72,
+     "grit": 90
+    },
+    "shirt": "#202227",
+    "accent": "#58d9ba",
+    "frames": [
+     "select/echo-00.png",
+     "select/echo-01.png",
+     "select/echo-02.png",
+     "select/echo-03.png",
+     "select/echo-04.png",
+     "select/echo-05.png",
+     "select/echo-06.png",
+     "select/echo-07.png",
+     "select/echo-08.png",
+     "select/echo-09.png",
+     "select/echo-10.png",
+     "select/echo-11.png",
+     "select/echo-12.png",
+     "select/echo-13.png",
+     "select/echo-14.png",
+     "select/echo-15.png",
+     "select/echo-16.png",
+     "select/echo-17.png",
+     "select/echo-18.png",
+     "select/echo-19.png",
+     "select/echo-20.png",
+     "select/echo-21.png",
+     "select/echo-22.png",
+     "select/echo-23.png",
+     "select/echo-24.png",
+     "select/echo-25.png",
+     "select/echo-26.png",
+     "select/echo-27.png",
+     "select/echo-28.png",
+     "select/echo-29.png",
+     "select/echo-30.png",
+     "select/echo-31.png",
+     "select/echo-32.png",
+     "select/echo-33.png",
+     "select/echo-34.png",
+     "select/echo-35.png",
+     "select/echo-36.png",
+     "select/echo-37.png",
+     "select/echo-38.png",
+     "select/echo-39.png",
+     "select/echo-40.png",
+     "select/echo-41.png",
+     "select/echo-42.png",
+     "select/echo-43.png",
+     "select/echo-44.png",
+     "select/echo-45.png",
+     "select/echo-46.png",
+     "select/echo-47.png",
+     "select/echo-48.png",
+     "select/echo-49.png",
+     "select/echo-50.png",
+     "select/echo-51.png",
+     "select/echo-52.png",
+     "select/echo-53.png",
+     "select/echo-54.png",
+     "select/echo-55.png",
+     "select/echo-56.png",
+     "select/echo-57.png",
+     "select/echo-58.png",
+     "select/echo-59.png"
+    ]
+   }
+  }
+ }
+}
