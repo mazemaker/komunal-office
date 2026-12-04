@@ -1,14 +1,22 @@
 # Recipe: Komunal Office
 
-A Herdr layout: Herdr's main layout (sidebar, tabs, the active tab's panes, status bar) with a
-panel on the right where every agent is a character in a voxel office. The files here are one
+A Herdr layout: Herdr's main layout as of 0.1.19 (sidebar, tabs joined to the terminal "sheet",
+pane headers with the git branch, no status row) with a panel on the right, inside the sheet, where
+every agent is a character in a voxel office. The files here are one
 build of this recipe; README.md says what a person gets.
 
 ## The layout (`layouts/komunal-office.json`)
 
-Herdr's main layout, with three changes:
-- the `tabs` block shows `tabs-chat`, the `agents` block shows `agents-cast`;
-- the work row gets a right block `bullpen-panel` (420 px, 44 to 900, resizable) showing `bullpen`.
+Herdr's main layout (0.1.20: `sheet-side` sidebar parts, `sheet-pane` headers with
+`program_background`, bare `files` and `changes`, rounded `sheet`), with these changes:
+- `title` "Komunal Office", `preview` `layouts/komunal-office.svg`;
+- the `tabs` block shows `tabs-chat`, the `agents` block shows `agents-cast` (the sidebar's top,
+  Spaces and footer stay Herdr's `sheet-side`);
+- the `sheet` row gets a last child, column `bullpen-panel` (420 px, 44 to 900, behind the sheet's
+  divider) holding block `bullpen-body` showing `bullpen`; a column so Pane gaps can round it;
+- options: Herdr's four (`pane_gaps`, whose `set` also rounds `bullpen-panel` like `panel`;
+  `sidebar_button`; `space_marks`; `helpers`), then `office` (switch, off hides `bullpen-panel`),
+  `office_banter` and `office_cat` (switches the mod reads with `layoutOptions()`).
 
 ## `bullpen`: the office panel
 
@@ -22,9 +30,12 @@ Herdr's main layout, with three changes:
   meeting table, coffee, bed). An agent that starts working beams to its desk (ring and beam).
 - **Over the room:** speech bubbles for lounge banter (`banter.json`); a dark bubble over a working
   agent saying its newest tool call ("Edited main.js"), a red one over a blocked agent ("Needs
-  you"); an office cat; zoom chips (All, Desks, Lounge, Meeting, Gaming, Help desk), wheel and
+  you", or the question on its screen); a working agent without a transcript (Codex, Pi) says the
+  newest line on its screen; an office cat; how long since a state changed is `AgentInfo.since`; zoom chips (All, Desks, Lounge, Meeting, Gaming, Help desk), wheel and
   double-click zoom, drag to pan; click a character to peek at its terminal, right-click to go there.
-- **Under the room:** who needs you (with Go), status counts, today's numbers (turns, edits,
+- **Under the room:** who needs you (with Go; a blocked agent's card shows the question on its
+  screen, read with `terminalRows`, and for Claude Code or Codex **Yes** and **Esc**, sent with
+  `terminal.send_key` `enter` / `escape`), status counts, today's numbers (turns, edits,
   commands), working agents over the last hour, and the Activity feed.
 - **Activity:** Claude Code transcripts (session from herdr-core's resume note
   `~/.local/state/herdr-core-resume/default/<terminal>.json`, transcript under `~/.claude/projects/`),
@@ -44,11 +55,16 @@ Herdr's main layout, with three changes:
 
 ## `agents-cast`: the Agents list
 
-Herdr's `agents` mod, with each row's face from the panel's cast (`bullpen-cast.json` and the
-queue sprites), what it is doing under its name, and Claude Code sub-agents as rows under their
-agent. Clicking a face (or right-clicking a row) opens the character select for that agent.
+The Agents part of Herdr's `sheet-side` mod (`agents.js`, its heading "Agents 6 · 2 need you", the
+rail), with each row's face from the panel's cast (`bullpen-cast.json` and the queue sprites), what
+it is doing under its name, Claude Code sub-agents (`subagents.pl`) as helpers after the pane ones,
+working shown as twinkling stars, and ages from `AgentInfo.since`. Clicking a face (or
+right-clicking a row) opens the character select for that agent; the sort button opens Herdr's own
+`agents` sort menu.
 
 ## `tabs-chat`: the tab bar
 
-Herdr's `tabs` mod with **+** right after the last tab: herdr-chat's launcher when `mods/new-chat`
-is installed, else Herdr's `new-menu`.
+Herdr's `sheet-tabs` mod (the active tab joins the sheet and takes the program's background) with
+**+** opening herdr-chat's launcher when `mods/new-chat` is installed (a right click: Herdr's
+`new-menu`), else Herdr's `new-menu`. In a layout with a `chat-body` stack (herdr-chat's chat
+layout) it switches that stack between the chat and the tab's own panes.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 92">
+  <rect width="144" height="92" rx="8" fill="black"/>
+  <rect width="144" height="92" rx="8" fill="white" opacity=".11"/>
+  <!-- the sheet: the active tab joined to the terminal, the office on its right -->
+  <path fill="white" opacity=".18" d="M46 16V8a4 4 0 0 1 4-4h21a4 4 0 0 1 4 4v8h57a6 6 0 0 1 6 6v56a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z"/>
+  <path fill="none" stroke="black" opacity=".45" d="M90 16v68"/>
+  <!-- sidebar: spaces, then agents with their faces -->
+  <g fill="white" opacity=".5">
+    <rect x="6" y="6" width="23" height="6" rx="2"/>
+    <path d="M8 21h16v2H8zm0 7h18v2H8zm0 7h13v2H8zM14 50h12v2H14zm0 9h14v2H14zm0 9h10v2H14zM51 9h18v2H51zm29 0h10v2H80zM42 23h26v2H42z"/>
+  </g>
+  <rect x="7" y="48" width="5" height="5" rx="1.5" fill="#f59e0b"/>
+  <rect x="7" y="57" width="5" height="5" rx="1.5" fill="#60a5fa"/>
+  <rect x="7" y="66" width="5" height="5" rx="1.5" fill="#f472b6"/>
+  <!-- terminal -->
+  <path fill="white" opacity=".28" d="M43 32h35v2H43zm0 6h29v2H43zm0 6h37v2H43zm0 6h24v2H43z"/>
+  <!-- the office: an isometric floor with desks and agents -->
+  <path fill="white" opacity=".22" d="M114 30l20 11-20 11-20-11z"/>
+  <g fill="white" opacity=".45">
+    <path d="M108 36l4 2-4 2-4-2zm10 0l4 2-4 2-4-2zm-5 6l4 2-4 2-4-2z"/>
+  </g>
+  <circle cx="108" cy="35" r="1.6" fill="#f59e0b"/>
+  <circle cx="118" cy="35" r="1.6" fill="#60a5fa"/>
+  <circle cx="126" cy="44" r="1.6" fill="#f472b6"/>
+  <g fill="white" opacity=".3">
+    <path d="M95 60h37v2H95zm0 6h30v2H95zm0 6h34v2H95z"/>
+  </g>
+  <rect x="95" y="20" width="22" height="3" rx="1.5" fill="white" opacity=".5"/>
+</svg>

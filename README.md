@@ -17,9 +17,9 @@ https://github.com/user-attachments/assets/7e49aa41-49e9-480b-a3e0-013b3b0b1ab1
 |---|---|
 | **The office** (right panel) | Each agent is a character. Desk = working, lounge = idle, help desk = needs you. A bubble over a working agent's head says what it's doing ("Edited main.js"); a red one says "Needs you". Zoom to an area with the chips under it, and pick one of 7 room themes. |
 | **Activity** (under the office) | A live feed of what your agents do: commands, edits, what they were asked. The **All agents ▾** button filters it to one agent. |
-| **Agents list** (left sidebar) | Herdr's agent list, with each agent's character face. **Click a face** to pick another character. |
+| **Agents list** (left sidebar) | Herdr's new agent list ("Agents 6", who needs you, Working / Done / Idle), with each agent's character face and what it is doing under its name. **Click a face** to pick another character. Claude Code's own sub-agents show as helpers under their agent. Above it, Herdr's own Spaces list, search and fold button. |
 | **Character select** | An arcade-style window: the character large and animated, with its stats. ← → to browse, Enter to pick, Esc to close. Picking one another agent has swaps the two. |
-| **Tab bar** | Herdr's tabs with a **+** right after the last one. |
+| **Tab bar and panes** | Herdr's new look: the active tab joins the terminal and takes the color of the program in it, pane headers show the folder and git branch, full-screen programs go edge to edge. **+** sits right after the last tab. |
 
 ## Install
 
@@ -35,7 +35,7 @@ herdr-app do layout.switch '{"name":"komunal-office"}'
 
 Your own layout stays as it was: **Ctrl-Shift-L** switches back.
 
-**Needs:** Herdr 0.1.18 or newer (tested on macOS) and `perl` (macOS has it). The activity feed,
+**Needs:** Herdr 0.1.19 or newer (tested on 0.1.20, macOS) and `perl` (macOS has it). The activity feed,
 the bubbles and the sub-agent helpers read **Claude Code**'s transcripts; other agents (Codex, Pi, …)
 still get a character and their status, without the details.
 
@@ -43,6 +43,12 @@ still get a character and their status, without the details.
 
 - **Change an agent's character:** click its face in the Agents list (or right-click its row).
 - **See one agent's activity:** Activity → **All agents ▾** → pick the agent.
+- **Answer from the office:** when a Claude Code or Codex agent asks something ("Do you want to
+  proceed?"), its card under the office shows the question with **Yes** (Enter) and **Esc**. They
+  appear while that terminal is on screen somewhere.
+- **Settings › Look**, while this layout is on: pane gaps, what the sidebar button does, space
+  marks (color dots or letters), helpers shown or folded, and the office panel, lounge chatter
+  and office cat on or off.
 - **Change the room:** the **Theme** chip on the office. Oak, Nordic, Walnut, Studio, Sakura,
   Midnight, Linen.
 - **Zoom:** the chips under the office (Desks, Lounge, Meeting, Gaming, Help desk), the mouse wheel,
@@ -58,6 +64,9 @@ Everything stays on your computer. The mods:
 - read Claude Code's transcripts (`~/.claude/projects/`) and Herdr's own resume notes, to show
   what agents are doing;
 - run small local commands for that: `sh`, `perl`, `tail`, `wc`, `head`, `find`, `ls`, `test`;
+- read the bottom 40 lines of an agent's screen while its terminal is shown, for the question in a
+  "needs you" card and the bubbles of agents without a transcript (Codex, Pi, …);
+- send one key (Enter or Esc) to an agent only when you click **Yes** or **Esc** on its card;
 - talk only to `127.0.0.1` (an optional local Bullpen server), never to the internet.
 
 `agents-cast` uses the faces and the sub-agent script from `bullpen`, so keep the three mods together.
@@ -70,13 +79,13 @@ Without it, **+** opens Herdr's own new menu.
 
 ## Remove
 
-Delete `layouts/komunal-office.json` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat` from
+Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat` from
 `~/.config/herdr-app/`, and switch to another layout.
 
 ## Credits
 
 - Characters, office and art: rendered from [Bullpen](https://github.com/screenagers-io/bullpen)
   (MIT, © Screenagers).
-- `mods/tabs-chat` and `mods/agents-cast` are Herdr's own `tabs` and `agents` mods, changed
+- `mods/tabs-chat` and `mods/agents-cast` are Herdr's own `sheet-tabs` and `sheet-side` mods, changed
   (Apache-2.0, see `LICENSE-Herdr.txt` in each).
 - Everything else: MIT, see [LICENSE](LICENSE).

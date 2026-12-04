@@ -7,7 +7,7 @@
 // (start-office.sh). Optional config.json next to this file: {"port": 4812, "bullpen": "<checkout>"}.
 import { View, div, image } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { agents, panes, theme, run, props, closeOverlay, openOverlay, shared, nextCommand, focused, readTextFile, writeTextFile, checking, appHome, home, exec, hc, layout, setShared, window as appWindow } from "herdr";
+import { agents, panes, theme, run, props, closeOverlay, openOverlay, shared, nextCommand, focused, readTextFile, writeTextFile, checking, appHome, home, exec, hc, layout, layoutOptions, terminalRows, setShared, window as appWindow } from "herdr";
 
 const IMG_W = 870, IMG_H = 615;
 const HELPER_MAX = 3, HELPER_FADE = 400;   // helpers at a desk (as many as Bullpen huddles), their fade (ms)
@@ -51,6 +51,41 @@ const TITLE = "Komunal Office";
 const SHOW_3D = false;   // the header's "View in full 3D" button (open3d), hidden for now
 const BLOCK = "bullpen-panel";        // the layout block id this mod collapses and expands
 const RAIL = 44, WIDE = 420;
+
+// The layout's options (Settings > Look): office_banter and office_cat are on unless set off; a
+// layout that doesn't declare them (the chat layout) gets them on.
+const opt = (key) => { try { return layoutOptions()?.[key]; } catch (_e) { return undefined; } };
+const optOn = (key) => opt(key) !== false;
+
+// When an agent's state last changed: Herdr's own time (AgentInfo.since), else the core's status_ms
+// read with `hc get` (older cores for remote agents).
+const sinceOf = (a, fallback) => (typeof a?.since === "number" ? a.since : fallback?.get(a?.address) || 0);
+
+// Reading an agent's screen (terminalRows): frames and spinners out, so a line reads as words.
+const FRAME = /[│┃╭╮╰╯─━┌┐└┘├┤┬┴┼═║╔╗╚╝▌▐█░▒▓⎿]/g;
+const LEAD = /^[⏺●•·✻✶✳✢✽*◐◓◑◒⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏\s]+/u;
+const letters = (t) => (t.match(/\p{L}/gu) || []).length;
+const screenText = (line) => line.replace(FRAME, " ").replace(/\s+/g, " ").trim();
+// The newest line that says something: not empty or a frame, not the input prompt, not a key hint.
+function screenSays(lines) {
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const t = screenText(lines[i]).replace(LEAD, "");
+    if (letters(t) < 3 || /^[>❯›$%#]/.test(t)) continue;
+    if (/^tip:|esc to (interrupt|cancel)|for shortcuts|shift\+tab|\? for help|ctrl\+[a-z] to/i.test(t)) continue;
+    return t;
+  }
+  return null;
+}
+// The question a blocked agent is asking ("Do you want to proceed?"), from the bottom 30 lines.
+function screenAsks(lines) {
+  for (let i = lines.length - 1; i >= Math.max(0, lines.length - 30); i--) {
+    const t = screenText(lines[i]).replace(LEAD, "");
+    if (/\?$/.test(t) && letters(t) >= 6) return t;
+  }
+  return null;
+}
+// Agents whose permission prompts take Enter for yes and Esc for no.
+const ANSWERS = new Set(["claude-code", "codex"]);
 
 function hash(text) {
   let h = 2166136261;
@@ -243,8 +278,8 @@ export default class Bullpen extends View {
     if (!checking()) cx.spawn(async (cx) => {
       for (;;) {
         if (appWindow()?.visible === false) { this.tp.clear(); await cx.sleep(500); continue; }
-        const now = Date.now(), talk = this.chatTick(now), cat = this.catTick(now);
-        if (this.tp.size || this.kittyMoving(now)) {
+        const now = Date.now(), catOn = optOn("office_cat"), talk = this.chatTick(now), cat = catOn && this.catTick(now);
+        if (this.tp.size || (catOn && this.kittyMoving(now))) {
           for (const tp of this.tp.values()) if (tp.t0 == null) tp.t0 = now;
           cx.notify();
           await cx.sleep(this.tp.size ? 33 : 80);   // a teleport at 30 frames a second, a walking cat at 12
@@ -301,7 +336,7 @@ export default class Bullpen extends View {
   async refreshExtras() {
     const list = this.lastList || [];
     const since = new Map();
-    await Promise.all(list.map(async (a) => {
+    await Promise.all(list.filter((a) => typeof a.since !== "number").map(async (a) => {
       try {
         const r = await hc(["get", a.address, "--json"]);
         const v = r.code === 0 ? JSON.parse(r.stdout) : null;
@@ -463,7 +498,7 @@ export default class Bullpen extends View {
     const layer = mv(div().id("bp-layer").absolute().left(-ox).top(-oy).w(W).h(H))
       .children(this.background(W, H, ox, oy, w, h, mv))
       .children(this.cast
-        ? [...people.flatMap((p) => this.figure(p, W, H, t, mv)), ...this.occluders(W, mv), ...this.kittyParts(W, H, mv), ...this.helperParts(W, H, mv)]
+        ? [...people.flatMap((p) => this.figure(p, W, H, t, mv)), ...this.occluders(W, mv), ...(optOn("office_cat") ? this.kittyParts(W, H, mv) : []), ...this.helperParts(W, H, mv)]
             .sort((x, y) => x.depth - y.depth).map((d) => d.el)
         : people.map((p) => this.marker(p.a, this.desks[p.i], p.i, W, H, t)))
       .children(this.cast ? this.bubbles(people, W, H, ox, w) : []);
@@ -719,6 +754,11 @@ export default class Bullpen extends View {
   chatTick(now) {
     const g = this.chat;
     let changed = false;
+    if (!optOn("office_banter")) {                    // Settings > Look: lounge chatter off
+      if (!g.active && !g.bubbles.size) return false;
+      g.active = null; g.bubbles.clear();
+      return true;
+    }
     const where = (addr) => { const s = this.lastSpot && this.lastSpot.get(addr); return s && s.status === "idle" && !this.tp.has(addr) ? s.key.split(":")[0] : null; };
     for (const [addr, b] of g.bubbles) {
       const at = where(addr);
@@ -794,7 +834,7 @@ export default class Bullpen extends View {
       const [x, y] = head(p);
       return this.doingBubble(`bp-doing-${p.a.address}`, x, y, doing, p.a.status === "blocked", ox, vw);
     }).filter(Boolean);
-    const cat = this.kittyBubble(W, H);
+    const cat = optOn("office_cat") && this.kittyBubble(W, H);
     if (cat) out.push(cat);
     return out;
   }
@@ -813,13 +853,35 @@ export default class Bullpen extends View {
   // its description, as the feed words it), else Bullpen's last tool, else "Working…". A blocked
   // agent: "Needs you". Others: none.
   bubbleDoing(a, now) {
-    if (a.status === "blocked") return "Needs you";
+    if (a.status === "blocked") { const lines = this.screenOf(a.address); return (lines && screenAsks(lines)) || "Needs you"; }
     if (a.status !== "working") return null;
     let last = null;
     for (const e of this.activity) if (e.who === a.address && e.kind === "tool" && (!last || e.ts > last.ts)) last = e;
     if (last && now - last.ts < 180000) return `${last.verb} ${last.what || ""}`.trim();
     if (this.live?.byPane.get(a.address)?.lastTool) return this.doing(a);
-    return "Working…";
+    // No transcript to read (Codex, Pi, …): the newest line on its screen. Claude Code's own screen
+    // shows tips and its status line, so it waits for the feed instead.
+    if (a.app === "claude-code") return "Working…";
+    const lines = this.screenOf(a.address), said = lines && screenSays(lines);
+    return said || "Working…";
+  }
+
+  // The bottom 40 lines of an agent's screen as text (Herdr's terminalRows, only while its terminal
+  // has a view), kept for 1.5 s; null without a view.
+  screenOf(addr) {
+    const now = Date.now(), seen = (this.screens ??= new Map()).get(addr);
+    if (seen && now - seen.at < 1500) return seen.lines;
+    let lines = null;
+    try {
+      const top = terminalRows(addr, 0, 0);
+      if (top && top.total > 0) {
+        const from = Math.max(0, top.total - 40);
+        const got = terminalRows(addr, from, top.total - from);
+        if (got) lines = got.rows.map((r) => r.cells.map((c) => c.text || " ").join("").trimEnd());
+      }
+    } catch (_e) { lines = null; }
+    this.screens.set(addr, { at: now, lines });
+    return lines;
   }
 
   // A doing bubble: dark (a speech bubble is light), smaller, a status dot first. Its tail stays on
@@ -1277,31 +1339,44 @@ export default class Bullpen extends View {
   // Above the office: who needs you (blocked first, then done), or a calm summary.
   needsYou(list, w, t) {
     const urgent = list.filter((a) => a.status === "blocked" || a.status === "done")
-      .sort((a, b) => URGENCY[a.status] - URGENCY[b.status] || (this.since?.get(a.address) || 0) - (this.since?.get(b.address) || 0));
+      .sort((a, b) => URGENCY[a.status] - URGENCY[b.status] || sinceOf(a, this.since) - sinceOf(b, this.since));
     if (!urgent.length) {
       const working = list.filter((a) => a.status === "working").length, idle = list.filter((a) => a.status === "idle");
       let longest = null;
-      for (const a of idle) { const s = this.since?.get(a.address); if (s && (!longest || s < longest.s)) longest = { a, s }; }
+      for (const a of idle) { const s = sinceOf(a, this.since); if (s && (!longest || s < longest.s)) longest = { a, s }; }
       const parts = [working ? `${working} working` : null, idle.length ? `${idle.length} idle` : null].filter(Boolean);
       const text = list.length ? `All quiet · ${parts.join(" · ")}${longest ? ` · longest idle: ${nameOf(longest.a)} ${ago(longest.s)}` : ""}` : "No agents yet";
       return h_flex().h(30).px(10).gap(8).items_center().rounded(8).bg(t.raised).border_1().border_color(t.border)
         .child(div().flex_shrink_0().w(8).h(8).rounded(4).bg(working ? t.working : t.idle))
         .child(div().flex_1().min_w(0).text_size(11.5).text_color(t.muted).truncate().child(text));
     }
-    const fit = Math.max(1, Math.floor((w + 6) / 186));
+    const asks = new Map(urgent.filter((a) => a.status === "blocked").map((a) => {
+      const lines = this.screenOf(a.address);
+      return [a.address, lines && screenAsks(lines)];
+    }));
+    const answers = (a) => Boolean(asks.get(a.address)) && ANSWERS.has(a.app);
+    const fit = Math.max(1, Math.floor((w + 6) / (urgent.some(answers) ? 250 : 186)));
     const shown = urgent.slice(0, urgent.length > fit ? fit - 1 : fit);
     const more = urgent.length - shown.length;
     return h_flex().gap(6)
       .children(shown.map((a) => {
-        const c = this.color(a.status, t);
+        const c = this.color(a.status, t), q = asks.get(a.address), since = sinceOf(a, this.since);
+        // Answers the prompt on its screen: one key, as typed (terminal.send_key).
+        const answer = (id, label, keys) => h_flex().id(`bp-${id}-${a.address}`).flex_shrink_0().h(22).px(7).items_center().rounded(6)
+          .border_1().border_color(t.input).bg(t.surface).text_size(11).cursor_pointer().hover((s) => s.opacity(0.85))
+          .tooltip(`${label === "Yes" ? "Answer yes (Enter)" : "Answer no (Esc)"}: ${q}`)
+          .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
+          .on_click((_e, cx) => { cx.stop_propagation(); run("terminal.send_key", { keys, terminal: a.address }); this.screens?.delete(a.address); cx.notify(); })
+          .child(label);
         return this.agentRow(h_flex().id(`bp-need-${a.address}`).flex_1().min_w(0).h(46).pl(7).pr(6).gap(8).items_center().rounded(8)
           .bg(t.raised).border_1().border_color(c).hover((s) => s.bg(t.hover)), a)
           .child(this.face(a, 30, t))
           .child(v_flex().flex_1().min_w(0)
             .child(div().text_size(12).font_semibold().truncate().child(nameOf(a)))
-            .child(div().text_size(11).text_color(c).truncate()
+            .child(div().text_size(11).text_color(c).truncate().when(Boolean(q), (el) => el.tooltip(q))
               .when(a.status === "blocked" && !this.still, (el) => el.loop("opacity", { from: 0.55, to: 1, period: 900 }))
-              .child(`${a.status === "blocked" ? "needs you" : "finished"}${this.since?.get(a.address) ? " · " + ago(this.since.get(a.address)) : ""}`)))
+              .child(`${a.status === "blocked" ? q || "needs you" : "finished"}${since ? " · " + ago(since) : ""}`)))
+          .when(answers(a), (el) => el.child(answer("yes", "Yes", "enter")).child(answer("no", "Esc", "escape")))
           .child(h_flex().id(`bp-go-${a.address}`).flex_shrink_0().h(22).px(8).items_center().rounded(6).border_1().border_color(t.input)
             .bg(t.surface).text_size(11).cursor_pointer().hover((s) => s.opacity(0.85))
             .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
@@ -1857,8 +1932,9 @@ export default class Bullpen extends View {
   }
 
   inPanel() {
-    const n = findNode(layout(), BLOCK);
-    return Boolean(n && n.content && n.content.mod === "bullpen") && !props()?.overlay;
+    // the block itself, or a column around it (a layout rounds columns, not blocks)
+    const n = findNode(layout(), BLOCK), mine = (x) => x?.content?.mod === "bullpen";
+    return Boolean(n && (mine(n) || (n.children || []).some(mine))) && !props()?.overlay;
   }
 
   collapse() {
