@@ -82,10 +82,19 @@ Without it, **+** opens Herdr's own new menu.
 Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat` from
 `~/.config/herdr-app/`, and switch to another layout.
 
+## Spaces
+
+- **Drop a folder** from Finder onto the Spaces list to open it as a new space (a dropped file opens
+  its folder).
+- **Space rooms**: each space works in its own row of desks in the office, with its name on a plate
+  (Settings > Look > Space rooms turns it off).
+- **Needs you**: spaces whose agents wait for an answer get a "needs you" pill, and a bar above the
+  list jumps to the agent that has waited longest.
+
 ## Credits
 
 - Characters, office and art: rendered from [Bullpen](https://github.com/screenagers-io/bullpen)
   (MIT, © Screenagers).
-- `mods/tabs-chat` and `mods/agents-cast` are Herdr's own `sheet-tabs` and `sheet-side` mods, changed
+- `mods/tabs-chat`, `mods/agents-cast` and `mods/spaces-drop` are Herdr's own `sheet-tabs` and `sheet-side` mods, changed
   (Apache-2.0, see `LICENSE-Herdr.txt` in each).
 - Everything else: MIT, see [LICENSE](LICENSE).

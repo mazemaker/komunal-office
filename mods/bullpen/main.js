@@ -5,9 +5,9 @@
 // right-click to go there. "Full 3D" opens the real Bullpen in the browser (mods can't run WebGL):
 // a Bullpen that already reads Herdr.app on its default port, else one this mod starts on PORT
 // (start-office.sh). Optional config.json next to this file: {"port": 4812, "bullpen": "<checkout>"}.
-import { View, div, image } from "gpui-kit";
+import { View, div, image, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { agents, panes, theme, run, props, closeOverlay, openOverlay, shared, nextCommand, focused, readTextFile, writeTextFile, checking, appHome, home, exec, hc, layout, layoutOptions, terminalRows, setShared, window as appWindow } from "herdr";
+import { agents, spaces, panes, theme, run, props, closeOverlay, openOverlay, shared, nextCommand, focused, readTextFile, writeTextFile, checking, appHome, home, exec, hc, layout, layoutOptions, terminalRows, setShared, window as appWindow } from "herdr";
 
 const IMG_W = 870, IMG_H = 615;
 const HELPER_MAX = 3, HELPER_FADE = 400;   // helpers at a desk (as many as Bullpen huddles), their fade (ms)
@@ -111,6 +111,29 @@ const thousands = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const URGENCY = { blocked: 0, done: 1, working: 2, idle: 3 };
 
 // ---- the activity feed's reading of transcripts (as the Chat mod reads them; mods can't share code)
+const TASKS_KEY = "bullpen.tasks", TAB_KEY = "bullpen.paneTab";   // pinned tasks; which tab (activity|tasks) the pane under the office shows
+const ITEM = /^\s*(?:[-*•]|\d+[.)])\s+(?:\[[ xX]\]\s+)?(.+?)\s*$/;
+const plain = (x) => x.replace(/[*_`]+/g, "").replace(/\s+/g, " ").trim();
+
+// The last list (bullets or numbers, two items or more) in an agent's message, with the line above it as its title.
+function extractList(text) {
+  const lines = String(text || "").split("\n");
+  let best = null, cur = null, above = "";
+  for (const raw of lines) {
+    const m = ITEM.exec(raw);
+    if (m) {
+      if (!cur) cur = { title: above, items: [] };
+      cur.items.push(plain(m[1]).slice(0, 160));
+    } else if (raw.trim()) {
+      if (cur && cur.items.length >= 2) best = cur;
+      cur = null;
+      above = /[:：]\s*$/.test(raw) ? plain(raw).replace(/[:：]\s*$/, "").slice(0, 80) : "";   // a title only when the line ends with a colon
+    }
+  }
+  if (cur && cur.items.length >= 2) best = cur;
+  return best && { title: best.title, items: best.items.filter(Boolean) };
+}
+
 const ACT_KEEP = 200, ACT_FIRST = 400000;   // events kept; bytes read from a transcript's end at first
 const SESSION_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const shortName = (a) => a.pane_name || a.space_name || a.address;
@@ -215,6 +238,7 @@ const need = (a) => (a.status === "blocked" ? "queue" : a.status === "working" |
 export default class Bullpen extends View {
   init(_props, cx) {
     if (props()?.select) { this.selectInit(cx); return; }
+    if (props()?.taskMenu) { this.tmenu = true; return; }
     if (props()?.actMenu) { this.menuInit(cx); return; }
     this.width = 468;
     this.height = 420;
@@ -229,6 +253,10 @@ export default class Bullpen extends View {
     this.kitty = null;                    // the office cat: { spot, act, until, at, from, fromAct, say, hopAt }
     this.picking = null;                  // the agent the character picker is open for
     this.activity = [];                   // [{ ts, who, kind: tool|ask|status, verb, what, id?, error?, status? }]
+    this.lists = new Map();               // address -> { ts, title, items }: the last list in that agent's reply, offered to pin
+    try { this.tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || "[]"); } catch (_e) { this.tasks = []; }
+    if (!Array.isArray(this.tasks)) this.tasks = [];
+    try { this.paneTab = localStorage.getItem(TAB_KEY) === "tasks" ? "tasks" : "activity"; } catch (_e) { this.paneTab = "activity"; }
     this.actFeeds = new Map();            // address -> { sid, path, size }: where each agent's transcript was read up to
     this.actSessions = new Map();         // session id -> { path, parent }
     this.actPick = null;                  // the agent the feed is filtered to
@@ -251,10 +279,11 @@ export default class Bullpen extends View {
     // where the cast lives, with the usual note and Undo. `shared` is persisted: an old pick is skipped.
     this.pickAt = (shared("bullpen.pick") || {}).at || 0;
     this.actPickAt = (shared("bullpen.actPick") || {}).at || 0;
+    this.taskActAt = (shared("bullpen.taskAction") || {}).at || 0;
     if (!checking()) cx.spawn(async (cx) => {
       for (;;) {
         await cx.sleep(250);
-        if (this.applyPick(cx) | this.applyActPick()) cx.notify();
+        if (this.applyPick(cx) | this.applyActPick() | this.applyTaskAction(cx)) cx.notify();
       }
     });
     // "bullpen:select" (a key in keys.json, or `herdr-app do`): the character select window, for the
@@ -498,7 +527,7 @@ export default class Bullpen extends View {
     const layer = mv(div().id("bp-layer").absolute().left(-ox).top(-oy).w(W).h(H))
       .children(this.background(W, H, ox, oy, w, h, mv))
       .children(this.cast
-        ? [...people.flatMap((p) => this.figure(p, W, H, t, mv)), ...this.occluders(W, mv), ...(optOn("office_cat") ? this.kittyParts(W, H, mv) : []), ...this.helperParts(W, H, mv)]
+        ? [...people.flatMap((p) => this.figure(p, W, H, t, mv)), ...this.occluders(W, mv), ...this.roomPlates(W, H, mv), ...(optOn("office_cat") ? this.kittyParts(W, H, mv) : []), ...this.helperParts(W, H, mv)]
             .sort((x, y) => x.depth - y.depth).map((d) => d.el)
         : people.map((p) => this.marker(p.a, this.desks[p.i], p.i, W, H, t)))
       .children(this.cast ? this.bubbles(people, W, H, ox, w) : []);
@@ -617,22 +646,27 @@ export default class Bullpen extends View {
   // everything is full it goes to the overflow list.
   assign(list) {
     const G = this.cast.groups;
-    let memo = { desk: {}, spot: {}, cast: {} };
-    try { memo = { desk: {}, spot: {}, cast: {}, ...JSON.parse(localStorage.getItem(SEATS_KEY) || "{}") }; } catch (_e) { /* fresh */ }
+    let memo = { desk: {}, spot: {}, cast: {}, room: {} };
+    try { memo = { desk: {}, spot: {}, cast: {}, room: {}, ...JSON.parse(localStorage.getItem(SEATS_KEY) || "{}") }; } catch (_e) { /* fresh */ }
     const slots = (name) => (G[name]?.slots || []).map((_, i) => `${name}:${i}`);
     const pools = { desk: slots("desk"), queue: slots("queue"), lounge: LOUNGE.flatMap(slots) };
     const present = new Set(list.map((a) => a.address));
+    const roomOf = this.assignRooms(list, memo, pools.desk);
     const reserved = new Set(list.filter((a) => need(a) !== "desk").map((a) => memo.desk[a.address]).filter(Boolean));
     const taken = new Set(), place = new Map(), overflow = [];
     const take = (a, key) => { place.set(a.address, key); taken.add(key); };
+    // a desk is "in the room" when it belongs to the room this agent's space claimed (any desk when it has none)
+    const roomFits = (a, key) => { const r = roomOf.get(a.space); return !r || this.roomOfDesk(key) === r; };
     for (const a of list) {                                // 1. remembered seats that still fit
       const n = need(a), key = n === "desk" ? memo.desk[a.address] : n === "lounge" ? memo.spot[a.address] : null;
-      if (key && pools[n].includes(key) && !taken.has(key)) take(a, key);
+      if (key && pools[n].includes(key) && !taken.has(key) && (n !== "desk" || roomFits(a, key))) take(a, key);
     }
     for (const a of list) {                                // 2. free seats for everyone else
       if (place.has(a.address)) continue;
       const n = need(a);
-      const order = n === "desk" ? [...pools.desk.filter((k) => !reserved.has(k)), ...pools.desk.filter((k) => reserved.has(k))] : pools[n];
+      const mine = n === "desk" ? pools.desk.filter((k) => roomFits(a, k) && roomOf.get(a.space)) : [];
+      const rest = n === "desk" ? pools.desk.filter((k) => !mine.includes(k)) : [];
+      const order = n === "desk" ? [...mine.filter((k) => !reserved.has(k)), ...mine.filter((k) => reserved.has(k)), ...rest.filter((k) => !reserved.has(k)), ...rest.filter((k) => reserved.has(k))] : pools[n];
       let key = order.find((k) => !taken.has(k));
       if (!key && n !== "lounge") key = pools.lounge.find((k) => !taken.has(k));
       if (key) take(a, key); else overflow.push(a);
@@ -661,7 +695,7 @@ export default class Bullpen extends View {
       const p = place.get(a.address), k = p && p.startsWith("desk:") ? p : memo.desk[a.address];
       if (k && pools.desk.includes(k) && (atDesk.get(k) || a.address) === a.address) this.deskOf.set(a.address, Number(k.split(":")[1]));
     }
-    const next = { desk: {}, spot: {}, cast: Object.fromEntries(cast) };
+    const next = { desk: {}, spot: {}, cast: Object.fromEntries(cast), room: Object.fromEntries([...roomOf].filter(([, r]) => r)) };
     for (const [addr, key] of Object.entries(memo.desk)) if (present.has(addr)) next.desk[addr] = key;
     for (const [addr, key] of Object.entries(memo.spot)) if (present.has(addr)) next.spot[addr] = key;
     for (const [addr, key] of place) {
@@ -674,6 +708,62 @@ export default class Bullpen extends View {
       try { localStorage.setItem(SEATS_KEY, json); } catch (_e) { /* best effort */ }
     }
     return { place, overflow };
+  }
+
+  // A desk's room: the row of desks it stands in (the slot ids are "w1:p1", "w1:p2", "w2:p1", ...).
+  roomOfDesk(key) {
+    const slot = this.cast.groups.desk.slots[Number(key.split(":")[1])];
+    return slot ? String(slot.id).split(":")[0] : null;
+  }
+
+  // Which room each space works in, so a space's agents sit together and the office reads as a map
+  // of your projects. Kept per space; a new space takes the free room that fits its agents best (the
+  // smallest one with a desk for each, else the largest). Spaces beyond the rooms get no room: their
+  // agents take whatever desk is free. Off: no rooms, as before.
+  assignRooms(list, memo, deskKeys) {
+    const roomOf = new Map();
+    this.rooms = new Map();
+    if (!optOn("space_rooms")) return roomOf;
+    const size = new Map();
+    for (const k of deskKeys) { const r = this.roomOfDesk(k); if (r) size.set(r, (size.get(r) || 0) + 1); }
+    const count = new Map();
+    for (const a of list) if (a.space) count.set(a.space, (count.get(a.space) || 0) + 1);
+    const claimed = new Set();
+    const order = spaces().map((sp) => sp.id).filter((id) => count.has(id));
+    for (const id of order) {                         // 1. rooms kept from before
+      const r = memo.room?.[id];
+      if (r && size.has(r) && !claimed.has(r)) { roomOf.set(id, r); claimed.add(r); }
+    }
+    for (const id of order) {                         // 2. a free room for each other space
+      if (roomOf.has(id)) continue;
+      const free = [...size].filter(([r]) => !claimed.has(r)).sort((x, y) => x[1] - y[1]);
+      const pick = free.find(([, n]) => n >= count.get(id)) || free[free.length - 1];
+      if (pick) { roomOf.set(id, pick[0]); claimed.add(pick[0]); }
+    }
+    for (const [id, r] of roomOf) this.rooms.set(r, id);
+    return roomOf;
+  }
+
+  // The space's name on a plate above its room, drawn over the people so nothing covers it.
+  roomPlates(W, H, mv) {
+    if (!this.rooms || !this.rooms.size) return [];
+    const all = spaces();
+    const slots = this.cast.groups.desk.slots;
+    return [...this.rooms].map(([room, id]) => {
+      const sp = all.find((x) => x.id === id);
+      const own = slots.filter((s) => String(s.id).split(":")[0] === room);
+      if (!sp || !own.length) return null;
+      const first = own.reduce((m, s) => (s.sy < m.sy ? s : m), own[0]);
+      const BOX = 200;
+      const name = (sp.name.length > 20 ? sp.name.slice(0, 19) + "…" : sp.name).toUpperCase();
+      const blocked = sp.status === "blocked";
+      // A name plate, not a speech bubble: cream with a dark edge and a stripe, set at the row's near-left end
+      // beside the first desk, so it never sits where the bubbles over people's heads go.
+      return { depth: 10, el: mv(h_flex().id(`bp-room-${room}`).absolute().left(first.sx * W - BOX - 0.012 * W).top(first.sy * H - 0.012 * H).w(BOX).justify_end()
+        .child(h_flex().items_center().rounded(2).overflow_hidden().bg(blocked ? "#ffd479" : "#f1e8d0").border_1().border_color("#2b241766").shadow_sm()
+          .child(div().w(4).h(18).flex_none().bg(blocked ? "#e8590c" : "#2f9e7a"))
+          .child(div().px(7).text_size(9.5).font_bold().text_color("#2b2417").whitespace_nowrap().child(name))), true) };
+    }).filter(Boolean);
   }
 
   slotOf(key) {
@@ -1499,6 +1589,10 @@ export default class Bullpen extends View {
         let j; try { j = JSON.parse(line); } catch (_e) { continue; }
         if (j.isSidechain || !j.message || !Array.isArray(j.message.content)) continue;
         const ts = Date.parse(j.timestamp) || Date.now();
+        for (const p of j.message.content) if (p.type === "text" && p.text && p.text.length > 20) {
+          const l = extractList(p.text), was = this.lists.get(who);
+          if (l && (!was || ts >= was.ts)) { this.lists.set(who, { ts, ...l }); n++; }
+        }
         for (const p of j.message.content) if (p.type === "tool_use") { const { verb, what } = actLine(p.name || "tool", p.input || {}); this.pushAct({ ts, who, kind: "tool", verb, what, id: p.id }); n++; }
       } else if (line.indexOf('"tool_result"') >= 0) {
         if (line.indexOf('"is_error":true') < 0) continue;
@@ -1547,9 +1641,19 @@ export default class Bullpen extends View {
     const counts = {};
     for (const e of this.activity) if (by.has(e.who)) counts[e.who] = (counts[e.who] || 0) + 1;
     const total = Object.values(counts).reduce((x, y) => x + y, 0);
+    const onTasks = this.paneTab === "tasks";
+    const tab = (id, text, n) => h_flex().id(`bp-tab-${id}`).flex_none().h(22).px(8).gap(5).items_center().rounded(11).cursor_pointer()
+      .text_size(11.5).font_semibold()
+      .when(this.paneTab === id, (el) => el.bg(t.hover)).text_color(this.paneTab === id ? t.foreground : t.muted)
+      .hover((h) => h.text_color(t.foreground))
+      .on_mouse_down("left", stop)
+      .on_click((_e, cx) => { cx.stop_propagation(); this.setTab(id, cx); })
+      .child(text)
+      .when(n > 0, (el) => el.child(div().text_size(10).text_color(t.dim).child(String(n))));
     return v_flex().id("bp-activity").flex_1().min_h(0).gap(6)
       .child(h_flex().gap(6).items_center()
-        .child(div().flex_none().text_size(11.5).font_semibold().text_color(t.muted).child("Activity"))
+        .child(tab("activity", "Activity", 0))
+        .child(tab("tasks", "Tasks", this.tasks.filter((k) => !k.done).length))
         .child(div().flex_1())
         .child(h_flex().id("bp-act-menu").flex_none().h(26).pl(pickA ? 3 : 10).pr(8).gap(6).items_center().rounded(13).border_1()
           .border_color(t.border).bg(t.surface).cursor_pointer().hover((h) => h.bg(t.hover))
@@ -1565,9 +1669,140 @@ export default class Bullpen extends View {
           .child(div().max_w(180).truncate().text_size(11).font_semibold().child(pickA ? shortName(pickA) : "All agents"))
           .child(div().text_size(8).text_color(t.muted).child("▼"))))
       .when(Boolean(note), (el) => el.child(this.charNoteRow(note, by, t)))
-      .child(editing ? this.picker(by.get(editing), list, roster, t) : rows.length
+      .child(onTasks ? this.tasksPane(list, by, pick, t) : editing ? this.picker(by.get(editing), list, roster, t) : rows.length
         ? div().id("bp-act-list").flex_1().min_h(0).overflow_y_scrollbar().children(rows.map((r, i) => this.actRow(r, by.get(r.who), t, i)))
         : div().text_size(11.5).text_color(t.dim).child(pickA ? `Nothing from ${shortName(pickA)} yet.` : "Nothing yet: what your agents do shows up here."));
+  }
+
+  // ---- tasks: lists an agent gave, pinned here to tick off
+
+  saveTasks(cx) {
+    try { localStorage.setItem(TASKS_KEY, JSON.stringify(this.tasks.slice(-300))); } catch (_e) { /* best effort */ }
+    cx.notify();
+  }
+
+  setTab(tab, cx) {
+    this.paneTab = tab;
+    try { localStorage.setItem(TAB_KEY, tab); } catch (_e) { /* best effort */ }
+    cx.notify();
+  }
+
+  pinned(a, text) { return this.tasks.some((k) => k.addr === a.address && k.text === text); }
+
+  pin(a, items, cx) {
+    const now = Date.now();
+    for (const text of items) if (!this.pinned(a, text)) this.tasks.push({ id: `${now}-${this.tasks.length}`, addr: a.address, name: shortName(a), text, done: false, ts: now });
+    this.saveTasks(cx);
+  }
+
+  // The Tasks tab: what you pinned (a tick, the agent, a way to its terminal, a cross), then the
+  // lists your agents last gave that aren't pinned yet, each item one click from the pins.
+  tasksPane(list, by, pick, t) {
+    const stop = (_e, cx) => cx.stop_propagation();
+    const mine = this.tasks.filter((k) => !pick || k.addr === pick);
+    const open = mine.filter((k) => !k.done), done = mine.filter((k) => k.done);
+    const label = (text) => div().flex_none().mt(4).text_size(10.5).font_semibold().text_color(t.dim).child(text);
+    // The three-dot button: opens a Herdr popup (this mod again, props {taskMenu, items}) at the pointer.
+    const dots = (id, tip, items) => h_flex().id(id).flex_none().w(22).h(22).gap(2).items_center().justify_center().rounded(6)
+      .cursor_pointer().hover((h) => h.bg(t.selected)).tooltip(tip)
+      .on_mouse_down("left", stop)
+      .on_click((_e, cx) => {
+        cx.stop_propagation();
+        openOverlay({ mod: "bullpen", kind: "popup", width: 190, height: 8 + 32 * items.length + 8 * items.filter((x) => x.sep).length, props: { taskMenu: true, items } });
+      })
+      .children([0, 1, 2].map((i) => div().w(3).h(3).rounded(2).bg(t.muted)));
+    const sectionHead = (title, id, items) => h_flex().items_center().mt(4).pr(2)
+      .child(div().flex_1().text_size(10.5).font_semibold().text_color(t.dim).child(title))
+      .child(dots(id, "Actions for all", items));
+    const taskRow = (k) => {
+      const a = by.get(k.addr);
+      const box = div().id(`bp-task-box-${k.id}`).w(15).h(15).flex_none().mt(1).rounded(4).border_1().items_center().justify_center()
+        .border_color(k.done ? t.done : t.dim).when(k.done, (el) => el.bg(t.done)).text_size(10).text_color(t.chrome).cursor_pointer()
+        .on_mouse_down("left", stop)
+        .on_click((_e, cx) => { cx.stop_propagation(); k.done = !k.done; this.saveTasks(cx); })
+        .child(k.done ? "✓" : "");
+      const menu = [
+        { key: "copy", label: "Copy", icon: "files", text: k.text },
+        { key: k.done ? "undone" : "done", label: k.done ? "Mark as not done" : "Mark as done", icon: k.done ? "square" : "circle-check", ids: [k.id] },
+        ...(a ? [{ key: "go", label: "Go to agent", icon: "terminal", addr: k.addr }] : []),
+        { key: "remove", label: "Remove", icon: "x", ids: [k.id], danger: true, sep: true },
+      ];
+      return h_flex().id(`bp-task-${k.id}`).gap(8).items_start().pl(6).pr(2).py(5).rounded(7).hover((h) => h.bg(t.hover))
+        .child(box)
+        .child(v_flex().flex_1().min_w(0).gap(1)
+          .child(div().text_size(12).line_height("16px").text_color(k.done ? t.dim : t.foreground).opacity(k.done ? 0.6 : 1).child(k.text))
+          .child(div().truncate().text_size(10.5).text_color(t.dim).child(k.name)))
+        .child(dots(`bp-task-menu-${k.id}`, "Actions", menu));
+    };
+    const offers = [...this.lists].filter(([addr]) => by.has(addr) && (!pick || addr === pick))
+      .map(([addr, l]) => ({ a: by.get(addr), l, fresh: l.items.filter((x) => !this.pinned(by.get(addr), x)) }))
+      .filter((o) => o.fresh.length).sort((x, y) => y.l.ts - x.l.ts);
+    const offerCard = (o) => v_flex().id(`bp-offer-${o.a.address}`).gap(2).p(7).rounded(8).bg(t.surface).border_1().border_color(t.border)
+      .child(h_flex().gap(6).items_center()
+        .child(this.face(o.a, 18, t))
+        .child(div().flex_1().min_w(0).truncate().text_size(11.5).font_semibold().child(`${shortName(o.a)}${o.l.title ? " · " + o.l.title : ""}`))
+        .child(h_flex().id(`bp-offer-all-${o.a.address}`).flex_none().h(20).px(8).items_center().rounded(10).text_size(10.5).font_semibold()
+          .bg(t.hover).text_color(t.foreground).cursor_pointer().hover((h) => h.opacity(0.8)).tooltip("Pin every item of this list")
+          .on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); this.pin(o.a, o.fresh, cx); }).child("Pin all")))
+      .children(o.fresh.slice(0, 8).map((x, i) => h_flex().id(`bp-offer-${o.a.address}-${i}`).gap(7).items_start().px(3).py(3).rounded(5)
+        .cursor_pointer().hover((h) => h.bg(t.hover)).tooltip("Pin this")
+        .on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); this.pin(o.a, [x], cx); })
+        .child(div().flex_none().w(12).text_size(12).text_color(t.accent).child("+"))
+        .child(div().flex_1().min_w(0).text_size(11.5).line_height("15px").text_color(t.muted).child(x))))
+      .when(o.fresh.length > 8, (el) => el.child(div().px(3).text_size(10.5).text_color(t.dim).child(`+${o.fresh.length - 8} more: Pin all`)));
+    const empty = !open.length && !done.length && !offers.length;
+    return div().id("bp-task-list").flex_1().min_h(0).overflow_y_scrollbar()
+      .child(v_flex().gap(4)
+        .when(open.length > 0, (el) => el.child(sectionHead("PINNED", "bp-task-menu-pinned", [
+          { key: "copy", label: "Copy all", icon: "files", text: open.map((k) => `- ${k.text}`).join("\n") },
+          { key: "done", label: "Mark all as done", icon: "circle-check", ids: open.map((k) => k.id) },
+          { key: "remove", label: "Remove all", icon: "x", ids: open.map((k) => k.id), danger: true, sep: true },
+        ])).children(open.map(taskRow)))
+        .when(done.length > 0, (el) => el.child(sectionHead(`DONE · ${done.length}`, "bp-task-menu-done", [
+          { key: "copy", label: "Copy all", icon: "files", text: done.map((k) => `- ${k.text}`).join("\n") },
+          { key: "undone", label: "Mark all as not done", icon: "square", ids: done.map((k) => k.id) },
+          { key: "remove", label: "Clear done", icon: "archive", ids: done.map((k) => k.id), danger: true, sep: true },
+        ])).children(done.map(taskRow)))
+        .when(offers.length > 0, (el) => el.child(label("FROM YOUR AGENTS")).children(offers.map(offerCard)))
+        .when(empty, (el) => el.child(div().text_size(11.5).text_color(t.dim)
+          .child(pick ? "No lists from this agent yet." : "When an agent answers with a list, pin it here and tick it off as you go."))));
+  }
+
+  // What the task menu (a popup, another copy of this mod) chose, through shared "bullpen.taskAction".
+  applyTaskAction(cx) {
+    const ta = shared("bullpen.taskAction");
+    if (!ta || !(ta.at > this.taskActAt)) return false;
+    this.taskActAt = ta.at;
+    const ids = new Set(ta.ids || []);
+    if (ta.key === "go") {
+      const a = agents().find((x) => x.address === ta.addr);
+      if (a) this.go(a);
+      return false;
+    }
+    if (ta.key === "remove") this.tasks = this.tasks.filter((k) => !ids.has(k.id));
+    else if (ta.key === "done" || ta.key === "undone") for (const k of this.tasks) if (ids.has(k.id)) k.done = ta.key === "done";
+    this.saveTasks(cx);
+    return true;
+  }
+
+  // The task menu: this mod as a popup (props {taskMenu, items}). Copy happens here, the rest is sent back.
+  taskMenuRender(t) {
+    const p = props() || {};
+    const pick = (it) => (_e, cx) => {
+      cx.stop_propagation();
+      if (it.text !== undefined) cx.write_to_clipboard(it.text);
+      else setShared("bullpen.taskAction", { key: it.key, ids: it.ids || [], addr: it.addr || null, at: Date.now() });
+      closeOverlay(p.overlay);
+    };
+    const out = [];
+    for (const it of p.items || []) {
+      if (it.sep) out.push(div().flex_none().h(1).mx(4).my(3).bg(t.border));
+      out.push(h_flex().id(`bp-tm-${it.key}`).flex_none().h(32).px(10).gap(9).items_center().rounded(6).cursor_pointer()
+        .hover((h) => h.bg(t.hover)).on_click(pick(it))
+        .child(it.icon ? svg(`mods/workspace-chrome/${it.icon}.svg`).size(14).flex_none().text_color(it.danger ? t.blocked : t.muted) : div().w(14).flex_none())
+        .child(div().flex_1().min_w(0).truncate().text_size(12).font_semibold().text_color(it.danger ? t.blocked : t.foreground).child(it.label)));
+    }
+    return v_flex().id("bp-task-menu").size_full().p(4).gap(1).bg(t.popover || t.raised).text_color(t.foreground).children(out);
   }
 
   // The agent the Activity menu (a popup) picked, sent through shared "bullpen.actPick" ({addr|null, at}).
@@ -1970,6 +2205,7 @@ export default class Bullpen extends View {
 
   render() {
     const t = theme();
+    if (this.tmenu) return this.taskMenuRender(t);
     if (this.menu) return this.menuRender(t);
     if (this.sel) return this.selectRender(t);
     this.still = this.calm();
