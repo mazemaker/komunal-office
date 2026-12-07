@@ -1701,7 +1701,7 @@ export default class Bullpen extends View {
     const stop = (_e, cx) => cx.stop_propagation();
     const mine = this.tasks.filter((k) => !pick || k.addr === pick);
     const open = mine.filter((k) => !k.done), done = mine.filter((k) => k.done);
-    const label = (text) => div().flex_none().mt(4).text_size(10.5).font_semibold().text_color(t.dim).child(text);
+    const label = (text) => div().flex_none().mt(4).text_size(12).font_semibold().text_color(t.dim).child(text);
     // The three-dot button: opens a Herdr popup (this mod again, props {taskMenu, items}) at the pointer.
     const dots = (id, tip, items) => h_flex().id(id).flex_none().w(22).h(22).gap(2).items_center().justify_center().rounded(6)
       .cursor_pointer().hover((h) => h.bg(t.selected)).tooltip(tip)
@@ -1712,12 +1712,12 @@ export default class Bullpen extends View {
       })
       .children([0, 1, 2].map((i) => div().w(3).h(3).rounded(2).bg(t.muted)));
     const sectionHead = (title, id, items) => h_flex().items_center().mt(4).pr(2)
-      .child(div().flex_1().text_size(10.5).font_semibold().text_color(t.dim).child(title))
+      .child(div().flex_1().text_size(12).font_semibold().text_color(t.dim).child(title))
       .child(dots(id, "Actions for all", items));
     const taskRow = (k) => {
       const a = by.get(k.addr);
       const box = div().id(`bp-task-box-${k.id}`).w(15).h(15).flex_none().mt(1).rounded(4).border_1().items_center().justify_center()
-        .border_color(k.done ? t.done : t.dim).when(k.done, (el) => el.bg(t.done)).text_size(10).text_color(t.chrome).cursor_pointer()
+        .border_color(k.done ? t.done : t.dim).when(k.done, (el) => el.bg(t.done)).text_size(11.5).text_color(t.chrome).cursor_pointer()
         .on_mouse_down("left", stop)
         .on_click((_e, cx) => { cx.stop_propagation(); k.done = !k.done; this.saveTasks(cx); })
         .child(k.done ? "✓" : "");
@@ -1730,8 +1730,8 @@ export default class Bullpen extends View {
       return h_flex().id(`bp-task-${k.id}`).gap(8).items_start().pl(6).pr(2).py(5).rounded(7).hover((h) => h.bg(t.hover))
         .child(box)
         .child(v_flex().flex_1().min_w(0).gap(1)
-          .child(div().text_size(12).line_height("16px").text_color(k.done ? t.dim : t.foreground).opacity(k.done ? 0.6 : 1).child(k.text))
-          .child(div().truncate().text_size(10.5).text_color(t.dim).child(k.name)))
+          .child(div().text_size(13.5).line_height("19px").text_color(k.done ? t.dim : t.foreground).opacity(k.done ? 0.6 : 1).child(k.text))
+          .child(div().truncate().text_size(12).text_color(t.dim).child(k.name)))
         .child(dots(`bp-task-menu-${k.id}`, "Actions", menu));
     };
     const offers = [...this.lists].filter(([addr]) => by.has(addr) && (!pick || addr === pick))
@@ -1740,16 +1740,16 @@ export default class Bullpen extends View {
     const offerCard = (o) => v_flex().id(`bp-offer-${o.a.address}`).gap(2).p(7).rounded(8).bg(t.surface).border_1().border_color(t.border)
       .child(h_flex().gap(6).items_center()
         .child(this.face(o.a, 18, t))
-        .child(div().flex_1().min_w(0).truncate().text_size(11.5).font_semibold().child(`${shortName(o.a)}${o.l.title ? " · " + o.l.title : ""}`))
-        .child(h_flex().id(`bp-offer-all-${o.a.address}`).flex_none().h(20).px(8).items_center().rounded(10).text_size(10.5).font_semibold()
+        .child(div().flex_1().min_w(0).truncate().text_size(13).font_semibold().child(`${shortName(o.a)}${o.l.title ? " · " + o.l.title : ""}`))
+        .child(h_flex().id(`bp-offer-all-${o.a.address}`).flex_none().h(20).px(8).items_center().rounded(10).text_size(12).font_semibold()
           .bg(t.hover).text_color(t.foreground).cursor_pointer().hover((h) => h.opacity(0.8)).tooltip("Pin every item of this list")
           .on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); this.pin(o.a, o.fresh, cx); }).child("Pin all")))
       .children(o.fresh.slice(0, 8).map((x, i) => h_flex().id(`bp-offer-${o.a.address}-${i}`).gap(7).items_start().px(3).py(3).rounded(5)
         .cursor_pointer().hover((h) => h.bg(t.hover)).tooltip("Pin this")
         .on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); this.pin(o.a, [x], cx); })
-        .child(div().flex_none().w(12).text_size(12).text_color(t.accent).child("+"))
-        .child(div().flex_1().min_w(0).text_size(11.5).line_height("15px").text_color(t.muted).child(x))))
-      .when(o.fresh.length > 8, (el) => el.child(div().px(3).text_size(10.5).text_color(t.dim).child(`+${o.fresh.length - 8} more: Pin all`)));
+        .child(div().flex_none().w(12).text_size(13.5).text_color(t.accent).child("+"))
+        .child(div().flex_1().min_w(0).text_size(13).line_height("18px").text_color(t.muted).child(x))))
+      .when(o.fresh.length > 8, (el) => el.child(div().px(3).text_size(12).text_color(t.dim).child(`+${o.fresh.length - 8} more: Pin all`)));
     const empty = !open.length && !done.length && !offers.length;
     return div().id("bp-task-list").flex_1().min_h(0).overflow_y_scrollbar()
       .child(v_flex().gap(4)
@@ -1764,7 +1764,7 @@ export default class Bullpen extends View {
           { key: "remove", label: "Clear done", icon: "archive", ids: done.map((k) => k.id), danger: true, sep: true },
         ])).children(done.map(taskRow)))
         .when(offers.length > 0, (el) => el.child(label("FROM YOUR AGENTS")).children(offers.map(offerCard)))
-        .when(empty, (el) => el.child(div().text_size(11.5).text_color(t.dim)
+        .when(empty, (el) => el.child(div().text_size(13).text_color(t.dim)
           .child(pick ? "No lists from this agent yet." : "When an agent answers with a list, pin it here and tick it off as you go."))));
   }
 
