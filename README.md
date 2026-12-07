@@ -73,6 +73,16 @@ still get a character and their status, without the details.
 - **⋯** on a task: **Send to** an agent (pasted into its prompt, not submitted; it replaces your
   clipboard and names the agent the task came from), copy, mark done, go to the agent, remove.
 
+## Queue and inbox
+
+- **Queue a prompt:** pick an agent in the header, type in **Add a task** and click **Queue**, or use
+  **⋯ → Queue for** on a task. It is sent and **submitted** once that agent is free, one at a time.
+  An interrupted agent counts as free. A queue left from before a restart is paused: **⋯ → Resume queue**.
+- **Inbox:** when a Claude Code agent finishes, a card at the top of Activity shows its answer and
+  the files it changed. **Open** goes to it, **Commit…** puts a commit request in its prompt without
+  submitting it (it replaces your clipboard), **Dismiss** clears it.
+- Both need the office panel running.
+
 ## Group Chat
 
 <img src="groupchat.png" width="480" alt="A group chat: two agents asking each other, and the @mention list">
@@ -98,10 +108,12 @@ Everything stays on your computer (your agents still talk to their own providers
 - read the bottom 40 lines of an agent's screen while its terminal is shown, for the question in a
   "needs you" card and the bubbles of agents without a transcript (Codex, Pi, …);
 - send one key (Enter or Esc) to an agent only when you click **Yes** or **Esc** on its card;
-- paste a task into an agent's prompt when you pick **Send to**;
+- paste a task into an agent's prompt when you pick **Send to**, or a commit request when you click
+  **Commit…**;
+- send and submit a queued task with `hc send` once its agent is free;
 - send and submit text to agents with `hc send` in a group chat: your messages, and the answers
   that @mention another member;
-- keep your tasks and group chats in the mod's local storage;
+- keep your tasks, inbox and group chats in the mod's local storage;
 - talk only to `127.0.0.1` (an optional local Bullpen server), never to the internet.
 
 `agents-cast` uses the faces and the sub-agent script from `bullpen`, so keep the mods together.
