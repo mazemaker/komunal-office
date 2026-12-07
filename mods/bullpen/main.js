@@ -113,6 +113,9 @@ const URGENCY = { blocked: 0, done: 1, working: 2, idle: 3 };
 // ---- the activity feed's reading of transcripts (as the Chat mod reads them; mods can't share code)
 const TASKS_KEY = "bullpen.tasks", TAB_KEY = "bullpen.paneTab";   // pinned tasks; which tab (activity|tasks|chat) the pane under the office shows
 const GROUPS_KEY = "bullpen.chatGroups", CHAT_KEEP = 150, CHAT_CLIP = 420;   // your group chats; messages kept per group; characters shown until clicked
+const INBOX_KEY = "bullpen.inbox", INBOX_SHOW = 5;   // answers waiting for you to look
+const EDITS = new Set(["Edit", "MultiEdit", "Write", "NotebookEdit"]);
+const QUEUE_HOLD = 20000;   // after sending a queued prompt: wait this long for the agent to start (ms)
 const GROUP_HOPS = 6;   // agent-to-agent messages per message of yours
 // How a member is @mentioned: its short name without spaces, with the address when two share it.
 const handle = (a, list) => {
@@ -280,6 +283,18 @@ export default class Bullpen extends View {
     this.chatInput.on("submit", (_e, cx) => this.sendChat(cx));
     this.chatInput.on("change", (_e, cx) => cx.notify());   // the @mention list follows what you type
     this.groupName = InputState.new({ placeholder: "Group name (optional)" });
+    try { this.inbox = JSON.parse(localStorage.getItem(INBOX_KEY) || "[]"); } catch (_e) { this.inbox = []; }
+    if (!Array.isArray(this.inbox)) this.inbox = [];   // [{ addr, name, ts, text, files }]: finished answers not looked at
+    this.touched = new Map();             // address -> Set: files edited since its last prompt
+    // A queue from before a restart waits for you: a terminal address may be another agent by now.
+    for (const k of this.tasks) if (k.queue) k.queue.paused = true;
+    this.held = new Map();                // address -> when a queued prompt was sent to it
+    if (!checking()) cx.spawn(async (cx) => {
+      for (;;) {
+        await cx.sleep(2000);
+        this.runQueue(cx);
+      }
+    });
     this.actFeeds = new Map();            // address -> { sid, path, size }: where each agent's transcript was read up to
     this.actSessions = new Map();         // session id -> { path, parent }
     this.actPick = null;                  // the agent the feed is filtered to
@@ -1605,6 +1620,8 @@ export default class Bullpen extends View {
       const s = String(t || "").replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, "").trim();
       if (s) this.prompts.set(who, bare(s));
       if (!s || /^\s*</.test(s) || /^\s*Caveat:/.test(s)) return;
+      this.touched.delete(who);
+      this.dropInbox((x) => x.addr === who && x.ts < ts);
       this.pushAct({ ts, who, kind: "ask", verb: "was asked", what: s.replace(/\s+/g, " ").slice(0, 140) }); n++;
     };
     for (const line of text.split("\n")) {
@@ -1614,6 +1631,14 @@ export default class Bullpen extends View {
         if (j.isSidechain || !j.message || !Array.isArray(j.message.content)) continue;
         const ts = Date.parse(j.timestamp) || Date.now();
         if (j.message.stop_reason === "end_turn") for (const p of j.message.content) if (p.type === "text" && p.text && p.text.trim() && this.groupReply(who, ts, p.text)) n++;
+        for (const p of j.message.content) if (p.type === "tool_use" && EDITS.has(p.name)) {
+          const f = baseName(p.input?.file_path || p.input?.notebook_path);
+          if (f) this.touched.set(who, (this.touched.get(who) || new Set()).add(f));
+        }
+        if (j.message.stop_reason === "end_turn") {
+          const said = j.message.content.filter((p) => p.type === "text").map((p) => p.text).join(" ");
+          if (said.trim() && this.addInbox(who, ts, said)) n++;
+        }
         for (const p of j.message.content) if (p.type === "text" && p.text && p.text.length > 20) {
           const l = extractList(p.text), was = this.lists.get(who);
           if (l && (!was || ts >= was.ts)) { this.lists.set(who, { ts, ...l }); n++; }
@@ -1677,6 +1702,7 @@ export default class Bullpen extends View {
         .size(13).flex_none().text_color(this.paneTab === id ? t.foreground : t.muted))
       .child(text)
       .when(n > 0, (el) => el.child(div().text_size(10).text_color(t.dim).child(String(n))));
+    const cards = !onTasks && !onChat && !editing ? this.inboxCards(by, pick, t) : [];
     return v_flex().id("bp-activity").flex_1().min_h(0).gap(6)
       .child(h_flex().gap(6).items_center()
         .child(tab("activity", "Activity", 0))
@@ -1697,8 +1723,8 @@ export default class Bullpen extends View {
           .child(div().max_w(180).truncate().text_size(11).font_semibold().child(pickA ? shortName(pickA) : "All agents"))
           .child(div().text_size(8).text_color(t.muted).child("▼")))))
       .when(Boolean(note), (el) => el.child(this.charNoteRow(note, by, t)))
-      .child(onTasks ? this.tasksPane(list, by, pick, t) : onChat ? this.chatPane(list, by, t) : editing ? this.picker(by.get(editing), list, roster, t) : rows.length
-        ? div().id("bp-act-list").flex_1().min_h(0).overflow_y_scrollbar().children(rows.map((r, i) => this.actRow(r, by.get(r.who), t, i)))
+      .child(onTasks ? this.tasksPane(list, by, pick, t) : onChat ? this.chatPane(list, by, t) : editing ? this.picker(by.get(editing), list, roster, t) : rows.length || cards.length
+        ? div().id("bp-act-list").flex_1().min_h(0).overflow_y_scrollbar().children(cards).children(rows.map((r, i) => this.actRow(r, by.get(r.who), t, i)))
         : div().text_size(11.5).text_color(t.dim).child(pickA ? `Nothing from ${shortName(pickA)} yet.` : "Nothing yet: what your agents do shows up here."));
   }
 
@@ -1944,6 +1970,94 @@ export default class Bullpen extends View {
         .child(div().flex_none().text_size(11).text_color(t.dim).child(x.a ? x.a.status : "everyone"))));
   }
 
+  // ---- inbox: what agents finished since you last looked
+
+  saveInbox() {
+    try { localStorage.setItem(INBOX_KEY, JSON.stringify(this.inbox)); } catch (_e) { /* best effort */ }
+  }
+
+  // Only answers given while this runs: a transcript read again after a restart adds nothing.
+  addInbox(who, ts, text) {
+    const a = agents().find((x) => x.address === who);
+    if (!a || ts <= this.startedAt) return false;
+    const entry = { addr: who, name: shortName(a), ts, text: plain(bare(text)).slice(0, 220), files: [...(this.touched.get(who) || [])] };
+    this.inbox = [entry, ...this.inbox.filter((x) => x.addr !== who)].slice(0, 20);
+    this.saveInbox();
+    return true;
+  }
+
+  dropInbox(gone) {
+    const left = this.inbox.filter((x) => !gone(x));
+    if (left.length === this.inbox.length) return;
+    this.inbox = left;
+    this.saveInbox();
+  }
+
+  inboxCards(by, pick, t) {
+    const stop = (_e, cx) => cx.stop_propagation();
+    const mine = this.inbox.filter((x) => by.has(x.addr) && shortName(by.get(x.addr)) === x.name && (!pick || x.addr === pick));
+    if (!mine.length) return [];
+    const link = (id, text, tip, action) => h_flex().id(id).flex_none().h(22).px(9).items_center().rounded(11).bg(t.hover)
+      .text_size(11.5).font_semibold().cursor_pointer().hover((h) => h.bg(t.selected)).tooltip(tip)
+      .on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); action(cx); cx.notify(); }).child(text);
+    const card = (x) => {
+      const a = by.get(x.addr), done = () => this.dropInbox((y) => y === x);
+      return v_flex().id(`bp-inbox-${x.addr}`).flex_none().mb(6).p(8).gap(5).rounded(8).bg(t.surface).border_1().border_color(t.border)
+        .child(h_flex().gap(7).items_center()
+          .child(this.face(a, 20, t))
+          .child(div().flex_1().min_w(0).truncate().text_size(12.5).font_semibold().child(`${x.name} finished`))
+          .child(div().flex_none().text_size(11).text_color(t.dim).child(ago(x.ts))))
+        .child(div().text_size(12).line_height("17px").text_color(t.muted).child(x.text.length > 150 ? `${x.text.slice(0, 150)}…` : x.text))
+        .when(x.files.length > 0, (el) => el.child(div().truncate().text_size(11.5).text_color(t.dim)
+          .child(`Changed: ${x.files.slice(0, 4).join(", ")}${x.files.length > 4 ? ` +${x.files.length - 4}` : ""}`)))
+        .child(h_flex().gap(6)
+          .child(link(`bp-inbox-go-${x.addr}`, "Open", "Go to this agent", () => { this.go(a); done(); }))
+          .when(x.files.length > 0 && a.status !== "blocked", (el) => el.child(link(`bp-inbox-commit-${x.addr}`, "Commit…",
+            "Puts a commit request in its prompt, not submitted (replaces your clipboard)", (cx) => {
+              cx.write_to_clipboard("Review your changes, then commit them. Don't push or open a PR until I ask.");
+              this.sendTask(a, cx);
+              done();
+            })))
+          .child(div().flex_1())
+          .child(link(`bp-inbox-x-${x.addr}`, "Dismiss", "Remove from the inbox", done)));
+    };
+    return mine.slice(0, INBOX_SHOW).map(card);
+  }
+
+  // ---- queue: a task that is sent, and submitted, once its agent is free
+
+  queueTask(k, a) {
+    k.queue = { addr: a.address, name: shortName(a), at: Date.now(), paused: false };
+    k.done = false;
+  }
+
+  runQueue(cx) {
+    const waiting = this.tasks.filter((k) => k.queue && !k.queue.paused && !k.done).sort((x, y) => x.queue.at - y.queue.at);
+    if (!waiting.length) return;
+    const list = agents(), now = Date.now();
+    for (const a of list) if (a.status === "working") this.held.delete(a.address);
+    for (const k of waiting) {
+      const a = list.find((x) => x.address === k.queue.addr);
+      if (!a) continue;
+      if (shortName(a) !== k.queue.name) { k.queue.paused = true; this.saveTasks(cx); continue; }
+      if ((a.status !== "idle" && a.status !== "done") || now - (this.held.get(a.address) || 0) < QUEUE_HOLD) continue;
+      this.held.set(a.address, now);
+      const q = k.queue, back = () => { k.queue = { ...q, paused: true }; k.done = false; this.saveTasks(cx); };
+      k.queue = null;
+      k.done = true;
+      this.saveTasks(cx);
+      hc(["send", a.address, "--", k.text]).then((r) => { if (r.code !== 0) back(); }, back);
+    }
+  }
+
+  // The Queue button beside the task box: your new task, queued for the agent picked.
+  addQueued(cx) {
+    const a = agents().find((x) => x.address === this.actPick), before = this.tasks.length;
+    if (!a) return;
+    this.addTask(cx);
+    if (this.tasks.length > before) { this.queueTask(this.tasks[this.tasks.length - 1], a); this.saveTasks(cx); }
+  }
+
   // ---- tasks: lists an agent gave, pinned here to tick off
 
   saveTasks(cx) {
@@ -1992,7 +2106,8 @@ export default class Bullpen extends View {
   tasksPane(list, by, pick, t) {
     const stop = (_e, cx) => cx.stop_propagation();
     const mine = this.tasks.filter((k) => !pick || k.addr === pick);
-    const open = mine.filter((k) => !k.done), done = mine.filter((k) => k.done);
+    const queued = this.tasks.filter((k) => k.queue && !k.done && (!pick || k.queue.addr === pick)).sort((x, y) => x.queue.at - y.queue.at);
+    const open = mine.filter((k) => !k.done && !k.queue), done = mine.filter((k) => k.done);
     const label = (text) => div().flex_none().mt(4).text_size(12).font_semibold().text_color(t.dim).child(text);
     // The three-dot button: opens a Herdr popup (this mod again, props {taskMenu, items}) at the pointer.
     const dots = (id, tip, items) => h_flex().id(id).flex_none().w(22).h(22).gap(2).items_center().justify_center().rounded(6)
@@ -2011,14 +2126,20 @@ export default class Bullpen extends View {
       const box = div().id(`bp-task-box-${k.id}`).w(15).h(15).flex_none().mt(1).rounded(4).border_1().items_center().justify_center()
         .border_color(k.done ? t.done : t.dim).when(k.done, (el) => el.bg(t.done)).text_size(11.5).text_color(t.chrome).cursor_pointer()
         .on_mouse_down("left", stop)
-        .on_click((_e, cx) => { cx.stop_propagation(); k.done = !k.done; this.saveTasks(cx); })
+        .on_click((_e, cx) => { cx.stop_propagation(); k.done = !k.done; k.queue = null; this.saveTasks(cx); })
         .child(k.done ? "✓" : "");
       // Its own agent first, then the free ones. Never a blocked one: a paste would land in its question.
       const rank = (x) => (x.address === k.addr ? 0 : x.status === "working" ? 2 : 1);
       const targets = list.filter((x) => x.status !== "blocked").sort((x, y) => rank(x) - rank(y)).slice(0, 5);
+      const others = list.slice().sort((x, y) => rank(x) - rank(y)).slice(0, 3);
+      const queueItems = k.queue
+        ? [...(k.queue.paused && by.has(k.queue.addr) ? [{ key: "resume", label: "Resume queue", icon: "clock", ids: [k.id] }] : []),
+          { key: "unqueue", label: "Take out of queue", icon: "x", ids: [k.id] }]
+        : others.map((x, i) => ({ key: `queue-${i}`, act: "queue", label: `Queue for ${shortName(x)}`, icon: "clock", addr: x.address, ids: [k.id], sep: i === 0 }));
       const menu = [
-        ...targets.map((x, i) => ({ key: `send-${i}`, label: `Send to ${shortName(x)}`, icon: "terminal", addr: x.address, send: k.addr ? `From ${k.name} (herdr ${k.addr}): ${k.text}` : k.text })),
+        ...targets.slice(0, 3).map((x, i) => ({ key: `send-${i}`, label: `Send to ${shortName(x)}`, icon: "terminal", addr: x.address, send: k.addr ? `From ${k.name} (herdr ${k.addr}): ${k.text}` : k.text })),
         { key: "copy", label: "Copy", icon: "files", text: k.text, sep: targets.length > 0 },
+        ...queueItems,
         { key: k.done ? "undone" : "done", label: k.done ? "Mark as not done" : "Mark as done", icon: k.done ? "square" : "circle-check", ids: [k.id] },
         ...(a ? [{ key: "go", label: "Go to agent", icon: "terminal", addr: k.addr }] : []),
         { key: "remove", label: "Remove", icon: "x", ids: [k.id], danger: true, sep: true },
@@ -2027,7 +2148,8 @@ export default class Bullpen extends View {
         .child(box)
         .child(v_flex().flex_1().min_w(0).gap(1)
           .child(div().text_size(13.5).line_height("19px").text_color(k.done ? t.dim : t.foreground).opacity(k.done ? 0.6 : 1).child(k.text))
-          .child(div().truncate().text_size(12).text_color(t.dim).child(k.name)))
+          .child(div().truncate().text_size(12).text_color(k.queue?.paused ? t.blocked : t.dim)
+            .child(!k.queue ? k.name : k.queue.paused ? `Paused · for ${k.queue.name}` : `Sends to ${k.queue.name} when it's free`)))
         .child(dots(`bp-task-menu-${k.id}`, "Actions", menu));
     };
     const offers = [...this.lists].filter(([addr]) => by.has(addr) && (!pick || addr === pick))
@@ -2046,12 +2168,18 @@ export default class Bullpen extends View {
         .child(div().flex_none().w(12).text_size(13.5).text_color(t.accent).child("+"))
         .child(div().flex_1().min_w(0).text_size(13).line_height("18px").text_color(t.muted).child(x))))
       .when(o.fresh.length > 8, (el) => el.child(div().px(3).text_size(12).text_color(t.dim).child(`+${o.fresh.length - 8} more: Pin all`)));
-    const empty = !open.length && !done.length && !offers.length;
+    const empty = !queued.length && !open.length && !done.length && !offers.length;
     const add = div().flex_none().h(32).px(9).rounded(8).border_1().border_color(t.input).bg(t.surface).text_size(13)
       .flex().items_center().on_mouse_down("left", stop)
       .child(Input.new(this.taskInput));
+    const addRow = h_flex().flex_none().gap(6).items_center().child(add.flex_1())
+      .when(Boolean(pick), (el) => el.child(h_flex().id("bp-task-queue").flex_none().h(32).px(12).items_center().rounded(8).border_1()
+        .border_color(t.border).text_size(12).font_semibold().cursor_pointer().hover((h) => h.bg(t.hover))
+        .tooltip("Send this to the agent once it's free")
+        .on_mouse_down("left", stop).on_click((_e, cx) => { cx.stop_propagation(); this.addQueued(cx); }).child("Queue")));
     const body = div().id("bp-task-list").flex_1().min_h(0).overflow_y_scrollbar()
       .child(v_flex().gap(4)
+        .when(queued.length > 0, (el) => el.child(label(`QUEUED · ${queued.length}`)).children(queued.map(taskRow)))
         .when(open.length > 0, (el) => el.child(sectionHead("PINNED", "bp-task-menu-pinned", [
           { key: "copy", label: "Copy all", icon: "files", text: open.map((k) => `- ${k.text}`).join("\n") },
           { key: "done", label: "Mark all as done", icon: "circle-check", ids: open.map((k) => k.id) },
@@ -2065,7 +2193,7 @@ export default class Bullpen extends View {
         .when(offers.length > 0, (el) => el.child(label("FROM YOUR AGENTS")).children(offers.map(offerCard)))
         .when(empty, (el) => el.child(div().text_size(13).text_color(t.dim)
           .child(pick ? "No lists from this agent yet." : "Type a task above, or pin one from a list your agent answers with."))));
-    return v_flex().flex_1().min_h(0).gap(6).child(add).child(body);
+    return v_flex().flex_1().min_h(0).gap(6).child(addRow).child(body);
   }
 
   // What the task menu (a popup, another copy of this mod) chose, through shared "bullpen.taskAction".
@@ -2084,8 +2212,14 @@ export default class Bullpen extends View {
       if (a) this.sendTask(a, cx);
       return false;
     }
-    if (ta.key === "remove") this.tasks = this.tasks.filter((k) => !ids.has(k.id));
-    else if (ta.key === "done" || ta.key === "undone") for (const k of this.tasks) if (ids.has(k.id)) k.done = ta.key === "done";
+    if (ta.key === "queue" || ta.key === "resume" || ta.key === "unqueue") {
+      for (const k of this.tasks.filter((x) => ids.has(x.id))) {
+        const a = agents().find((x) => x.address === (ta.key === "resume" ? k.queue?.addr : ta.addr));
+        if (ta.key === "unqueue") k.queue = null;
+        else if (a) this.queueTask(k, a);
+      }
+    } else if (ta.key === "remove") this.tasks = this.tasks.filter((k) => !ids.has(k.id));
+    else if (ta.key === "done" || ta.key === "undone") for (const k of this.tasks) if (ids.has(k.id)) { k.done = ta.key === "done"; k.queue = null; }
     this.saveTasks(cx);
     return true;
   }
@@ -2099,7 +2233,7 @@ export default class Bullpen extends View {
         cx.write_to_clipboard(it.send);
         setShared("bullpen.taskAction", { key: "send", addr: it.addr, at: Date.now() });
       } else if (it.text !== undefined) cx.write_to_clipboard(it.text);
-      else setShared("bullpen.taskAction", { key: it.key, ids: it.ids || [], addr: it.addr || null, at: Date.now() });
+      else setShared("bullpen.taskAction", { key: it.act || it.key, ids: it.ids || [], addr: it.addr || null, at: Date.now() });
       closeOverlay(p.overlay);
     };
     const out = [];

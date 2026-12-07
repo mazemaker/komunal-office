@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Prompt queue in the Tasks tab: a task is sent and submitted once its agent is free.
+- Inbox at the top of Activity: finished answers with the files changed, and a Commit… button.
+
 ## 0.2.0
 
 ### Added
