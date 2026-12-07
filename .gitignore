@@ -1,1 +1,10 @@
 .DS_Store
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+mods/*/graft/
+.ignore
+
+# Editor helpers written by `herdr-app check`.
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json

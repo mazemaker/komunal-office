@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.2.0
+
+### Added
+- Drop a folder onto the Spaces list to open it as a new space.
+- Space rooms: each space has its own row of desks, with a name plate (Settings › Look).
+- "Needs you" markers on spaces, and a bar that jumps to the agent waiting longest.
+- Tasks tab: your own tasks and items pinned from agents' lists; copy, tick off, send to an agent.
+- Group Chat tab: write to several agents at once; they reach each other with @mentions, at most
+  6 times per message. Type `@` to pick a member from a list.
+
+### Changed
+- The tabs under the office have icons.
+
+### Note
+- Group chat submits text to your agents. See "What it reads and runs" in the README.
+
+## 0.1.0
+
+- First version: the voxel office, the activity feed, the agents list with characters.

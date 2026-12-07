@@ -10,13 +10,13 @@ build of this recipe; README.md says what a person gets.
 Herdr's main layout (0.1.20: `sheet-side` sidebar parts, `sheet-pane` headers with
 `program_background`, bare `files` and `changes`, rounded `sheet`), with these changes:
 - `title` "Komunal Office", `preview` `layouts/komunal-office.svg`;
-- the `tabs` block shows `tabs-chat`, the `agents` block shows `agents-cast` (the sidebar's top,
-  Spaces and footer stay Herdr's `sheet-side`);
+- the `tabs` block shows `tabs-chat`, the `agents` block shows `agents-cast`, the `spaces` block
+  shows `spaces-drop` (the sidebar's top and footer stay Herdr's `sheet-side`);
 - the `sheet` row gets a last child, column `bullpen-panel` (420 px, 44 to 900, behind the sheet's
   divider) holding block `bullpen-body` showing `bullpen`; a column so Pane gaps can round it;
 - options: Herdr's four (`pane_gaps`, whose `set` also rounds `bullpen-panel` like `panel`;
   `sidebar_button`; `space_marks`; `helpers`), then `office` (switch, off hides `bullpen-panel`),
-  `office_banter` and `office_cat` (switches the mod reads with `layoutOptions()`).
+  `office_banter`, `space_rooms` and `office_cat` (switches the mod reads with `layoutOptions()`).
 
 ## `bullpen`: the office panel
 
@@ -52,6 +52,22 @@ Herdr's main layout (0.1.20: `sheet-side` sidebar parts, `sheet-pane` headers wi
   (`<app home>/bullpen-cast.json`) and sends a pick back through `shared("bullpen.pick")`.
 - Optional: an agent run by herdr-chat is read from herdr-chat's registry
   (`<app home>/data/herdr-chat/chats/`) when it exists.
+
+- **Space rooms:** each space keeps its own row of desks, with a name plate (amber when one of its
+  agents is blocked).
+- **Tasks tab:** your own tasks and items pinned from the lists in agents' answers, with a three-dot
+  popup (this mod again, props `{taskMenu}`; actions come back through
+  `shared("bullpen.taskAction")`). **Send to** focuses the agent and runs `terminal.paste`, only once
+  that terminal has the focus, never for a blocked agent.
+- **Group Chat tab:** groups kept in localStorage. Messages go out with `hc send`, tagged
+  `[group-chat <id>]`; a reply is a transcript answer with `stop_reason: "end_turn"` to a tagged
+  prompt. A line of a reply starting with `@name` / `@all` passes it on, 6 times at most per message of the
+  person's. Typing `@` shows the members above the message box.
+
+## `spaces-drop`: the Spaces list
+
+The Spaces part of Herdr's `sheet-side` mod, plus: a folder dropped on it opens as a new space
+(`space.new {folder}`), and "needs you" (a pill on the space, a bar above the list).
 
 ## `agents-cast`: the Agents list
 

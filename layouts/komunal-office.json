@@ -266,6 +266,12 @@
       "description": "Idle agents in the lounge talk in speech bubbles.",
       "default": true
     },
+    "space_rooms": {
+      "kind": "switch",
+      "label": "Space rooms",
+      "description": "Each space works in its own row of desks in the office, with its name on a plate.",
+      "default": true
+    },
     "office_cat": {
       "kind": "switch",
       "label": "Office cat",
@@ -326,10 +332,7 @@
               },
               "min": 90,
               "content": {
-                "mod": "sheet-side",
-                "props": {
-                  "part": "spaces"
-                }
+                "mod": "spaces-drop"
               }
             },
             {
