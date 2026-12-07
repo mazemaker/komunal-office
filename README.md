@@ -17,7 +17,10 @@ https://github.com/user-attachments/assets/7e49aa41-49e9-480b-a3e0-013b3b0b1ab1
 |---|---|
 | **The office** (right panel) | Each agent is a character. Desk = working, lounge = idle, help desk = needs you. A bubble over a working agent's head says what it's doing ("Edited main.js"); a red one says "Needs you". Zoom to an area with the chips under it, and pick one of 7 room themes. |
 | **Activity** (under the office) | A live feed of what your agents do: commands, edits, what they were asked. The **All agents ▾** button filters it to one agent. |
-| **Agents list** (left sidebar) | Herdr's new agent list ("Agents 6", who needs you, Working / Done / Idle), with each agent's character face and what it is doing under its name. **Click a face** to pick another character. Claude Code's own sub-agents show as helpers under their agent. Above it, Herdr's own Spaces list, search and fold button. |
+| **Tasks** (tab next to Activity) | Type your own tasks, or pin items from the lists your agents answer with. Tick them off, copy them, or put one into an agent's prompt. |
+| **Group Chat** (third tab) | Invite agents into a group, write once to all of them, and let them ask each other with @mentions. |
+| **Spaces list** (left sidebar) | Drop a folder to open it as a space, and see which spaces need you. |
+| **Agents list** (left sidebar) | Herdr's new agent list ("Agents 6", who needs you, Working / Done / Idle), with each agent's character face and what it is doing under its name. **Click a face** to pick another character. Claude Code's own sub-agents show as helpers under their agent. Above it, the Spaces list, search and fold button. |
 | **Character select** | An arcade-style window: the character large and animated, with its stats. ← → to browse, Enter to pick, Esc to close. Picking one another agent has swaps the two. |
 | **Tab bar and panes** | Herdr's new look: the active tab joins the terminal and takes the color of the program in it, pane headers show the folder and git branch, full-screen programs go edge to edge. **+** sits right after the last tab. |
 
@@ -57,9 +60,32 @@ still get a character and their status, without the details.
 - **A key for the character select** (optional): add `"alt-c": "bullpen:select"` to
   `~/.config/herdr-app/keys.json`. It opens for the focused agent.
 
+## Tasks
+
+- Type in **Add a task** and press Enter. With one agent picked in the header, the task is filed
+  under it.
+- When a Claude Code agent answers with a list, pin single items or **Pin all**.
+- **⋯** on a task: **Send to** an agent (pasted into its prompt, not submitted; it replaces your
+  clipboard and names the agent the task came from), copy, mark done, go to the agent, remove.
+
+## Group Chat
+
+<img src="groupchat.png" width="480" alt="A group chat: two agents asking each other, and the @mention list">
+
+- **New group chat**, tick the agents to invite, **Create**.
+- What you write is **submitted** to every member (click a name chip to leave one out, or write
+  `@name` to reach only that one). Their final answers come back into the group.
+- Type `@` for a list of members (Enter picks the first).
+- An answer with a line that starts with `@name` or `@all` is passed on to those members, at most 6 times per message
+  of yours. **Stop** ends the passing on; it doesn't interrupt an agent already working.
+- Each message tells the agent that other agents' words are not your approval. That is an
+  instruction to the agent, not a lock: keep your permission prompts on.
+- Answers are read from Claude Code transcripts, so other agents receive messages but their answers
+  don't show up. The panel has to stay open for messages to be passed on.
+
 ## What it reads and runs
 
-Everything stays on your computer. The mods:
+Everything stays on your computer (your agents still talk to their own providers as usual). The mods:
 
 - read Claude Code's transcripts (`~/.claude/projects/`) and Herdr's own resume notes, to show
   what agents are doing;
@@ -67,9 +93,13 @@ Everything stays on your computer. The mods:
 - read the bottom 40 lines of an agent's screen while its terminal is shown, for the question in a
   "needs you" card and the bubbles of agents without a transcript (Codex, Pi, …);
 - send one key (Enter or Esc) to an agent only when you click **Yes** or **Esc** on its card;
+- paste a task into an agent's prompt when you pick **Send to**;
+- send and submit text to agents with `hc send` in a group chat: your messages, and the answers
+  that @mention another member;
+- keep your tasks and group chats in the mod's local storage;
 - talk only to `127.0.0.1` (an optional local Bullpen server), never to the internet.
 
-`agents-cast` uses the faces and the sub-agent script from `bullpen`, so keep the three mods together.
+`agents-cast` uses the faces and the sub-agent script from `bullpen`, so keep the mods together.
 
 ## Works with herdr-chat (optional)
 
@@ -79,7 +109,7 @@ Without it, **+** opens Herdr's own new menu.
 
 ## Remove
 
-Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat` from
+Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat`, `mods/spaces-drop` from
 `~/.config/herdr-app/`, and switch to another layout.
 
 ## Spaces
