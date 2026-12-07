@@ -9,7 +9,8 @@ numbers, and an arcade-style screen for picking characters.
 
 ![Komunal Office](preview.png)
 
-https://github.com/user-attachments/assets/7e49aa41-49e9-480b-a3e0-013b3b0b1ab1
+https://github.com/user-attachments/assets/626a6c27-9ee8-48bf-812d-8216c28d4906
+
 
 ## What you get
 
