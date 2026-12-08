@@ -83,6 +83,14 @@ still get a character and their status, without the details.
   submitting it (it replaces your clipboard), **Dismiss** clears it.
 - Both need the office panel running.
 
+## Files and review
+
+- **Files** tab: what your Claude Code agents wrote or edited. Click a document, picture or video to
+  open it; anything else, and **Show**, only points to it in its folder.
+- **Review** (on an Inbox card, or **Review changes** in Files with an agent picked): the uncommitted
+  changes of the git repository it works in, file by file. **Commit…** and **Commit & PR…** put the
+  request in its prompt without submitting it (they replace your clipboard).
+
 ## Group Chat
 
 <img src="groupchat.png" width="480" alt="A group chat: two agents asking each other, and the @mention list">
@@ -113,7 +121,9 @@ Everything stays on your computer (your agents still talk to their own providers
 - send and submit a queued task with `hc send` once its agent is free;
 - send and submit text to agents with `hc send` in a group chat: your messages, and the answers
   that @mention another member;
-- keep your tasks, inbox and group chats in the mod's local storage;
+- run `git status` and `git diff` in an agent's repository when you open **Review**;
+- open or show a file when you click it in **Files**;
+- keep your tasks, inbox, file list and group chats in the mod's local storage;
 - talk only to `127.0.0.1` (an optional local Bullpen server), never to the internet.
 
 `agents-cast` uses the faces and the sub-agent script from `bullpen`, so keep the mods together.

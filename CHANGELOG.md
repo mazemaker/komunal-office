@@ -5,6 +5,11 @@
 ### Added
 - Prompt queue in the Tasks tab: a task is sent and submitted once its agent is free.
 - Inbox at the top of Activity: finished answers with the files changed, and a Commit… button.
+- Files tab: what agents wrote and edited.
+- Review window: the diff of an agent's repository, with Commit… and Commit & PR….
+
+### Fixed
+- Agents are named after their tab when you rename it, and a group you didn't name follows its members' names.
 
 ## 0.2.0
 
