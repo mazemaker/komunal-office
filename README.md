@@ -23,7 +23,8 @@ https://github.com/user-attachments/assets/e8509cd0-cd12-4c57-b24b-94aa26af8427
 | **The office** (right panel) | Each agent is a character. Desk = working, lounge = idle, help desk = needs you. A bubble over a working agent's head says what it's doing ("Edited main.js"); a red one says "Needs you". Zoom to an area with the chips under it, and pick one of 7 room themes. |
 | **Activity** (under the office) | A live feed of what your agents do: commands, edits, what they were asked. The **All agents ▾** button filters it to one agent. |
 | **Tasks** (tab next to Activity) | Type your own tasks, or pin items from the lists your agents answer with. Tick them off, copy them, or put one into an agent's prompt. |
-| **Group Chat** (third tab) | Invite agents into a group, write once to all of them, and let them ask each other with @mentions. |
+| **Group Chat** (fourth tab) | Invite agents into a group, write once to all of them, and let them ask each other with @mentions. |
+| **Usage** (fifth tab) | How many tokens Claude Code, Codex, Hermes and Gemini CLI used in the last 5 hours, today and the last 7 days, a bar per day, the models behind it, and Codex's own limit bars with their reset time. |
 | **Spaces list** (left sidebar) | Drop a folder to open it as a space, and see which spaces need you. |
 | **Agents list** (left sidebar) | Herdr's new agent list ("Agents 6", who needs you, Working / Done / Idle), with each agent's character face and what it is doing under its name. **Click a face** to pick another character. Claude Code's own sub-agents show as helpers under their agent. Above it, the Spaces list, search and fold button. |
 | **Character select** | An arcade-style window: the character large and animated, with its stats. ← → to browse, Enter to pick, Esc to close. Picking one another agent has swaps the two. |
@@ -91,6 +92,31 @@ still get a character and their status, without the details.
   changes of the git repository it works in, file by file. **Commit…** and **Commit & PR…** put the
   request in its prompt without submitting it (they replace your clipboard).
 
+## Usage
+
+- The **Usage** tab adds up the tokens your agent tools used, from the logs they already keep:
+  Claude Code, Codex and Gemini CLI by message, Hermes by session. Each card shows the last 5 hours,
+  today and the last 7 days, a bar per day (hover for the number), and the models by share.
+- **New tokens** are input, output and cache writes. Cache reads are listed apart, since they are
+  most of the volume and would hide the rest.
+- **Codex** also shows its plan limits (the 5-hour, weekly or monthly bar) with the time left, as of
+  the last time Codex reported them. **Hermes** shows what it priced its sessions at, background tasks included.
+- Claude Code doesn't keep its plan limits on this computer, so it shows tokens only, with no percentage.
+- **Tokens saved** (on top, when graft or Token Optimizer is installed): what each kept out of Claude
+  Code's context today and in the last 7 days, as that tool counts it, and in green that saving as a
+  share of what Claude Code would otherwise have used (saved ÷ (used + saved)). graft's line also
+  says how many code lookups it answered instead of a file read. Token Optimizer's number is its
+  measured one; what it only estimates is shown beside it.
+- Beside each number, what it saved in **US dollars** at Anthropic's list prices, worked out from
+  each session's own requests (5-minute and 1-hour cache writes apart): graft's tokens at what an
+  input token cost in that session, Token Optimizer's at its session model's input price; Token
+  Optimizer's estimates keep the price it gave them. The tools' own figures aren't used, as their
+  price tables can be behind. The header adds up the last 7 days (measured savings only). On a
+  subscription this is room in your limits, not money back.
+- The first read goes through all the logs and can take a minute; the numbers are remembered in
+  `bullpen-usage.json` in the app's folder, so later reads only look at what was added. **Refresh**
+  reads again; it also reads every 30 seconds while the tab is shown.
+
 ## Group Chat
 
 <img src="groupchat.png" width="480" alt="A group chat: two agents asking each other, and the @mention list">
@@ -99,6 +125,9 @@ still get a character and their status, without the details.
 - What you write is **submitted** to every member (click a name chip to leave one out, or write
   `@name` to reach only that one). Their final answers come back into the group.
 - Type `@` for a list of members (Enter picks the first).
+- **Drop files** on an open group, or pick them with **Browse…** (up to 10), then Enter. Members get
+  each file's path and read it themselves; an agent on another machine can't. Click a file's chip to
+  open it (anything but a document, picture or video is only shown in its folder), **×** takes it off.
 - An answer with a line that starts with `@name` or `@all` is passed on to those members, at most 6 times per message
   of yours. **Stop** ends the passing on; it doesn't interrupt an agent already working.
 - Each message tells the agent that other agents' words are not your approval. That is an
@@ -122,7 +151,13 @@ Everything stays on your computer (your agents still talk to their own providers
 - send and submit text to agents with `hc send` in a group chat: your messages, and the answers
   that @mention another member;
 - run `git status` and `git diff` in an agent's repository when you open **Review**;
-- open or show a file when you click it in **Files**;
+- read the logs of Claude Code, Codex and Gemini CLI (`~/.claude/projects`, `~/.codex/sessions`,
+  `~/.gemini/tmp`) and Hermes' session tables (`~/.hermes/state.db`, with `sqlite3`) for the **Usage**
+  tab: only the token counts, models and times are kept, never the text;
+- read graft's per-session files (`graft/.cache/session/*.json` in the folders your agents work in)
+  and Token Optimizer's `trends.db` (read-only, with `sqlite3`) for the tokens they saved;
+- open or show a file when you click it in **Files** or in a group chat;
+- send the paths of files you drop or pick in a group chat to its members;
 - keep your tasks, inbox, file list and group chats in the mod's local storage;
 - talk only to `127.0.0.1` (an optional local Bullpen server), never to the internet.
 

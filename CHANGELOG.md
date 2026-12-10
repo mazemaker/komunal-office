@@ -7,6 +7,10 @@
 - Inbox at the top of Activity: finished answers with the files changed, and a Commit… button.
 - Files tab: what agents wrote and edited.
 - Review window: the diff of an agent's repository, with Commit… and Commit & PR….
+- Group chat: drop files on it or pick them with Browse…, and open them from the thread.
+- Usage tab: tokens used by Claude Code, Codex, Hermes and Gemini CLI (last 5 hours, today, 7 days, per day
+  and per model), and Codex's plan limits with their reset time.
+- Usage tab: tokens saved by graft and Token Optimizer, today and in 7 days, in US dollars at list prices and as a share of Claude Code's tokens.
 
 ### Fixed
 - Agents are named after their tab when you rename it, and a group you didn't name follows its members' names.
