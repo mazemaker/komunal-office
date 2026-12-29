@@ -1675,9 +1675,11 @@ export default class Bullpen extends View {
   // Transcript lines into events: tool calls, a failed one marked, what the agent was asked.
   actLines(who, text) {
     let n = 0;
+    const words = (c) => (Array.isArray(c) ? c.filter((p) => p.type === "text").map((p) => p.text).join(" ") : typeof c === "string" ? c : "");
     const asked = (ts, t) => {
-      const s = String(t || "").replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, "").trim();
-      if (s) this.prompts.set(who, bare(s));
+      const s = words(t).replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, "").trim();
+      // A finished background task or a subagent's report asks nothing new: the answer still goes to whoever asked last.
+      if (s && !/^<(?:task-notification|agent-message)\b/.test(s)) this.prompts.set(who, bare(s));
       if (!s || /^\s*</.test(s) || /^\s*Caveat:/.test(s)) return;
       this.touched.delete(who);
       this.dropInbox((x) => x.addr === who && x.ts < ts);
@@ -1716,9 +1718,12 @@ export default class Bullpen extends View {
         try { const j = JSON.parse(line); if (j.attachment && j.attachment.type === "queued_command") asked(Date.parse(j.timestamp) || Date.now(), j.attachment.prompt); } catch (_e) { /* cut */ }
       } else if (line.indexOf('"type":"user"') >= 0 && (line.length < 20000 || line.indexOf("[group-chat ") >= 0)) {
         let j; try { j = JSON.parse(line); } catch (_e) { continue; }
-        if (j.isMeta || !j.message) continue;
-        const c = j.message.content;
-        asked(Date.parse(j.timestamp) || Date.now(), typeof c === "string" ? c : Array.isArray(c) ? c.filter((p) => p.type === "text").map((p) => p.text).join(" ") : "");
+        if (j.isMeta || j.isCompactSummary || !j.message) continue;
+        asked(Date.parse(j.timestamp) || Date.now(), j.message.content);
+      // Too long to read here (a picture you sent the agent itself), and no group's: neither is the answer.
+      } else if ((line.indexOf('"queued_command"') >= 0 || line.indexOf('"type":"user"') >= 0)
+        && !/"(?:isMeta|isCompactSummary)":true|"(?:prompt|content|text)":"\s*<(?:task-notification|agent-message)\b/.test(line)) {
+        this.prompts.delete(who);
       }
     }
     return n > 0;

@@ -16,6 +16,8 @@
 
 ### Fixed
 - Agents are named after their tab when you rename it, and a group you didn't name follows its members' names.
+- Group chat: an answer no longer goes missing when one of the agent's background tasks finishes before it answers,
+  and an answer to a picture you sent the agent itself no longer lands in the group.
 
 ## 0.2.0
 
