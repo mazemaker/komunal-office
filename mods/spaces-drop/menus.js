@@ -1,7 +1,7 @@
 import { div, svg } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { closeOverlay, exec, keys, machines, openOverlay, panes, props, run, setShared, shared, spaces, window } from "herdr";
-import { coreMachines, DEFAULT_COLOR, PALETTE, markFill, place } from "./spaces.js";
+import { coreMachines, DEFAULT_COLOR, PALETTE, markFill, place, setIconChoice } from "./spaces.js";
 
 export function formatShortcut(keys, mac) {
   const labels = mac
@@ -51,7 +51,7 @@ export function formatShortcut(keys, mac) {
 }
 
 export function icon(name, size) {
-  return svg(`mods/workspace-chrome/${name}.svg`).size(size).flex_none();
+  return svg(name.includes("/") ? name : `mods/workspace-chrome/${name}.svg`).size(size).flex_none();
 }
 
 export class SidebarMenu {
@@ -109,7 +109,8 @@ export class SidebarMenu {
   }
 
   spaceItems() {
-    const { space: id } = this.options;
+    const { space: id, icon: shown, chosen, project } = this.options;
+    const iconItem = (label, glyph, action) => ({ label, icon: glyph, action: () => { closeOverlay(props().overlay); action(); } });
     const command = (label, icon, name) => ({ label, icon, hint: formatShortcut(keys().find(b => b.section === "global"
       && (b.action === name || b.action === `${name}:${id}`))?.keys, window()?.platform === "macos"), action: () => {
       closeOverlay(props().overlay);
@@ -126,13 +127,20 @@ export class SidebarMenu {
       ...(this.git ? [worktree("New worktree", "new"), worktree("Open worktree", "open")] : []),
       ...(this.git === "linked" ? [worktree("Remove worktree", "remove")] : []),
       { label: "Color", icon: "circle-check", action: () => { this.colors = !this.colors; this.colorAt = -1; } },
+      // The list opens the file picker (SpaceList.pickIcon).
+      iconItem("Choose icon\u2026", "mods/spaces-drop/image.svg", () => setShared("spaces-drop.pickIcon", id)),
+      ...(chosen ? [iconItem("Use the project's icon", "folder", () => setIconChoice(id, project, null))]
+        : shown ? [iconItem("Hide icon", "square", () => setIconChoice(id, project, "none"))] : []),
       { ...command("Close", "x", "space.close"), separated: true },
     ];
   }
 
   chooseColor(token) {
     const id = this.options.space;
-    if (spaces().some(s => s.id === id)) setShared("space.colors", { ...(shared("space.colors") ?? {}), [id]: token });
+    if (spaces().some(s => s.id === id)) {
+      setShared("space.colors", { ...(shared("space.colors") ?? {}), [id]: token });
+      if (this.options.icon) setIconChoice(id, this.options.project, "none"); // a color picked is a color wanted
+    }
     closeOverlay(props().overlay);
   }
 

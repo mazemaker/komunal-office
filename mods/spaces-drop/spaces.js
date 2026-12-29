@@ -3,9 +3,9 @@
 // its first terminal is in now, only where unusual: branch, ahead/behind. Agent state lives in the agents list, not here. Click to
 // switch, right-click for its menu, drag to reorder.
 
-import { div, svg } from "gpui-kit";
+import { div, image, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { agents, spaces, machines, panes, run, openOverlay, exec, hc, shared, setShared, watchFolder, window, checking, layoutOptions } from "herdr";
+import { agents, appHome, home, spaces, machines, panes, run, openOverlay, exec, hc, notify, pickFiles, shared, setShared, watchFolder, window, checking, layoutOptions } from "herdr";
 
 // Where a space is now: its first terminal's live folder, else where it was made.
 // `ps`: panes(), read once by the caller (each read copies every pane).
@@ -89,6 +89,75 @@ const colorFill = (t, color) => typeof color === "string" && /^#[0-9a-f]{6}$/i.t
 // selector, modifier or joiner can signal that we matched only part of a glyph.
 const EMOJI = /^(?:[#*0-9]\uFE0F?\u20E3|\p{Regional_Indicator}{2}|(?:\p{Emoji_Presentation}|(?=[\u{1F000}-\u{1FFFF}])\p{Extended_Pictographic}|\p{Extended_Pictographic}(?=\uFE0F)|\p{Emoji_Modifier_Base}(?=\p{Emoji_Modifier}))\uFE0F?[\p{Emoji_Modifier}\u{E0020}-\u{E007F}]*(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*)(?![\p{Grapheme_Extend}\p{Emoji_Modifier}\u200D])/u;
 
+// The project's own icon (its app icon or favicon) in place of the colored square. icon.pl finds it and
+// puts a small copy here: image() only shows files inside the app's folder.
+const ICONS = "data/spaces-drop/icons";
+// Looked for again this often, for a project that got an icon or changed it.
+const ICON_AGE = 600000;
+const TILE = { light: "#ffffff", dark: "#1b1b1b" };
+const slashes = path => path.replace(/\\/g, "/").replace(/(?<=.)\/+$/, "");
+const inside = (path, folder) => path === folder || path.startsWith(folder.replace(/\/$/, "") + "/");
+
+// What the person chose in a space's menu: an image's path, or "none" for the colored square. It belongs to
+// the project the space is in ("project.icons": its repository, else its folder), so it is still there when
+// the space was closed and shows in the project's other spaces. The home folder is no project: there it
+// belongs to the space ("space.icons"), and so does one on another machine outside a repository.
+function projectOf({ machine, cwd }, git) {
+  if (!cwd || (machine && !git)) return null;
+  const folder = slashes(git?.top ?? cwd);
+  if (!machine && inside(slashes(home()), folder)) return null;
+  return { key: machine ? `${machine}:${folder}` : folder, repo: Boolean(git) };
+}
+function iconChoice(id, location, git) {
+  const own = shared("space.icons")?.[id];
+  if (own || !location.cwd) return own;
+  const chosen = shared("project.icons") ?? {};
+  const at = (location.machine ? `${location.machine}:` : "") + slashes(location.cwd);
+  if (git) return (chosen[projectOf(location, git)?.key] ?? chosen[at])?.icon;
+  // Not known yet whether this is a repository: a folder in one that has a choice.
+  const above = Object.keys(chosen).filter(k => k === at || (chosen[k].repo && inside(at, k)));
+  return chosen[above.sort((a, b) => b.length - a.length)[0]]?.icon;
+}
+// `project`: from projectOf. No choice: back to the project's own icon.
+export function setIconChoice(id, project, choice) {
+  const without = (all, key) => Object.fromEntries(Object.entries(all ?? {}).filter(([k]) => k !== key));
+  const bySpace = without(shared("space.icons"), id);
+  const byProject = without(shared("project.icons"), project?.key);
+  if (choice && project) byProject[project.key] = { icon: choice, repo: project.repo };
+  else if (choice) bySpace[id] = choice;
+  setShared("space.icons", bySpace);
+  setShared("project.icons", byProject);
+}
+// What icon.pl is asked for a space: the chosen image, else the folder its first terminal is in.
+// null: no icon (turned off, an emoji in the name, or on another machine, whose files aren't here).
+function iconSource(w, location, git) {
+  const { machine, cwd } = location;
+  const choice = iconChoice(w.id, location, git);
+  if (choice === "none") return null;
+  if (choice) return JSON.stringify(["--file", choice]);
+  return machine || !cwd || EMOJI.test(w.name) ? null : JSON.stringify([cwd]);
+}
+async function iconPl(args) {
+  const windows = window()?.platform === "windows";
+  const all = [`${appHome()}/mods/spaces-drop/icon.pl`, `${appHome()}/${ICONS}`, ...args].map(a => (windows ? slashes(a) : a));
+  let perl = "perl";
+  if (windows) {
+    // Not on the PATH there, but Git for Windows brings one: <Git>/usr/bin beside <Git>/mingw64/libexec/git-core.
+    const git = slashes((await exec("git", ["--exec-path"])).stdout.trim());
+    perl = `${git.replace(/(?:\/(?:mingw32|mingw64|clangarm64))?\/libexec\/git-core$/, "")}/usr/bin/perl.exe`;
+  }
+  const r = await exec(perl, all);
+  if (r.code !== 0) throw new Error(r.stderr);
+  return JSON.parse(r.stdout);
+}
+const iconMark = (icon, size) => {
+  const tile = TILE[icon.tile];
+  const k = (tile ? size - 2 : size) / Math.max(icon.w, icon.h);
+  return h_flex().size(size).flex_none().items_center().justify_center().rounded(4).overflow_hidden()
+    .when(Boolean(tile), el => el.bg(tile))
+    .child(image(`${ICONS}/${icon.file}`).w(icon.w * k).h(icon.h * k).flex_none().when(!tile, el => el.rounded(4)));
+};
+
 // A space speaks up only when something in it needs you.
 // Agents waiting for an answer, the one waiting longest first.
 export const blockedAgents = () => agents().filter(a => a.status === "blocked")
@@ -133,11 +202,64 @@ export class SpaceList {
       for (const state of Object.values(this.reconnecting)) state.busy = false;
     } catch { this.reconnecting = {}; }
     try { this.folded = new Set(JSON.parse(localStorage.getItem("machines.folded") ?? "[]")); } catch { this.folded = new Set(); }
+    // What icon.pl answered per source, null: no icon. Kept, so the list starts with its icons.
+    try { this.icons = JSON.parse(localStorage.getItem("spaces.icons") ?? "{}") ?? {}; } catch { this.icons = {}; }
+    this.iconAt = {}; // source -> when it was last looked for
     if (checking()) return;
     this.refreshMachines(cx);
     cx.timer.every(15000, cx => { if (window()?.visible) this.refreshMachines(cx); });
     // Refresh only when the refs could have changed (see `due`).
     cx.timer.every(250, cx => { if (window()?.visible) this.checkNew(cx); });
+    this.lookIcons(cx);
+    cx.timer.every(1000, cx => { if (window()?.visible) this.lookIcons(cx); });
+  }
+
+  // Finds the icons of new places, and those due again; one at a time, as each may convert images.
+  lookIcons(cx) {
+    const asked = shared("spaces-drop.pickIcon");
+    if (asked) { setShared("spaces-drop.pickIcon", null); this.pickIcon(asked, cx); }
+    if (this.lookingIcons) return;
+    const sp = spaces();
+    const { locations } = spaceLocations(sp, panes());
+    const sources = new Set(sp.map((w, i) => iconSource(w, locations[i], this.git[locations[i].key])).filter(Boolean));
+    const now = Date.now();
+    const due = [...sources].filter(s => now - (this.iconAt[s] ?? 0) > ICON_AGE);
+    if (!due.length) return;
+    this.lookingIcons = true;
+    cx.spawn(async cx => {
+      const icons = Object.fromEntries(Object.entries(this.icons).filter(([s]) => sources.has(s)));
+      for (const source of due) {
+        this.iconAt[source] = Date.now();
+        try {
+          const args = JSON.parse(source);
+          const found = await iconPl(args);
+          // A chosen image that was moved or deleted: its copy is still here.
+          icons[source] = found.file ? found : (args[0] === "--file" && icons[source]) || null;
+        } catch { icons[source] ??= null; } // no perl, or it took too long: keep what it showed
+      }
+      this.lookingIcons = false;
+      if (JSON.stringify(icons) === JSON.stringify(this.icons)) return;
+      this.icons = icons;
+      this.save("spaces.icons", icons);
+      cx.notify();
+    });
+  }
+
+  // "Choose icon…" in a space's menu. Asked for here: the menu is gone once the file picker is up.
+  pickIcon(id, cx) {
+    cx.spawn(async () => {
+      try {
+        const files = await pickFiles({ prompt: "Use as icon" });
+        const sp = spaces();
+        const at = sp.findIndex(s => s.id === id);
+        if (!files?.length || at === -1) return;
+        const location = spaceLocations(sp, panes()).locations[at];
+        delete this.iconAt[JSON.stringify(["--file", files[0]])]; // picked again: the file may have changed
+        setIconChoice(id, projectOf(location, this.git[location.key]), files[0]);
+      } catch (e) {
+        notify({ title: "Couldn't open the file picker", body: String(e?.message ?? e), level: "error" });
+      }
+    });
   }
 
   save(key, value) {
@@ -321,7 +443,7 @@ export class SpaceList {
       );
       const name = repoName(repo);
       const [ahead, behind] = counts.code === 0 ? counts.stdout.trim().split(/\s+/).map(Number) : [0, 0];
-      const info = { name, branch: branch.code === 0 ? branch.stdout.trim().replace(/^refs\/heads\//, "") : "(detached)", ahead, behind, repo: JSON.stringify([on, repo]), linked: repo !== `${top}/.git` };
+      const info = { name, branch: branch.code === 0 ? branch.stdout.trim().replace(/^refs\/heads\//, "") : "(detached)", ahead, behind, top, repo: JSON.stringify([on, repo]), linked: repo !== `${top}/.git` };
       this.git[key] = info;
       if (!on) this.watch(repo, cx);
     } catch {
@@ -353,8 +475,9 @@ export class SpaceList {
     });
   }
 
-  menu(w) {
-    openOverlay({ mod: "sheet-side", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
+  menu({ w, g, icon, location }) {
+    openOverlay({ mod: "spaces-drop", kind: "popup", width: 216, height: 322, props: { menu: "space", space: w.id,
+      icon: Boolean(icon), chosen: Boolean(iconChoice(w.id, location, g)), project: projectOf(location, g) } });
   }
 
   orderingDue(now, ms) {
@@ -370,7 +493,7 @@ export class SpaceList {
       const key = locations[i].key;
       if (!this.shown.has(w.id) && (key in this.git || now - (this.born[w.id] ??= now) > 1500))
         this.shown.add(w.id);
-      return { w, i, g: this.git[key] ?? null };
+      return { w, i, g: this.git[key] ?? null, location: locations[i], icon: this.icons[iconSource(w, locations[i], this.git[key])] ?? null };
     });
     const mains = new Set(list.filter((r) => r.g && !r.g.linked).map((r) => r.g.repo));
     const nested = (r) => r.g?.linked && mains.has(r.g.repo);
@@ -527,9 +650,11 @@ export class SpaceList {
       .when(g.behind > 0, (el) => el.child(div().flex_none().child(`\u2193${g.behind}`)));
   }
 
-  row({ w, i, g, tree }, t, fill, fromIndex, sp) {
+  row(r, t, fill, fromIndex, sp) {
+    const { w, i, g, tree, icon } = r;
     const on = w.active;
-    const emoji = EMOJI.exec(w.name)?.[0];
+    // A chosen icon stands in for the emoji too, which then stays in the name.
+    const emoji = icon ? null : EMOJI.exec(w.name)?.[0];
     const letters = lettersOn();
     return v_flex()
       .relative()
@@ -571,14 +696,15 @@ export class SpaceList {
         } else if (from === w.id) run("space.select", { id: w.id });
         cx.notify();
       })
-      .on_mouse_down("right", () => this.menu(w))
+      .on_mouse_down("right", () => this.menu(r))
       .child(
         h_flex()
-          .gap(9)
+          .gap(8)
           .items_center()
           .when(Boolean(tree), el => el.pl(22).child(svg("mods/workspace-chrome/branch.svg").size(13).flex_none().text_color(t.dim)))
-          .when(!tree && letters, el => el.child(letterMark(w.name, fill, 18, 10.5)))
-          .when(!tree && !letters, el => el.child(h_flex().w(15).flex_none().items_center().justify_center()
+          .when(!tree && Boolean(icon), el => el.child(iconMark(icon, letters ? 18 : 16)))
+          .when(!tree && !icon && letters, el => el.child(letterMark(w.name, fill, 18, 10.5)))
+          .when(!tree && !icon && !letters, el => el.child(h_flex().w(16).flex_none().items_center().justify_center()
             .child(emoji ? div().text_size(13).child(emoji) : div().size(9).rounded(3).bg(fill))))
           .child(div().flex_initial().min_w(SIDE_MIN).truncate().text_color(on ? t.foreground : t.muted).child(emoji && !tree ? w.name.slice(emoji.length).trimStart() : w.name))
           .child(g ? this.gitTail(g, tree, w.name, t) : div().flex_1())
@@ -600,7 +726,8 @@ export class SpaceList {
       .child(label)];
   }
 
-  compact({ w }, t, fill) {
+  compact(r, t, fill) {
+    const { w, icon } = r;
     const emoji = EMOJI.exec(w.name)?.[0];
     return railCell(h_flex()
       .id(`space-${w.id}`)
@@ -613,10 +740,11 @@ export class SpaceList {
       .when(w.active, (el) => el.bg(t.selected))
       .when(!w.active, (el) => el.hover((s) => s.bg(t.hover)))
       .on_click(() => run("space.select", { id: w.id }))
-      .on_mouse_down("right", () => this.menu(w))
+      .on_mouse_down("right", () => this.menu(r))
       .tooltip(w.name)
       // The same mark as the open list (the color dot a size up), so a folded space is still recognised.
-      .child(lettersOn() ? letterMark(w.name, fill, 18, 10.5)
+      .child(icon ? iconMark(icon, 18)
+        : lettersOn() ? letterMark(w.name, fill, 18, 10.5)
         : emoji ? div().text_size(14).child(emoji)
         : div().size(12).rounded(4).bg(fill).opacity(w.active ? 1 : 0.75))
       .child(div().absolute().right(2).text_size(10).text_color(tone(t, w.status)).child(glyph(w.status))));
@@ -634,6 +762,10 @@ export class SpaceList {
         if (ids.has(id)) continue;
         delete colors[id];
         changed = true;
+      }
+      const icons = shared("space.icons") ?? {};
+      if (Object.keys(icons).some(id => !ids.has(id))) {
+        setShared("space.icons", Object.fromEntries(Object.entries(icons).filter(([id]) => ids.has(id))));
       }
     }
     const counts = new Map(PALETTE.map(([token]) => [token, 0]));

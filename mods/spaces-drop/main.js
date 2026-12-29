@@ -1,12 +1,13 @@
 // Modified from Herdr's shipped `sheet-side` mod (Apache-2.0, LICENSE-Herdr.txt): its Spaces part
 // alone, plus drag and drop: drop a folder (or several) from Finder onto the list and each opens
-// as a new space. A dropped file opens its parent folder. The sidebar's other parts stay Herdr's own.
+// as a new space. A dropped file opens its parent folder. A space shows its project's icon (icon.pl), and
+// its menu (this mod too, as a popup) can choose another. The sidebar's other parts stay Herdr's own.
 import { View, div, image } from "gpui-kit";
 import { h_flex, v_flex, ScrollHandle } from "gpui-base";
-import { checking, exec, keys, layout, run, spaces, theme, window } from "herdr";
+import { checking, exec, keys, layout, props, run, spaces, theme, window } from "herdr";
 import { SpaceList, blockedAgents } from "./spaces.js";
 import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode } from "./sidebar.js";
-import { formatShortcut, icon } from "./menus.js";
+import { SidebarMenu, formatShortcut, icon } from "./menus.js";
 
 const parentOf = p => p.replace(/\/+$/, "").replace(/\/[^/]*$/, "") || "/";
 
@@ -30,6 +31,8 @@ async function openDropped(paths) {
 
 export default class SpacesDrop extends View {
   init(_props, cx) {
+    const options = props();
+    if (options?.menu) { this.menu = new SidebarMenu(options, cx); return; }
     this.spaces = new SpaceList(cx, !checking());
     this.scroll = ScrollHandle.new();
   }
@@ -82,6 +85,7 @@ export default class SpacesDrop extends View {
 
   render() {
     const t = theme();
+    if (this.menu) return this.menu.render(t);
     const node = findNode(layout(), SIDEBAR.id);
     const width = node?.size?.px ?? DEFAULT_SIDEBAR_WIDTH;
     const narrow = !expanded(width);

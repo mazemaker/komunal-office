@@ -1,0 +1,75 @@
+# Icons that come with a new project say nothing about it: icon.pl skips these files.
+# sha1 of the file (an svg without its carriage returns), and its name in the starter's template.
+
+# Angular
+9c39f434fe1261f68c5e3eefdf734630d99c5670 favicon.ico
+
+# Astro
+ff1f8557f563f5738b476dcfe937d5e16f48c7a9 favicon.ico
+5004b1633d48625a8718dadd1486754c1f6a39c8 favicon.svg
+
+# Create React App
+1120538c77ad1f28a89243b4b53fe2ac16cc3bc6 favicon.ico
+df904d014e54fb8b536f2fce3949d9f858d5a86a logo.svg
+
+# electron-vite
+9b95116c7bb7f367985ff873ca690713b3f68746 icon.png
+
+# Expo
+70d562bacf9104f1c664c50eba0342b87200953c favicon.png
+cb25ca74ddc488c91522b0ae68fc846fac7f4174 favicon.png
+3f71f5a8458c06b83424cc33e1f2481f601199ea icon.png
+80bf044d3f2d87b752e55c7a5bcafc055a084224 icon.png
+fbe0fbf086ad85f6c4de44f643cd26669dbc2834 icon.png
+
+# Flutter
+4e5b0ce7d51339f2cff15749fe069d4a346eb515 app_icon_1024.png
+cbb8a4a9ca8adef067bde8843e098413d21eb545 app_icon_128.png
+0500451061c43a432a91cd0340060e1e030de9d7 app_icon_16.png
+fdcd8056222f924989207c34445aeb87b31e1329 app_icon_256.png
+e42cbc12d5a5e8c036cfeb6ff5a2c504e5ea565b app_icon_32.png
+4618531101b3280668754890e2524a183eb6cc29 app_icon_512.png
+f58d739b72b6765aa642bcaaaa32a8e7d4082dd2 app_icon_64.png
+7b0546f328068d8701df0cb849f6f1106edab1e8 Icon-App-1024x1024@1x.png
+a1df7cc3546e968c5c7238dbb48dec115f2535df Icon-App-20x20@1x.png
+f7bc161ce19b461623b6ae53a9995aeeec2123f5 Icon-App-20x20@3x.png
+5d693a53119cac7d6d72db38e1de2abfe00c13ea Icon-App-29x29@1x.png
+ed6a91132d20c7cf0b93b14f8abaaafb28014f16 Icon-App-29x29@2x.png
+12320c013ad0e328250e73dfaeceba06e738c042 Icon-App-29x29@3x.png
+2f53db90de5c219fd4b3a36f6cfb8410e50d8daf Icon-App-40x40@1x.png
+d4c9f5fc3b328d213057156347955d1ff40affd8 Icon-App-40x40@2x.png
+5810dc346ff40543adb0a42029838bcaea806c03 Icon-App-60x60@2x.png
+6336a577a60d35f4c9f14aae21f1e0e523650b2a Icon-App-60x60@3x.png
+4b5f2d1982d1f99bf828501e7610f097a84f79af Icon-App-76x76@1x.png
+06ab6297a46ab94d477e7f20bb42180115af0883 Icon-App-76x76@2x.png
+31f3ad1464282a737932190052664de05652d295 Icon-App-83.5x83.5@2x.png
+
+# Next.js
+9bd95591db1b6ee579ed9485a4d4a957e7a90354 favicon.ico
+9ecfcc8f0ead0bf3d2d7c39e084b88f41cc89a2e favicon.ico
+
+# React Native
+1a2178504072be1ebf305b98d597c299c4827725 ic_launcher.png
+82235d26102795c82e23d0aa59c2074009449bcd ic_launcher.png
+ca824b1bc429582b3814e6bacfdbbd00fdb929f5 ic_launcher.png
+d3e63b530ad9354fff71a89829f36ee15e13c1c1 ic_launcher.png
+db390841db6f957a841d24d5395bb0050d7c688b ic_launcher.png
+
+# React Router
+6eda863d14a6320299666eb57cf98fd0359d4af1 favicon.ico
+
+# SvelteKit
+3f5bb8f3a6a05b7ca68a62581d2dd5bc88812caf favicon.svg
+d9713edb53a3ac89093c21335a9bcecbc5f397bf favicon.svg
+
+# Tauri
+662d1e07612f24d6736b99824ba32ac6656e0581 icon.ico
+9f7637a4200b5c84d3c4621e1fa7d54aff702555 icon.png
+
+# Vite
+3f5bb8f3a6a05b7ca68a62581d2dd5bc88812caf favicon.svg
+de31bfeee80cd2c0fc8295d7b332e9bb0ef3a9bc favicon.svg
+
+# Vue
+c0605efed936ee2600284e6480521d06fa64f872 favicon.ico
+dcedbf303deb6cd0899d1136877f3ed91735c699 logo.svg
