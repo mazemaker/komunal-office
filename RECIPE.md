@@ -67,7 +67,20 @@ Herdr's main layout (0.1.20: `sheet-side` sidebar parts, `sheet-pane` headers wi
 ## `spaces-drop`: the Spaces list
 
 The Spaces part of Herdr's `sheet-side` mod, plus: a folder dropped on it opens as a new space
-(`space.new {folder}`), and "needs you" (a pill on the space, a bar above the list).
+(`space.new {folder}`), "needs you" (a pill on the space, a bar above the list), and project icons.
+
+- **Icons:** `icon.pl` takes the project's `.idea/icon.svg`, else ranks the icon files of the project the
+  first terminal is in (app icon, favicon, svg, logo; then those in `docs/`, `website/` and `.github/`). It
+  skips the ones from starter templates (`starters.txt`, by sha1), blank ones, banners and links out of the
+  project, and prefers one that fills its square. `image()` only shows files in the app's folder, so a 64px
+  copy without its see-through edges goes to `data/spaces-drop/icons`; a see-through drawing gets a light or
+  dark square behind it. Looked for when a space's folder changes, and every 10 minutes.
+- **Without `sips`** (Linux, Windows) `icon.pl` reads png and ico itself and copies svg, webp, jpg and gif as
+  they are. On Windows it runs with the `perl.exe` of Git for Windows, found from `git --exec-path`.
+- **The person's choice** is `shared("project.icons")`: `{ <repository or folder>: { icon: "<image path>" |
+  "none", repo } }`; in the home folder, which is no project, `shared("space.icons")`: `{ <space id>: … }`.
+  Colors (`space.colors`) are left alone.
+- **The space menu** is this mod as a popup (`props.menu`), not `sheet-side`'s, for its two icon items.
 
 ## `agents-cast`: the Agents list
 

@@ -25,7 +25,7 @@ https://github.com/user-attachments/assets/e8509cd0-cd12-4c57-b24b-94aa26af8427
 | **Tasks** (tab next to Activity) | Type your own tasks, or pin items from the lists your agents answer with. Tick them off, copy them, or put one into an agent's prompt. |
 | **Group Chat** (fourth tab) | Invite agents into a group, write once to all of them, and let them ask each other with @mentions. |
 | **Usage** (fifth tab) | How many tokens Claude Code, Codex, Hermes and Gemini CLI used in the last 5 hours, today and the last 7 days, a bar per day, the models behind it, and Codex's own limit bars with their reset time. |
-| **Spaces list** (left sidebar) | Drop a folder to open it as a space, and see which spaces need you. |
+| **Spaces list** (left sidebar) | Each space shows its project's own icon. Drop a folder to open it as a space, and see which spaces need you. |
 | **Agents list** (left sidebar) | Herdr's new agent list ("Agents 6", who needs you, Working / Done / Idle), with each agent's character face and what it is doing under its name. **Click a face** to pick another character. Claude Code's own sub-agents show as helpers under their agent. Above it, the Spaces list, search and fold button. |
 | **Character select** | An arcade-style window: the character large and animated, with its stats. ← → to browse, Enter to pick, Esc to close. Picking one another agent has swaps the two. |
 | **Tab bar and panes** | Herdr's new look: the active tab joins the terminal and takes the color of the program in it, pane headers show the folder and git branch, full-screen programs go edge to edge. **+** sits right after the last tab. |
@@ -56,7 +56,7 @@ still get a character and their status, without the details.
   proceed?"), its card under the office shows the question with **Yes** (Enter) and **Esc**. They
   appear while that terminal is on screen somewhere.
 - **Settings › Look**, while this layout is on: pane gaps, what the sidebar button does, space
-  marks (color dots or letters), helpers shown or folded, and the office panel, lounge chatter
+  marks (color dots or letters, for spaces without an icon), helpers shown or folded, and the office panel, lounge chatter
   and office cat on or off.
 - **Change the room:** the **Theme** chip on the office. Oak, Nordic, Walnut, Studio, Sakura,
   Midnight, Linen.
@@ -156,6 +156,8 @@ Everything stays on your computer (your agents still talk to their own providers
   tab: only the token counts, models and times are kept, never the text;
 - read graft's per-session files (`graft/.cache/session/*.json` in the folders your agents work in)
   and Token Optimizer's `trends.db` (read-only, with `sqlite3`) for the tokens they saved;
+- look for an icon in the folders of your spaces (`git ls-files`, or the file names of a folder that
+  isn't a repository) and keep a small copy, made with `sips` on macOS, in `data/spaces-drop/icons` in the app's folder;
 - open or show a file when you click it in **Files** or in a group chat;
 - send the paths of files you drop or pick in a group chat to its members;
 - keep your tasks, inbox, file list and group chats in the mod's local storage;
@@ -178,6 +180,17 @@ Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bul
 
 - **Drop a folder** from Finder onto the Spaces list to open it as a new space (a dropped file opens
   its folder).
+- **Project icons**: a space shows its project's app icon or favicon instead of a color dot. It
+  follows the folder of the space's first terminal, like the branch beside it. Icons that came with a
+  starter template (Expo, Next.js, Vite, Flutter, Tauri, …) are skipped. No icon found, an emoji at the
+  start of the name, or a space on another machine: it looks as before. Right-click a space to **choose**
+  another image or **hide** the icon; picking a color hides it too. The choice is kept for the project,
+  so it is still there when you close the space and open the project again.
+- **An icon for the whole team**: put it in the repository as `.idea/icon.svg` (or `icon.png`), where
+  JetBrains' IDEs look for one too. It comes before any other. If `.idea` is ignored, use these two lines
+  in `.gitignore` instead: `.idea/*` and `!.idea/icon.svg`.
+- Project icons are tested on macOS. On Linux and Windows they are read without `sips` and should work the
+  same, but nobody has tried them there yet; Windows needs Git for Windows, whose `perl` they use.
 - **Space rooms**: each space works in its own row of desks in the office, with its name on a plate
   (Settings > Look > Space rooms turns it off).
 - **Needs you**: spaces whose agents wait for an answer get a "needs you" pill, and a bar above the
