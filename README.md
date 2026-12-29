@@ -28,6 +28,7 @@ https://github.com/user-attachments/assets/e8509cd0-cd12-4c57-b24b-94aa26af8427
 | **Spaces list** (left sidebar) | Each space shows its project's own icon. Drop a folder to open it as a space, and see which spaces need you. |
 | **Agents list** (left sidebar) | Herdr's new agent list ("Agents 6", who needs you, Working / Done / Idle), with each agent's character face and what it is doing under its name. **Click a face** to pick another character. Claude Code's own sub-agents show as helpers under their agent. Above it, the Spaces list, search and fold button. |
 | **Character select** | An arcade-style window: the character large and animated, with its stats. ← → to browse, Enter to pick, Esc to close. Picking one another agent has swaps the two. |
+| **Image viewer** | **Cmd-click** (Ctrl-click on Linux and Windows) an image's path in a terminal to see it in a window, while the terminal stays usable. |
 | **Tab bar and panes** | Herdr's new look: the active tab joins the terminal and takes the color of the program in it, pane headers show the folder and git branch, full-screen programs go edge to edge. **+** sits right after the last tab. |
 
 ## Install
@@ -159,6 +160,8 @@ Everything stays on your computer (your agents still talk to their own providers
 - look for an icon in the folders of your spaces (`git ls-files`, or the file names of a folder that
   isn't a repository) and keep a small copy, made with `sips` on macOS, in `data/spaces-drop/icons` in the app's folder;
 - open or show a file when you click it in **Files** or in a group chat;
+- when you Cmd-click an image: read that terminal's text for other image paths, and link those images
+  (a copy, if they are on another disk) in `data/image-viewer` in the app's folder until the next one you open;
 - send the paths of files you drop or pick in a group chat to its members;
 - keep your tasks, inbox, file list and group chats in the mod's local storage;
 - talk only to `127.0.0.1` (an optional local Bullpen server), never to the internet.
@@ -173,7 +176,7 @@ Without it, **+** opens Herdr's own new menu.
 
 ## Remove
 
-Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat`, `mods/spaces-drop` from
+Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat`, `mods/spaces-drop`, `mods/image-viewer` from
 `~/.config/herdr-app/`, and switch to another layout.
 
 ## Spaces
@@ -195,6 +198,17 @@ Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bul
   (Settings > Look > Space rooms turns it off).
 - **Needs you**: spaces whose agents wait for an answer get a "needs you" pill, and a bar above the
   list jumps to the agent that has waited longest.
+
+## Images
+
+- **Cmd-click** (Ctrl-click on Linux and Windows) the path of a png, jpg, gif, webp, svg, bmp, ico or tiff,
+  and on macOS also heic and avif. The window stays open until you close it; drag it by its bar.
+- **← →** go through the other images that terminal printed. **+ − 0**, a pinch, or Cmd-scroll zoom and
+  fit; scroll or drag to move around; **Esc** closes. **Open** uses the system's app, **Show** its folder.
+- An image that was made again at the same path shows anew when you click it again.
+- An image that can't be shown here (broken, or in a terminal on another machine) opens as it did before.
+- For agents: print the full path, on one line. A bare file name isn't a link.
+- Tested on macOS only. Like the project icons, it needs `perl`.
 
 ## Credits
 

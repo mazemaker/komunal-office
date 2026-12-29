@@ -14,6 +14,7 @@ Herdr's main layout (0.1.20: `sheet-side` sidebar parts, `sheet-pane` headers wi
   shows `spaces-drop` (the sidebar's top and footer stay Herdr's `sheet-side`);
 - the `sheet` row gets a last child, column `bullpen-panel` (420 px, 44 to 900, behind the sheet's
   divider) holding block `bullpen-body` showing `bullpen`; a column so Pane gaps can round it;
+- `link_handlers`: `image-viewer`, so a Cmd-click on an image's path in a terminal shows it here;
 - options: Herdr's four (`pane_gaps`, whose `set` also rounds `bullpen-panel` like `panel`;
   `sidebar_button`; `space_marks`; `helpers`), then `office` (switch, off hides `bullpen-panel`),
   `office_banter`, `space_rooms` and `office_cat` (switches the mod reads with `layoutOptions()`).
@@ -97,3 +98,17 @@ Herdr's `sheet-tabs` mod (the active tab joins the sheet and takes the program's
 **+** opening herdr-chat's launcher when `mods/new-chat` is installed (a right click: Herdr's
 `new-menu`), else Herdr's `new-menu`. In a layout with a `chat-body` stack (herdr-chat's chat
 layout) it switches that stack between the chat and the tab's own panes.
+
+## `image-viewer`: images from a terminal
+
+A terminal link handler and the window it opens.
+
+- **`link.js`** gets the Cmd-click on an image's path. It reads the terminal's text (`hc read`, 200 lines above
+  the screen) for other image paths, has `image.pl` make them ready, and opens the window. When the clicked one
+  can't be shown it answers `"pass"`, so the system's app opens it.
+- **`image.pl`** reads each image's kind and size from its content and links it into `data/image-viewer`, since
+  `image()` only shows files in the app's folder. The link is named after the file's path, time and size, so a new
+  version is drawn anew; links of the window before are removed. heic, avif and very large images become a png with
+  `sips` (macOS); an svg gets a larger size, as it is drawn once and then stretched.
+- **`main.js`** is a window (`kind: "window"`, one at a time by its `key`), not a dialog: you can go on typing to the
+  agent while you look. It fits the image, and zooms at the pointer.

@@ -7,6 +7,9 @@
   },
   "type": "row",
   "preview": "layouts/komunal-office.svg",
+  "link_handlers": [
+    "image-viewer"
+  ],
   "options": {
     "pane_gaps": {
       "kind": "choice",

@@ -12,6 +12,7 @@
   and per model), and Codex's plan limits with their reset time.
 - Spaces list: each space shows its project's app icon or favicon, or the `.idea/icon.svg` a team shares.
   Right-click a space to choose another image or hide it; the choice is kept for the project.
+- Image viewer: Cmd-click (Ctrl-click) an image's path in a terminal to see it in a window beside it.
 - Usage tab: tokens saved by graft and Token Optimizer, today and in 7 days, in US dollars at list prices and as a share of Claude Code's tokens.
 
 ### Fixed

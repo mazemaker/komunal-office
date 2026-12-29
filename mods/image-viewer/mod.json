@@ -1,0 +1,7 @@
+{
+  "place": "none",
+  "title": "Image viewer",
+  "link_handlers": [
+    { "kind": "file", "pattern": "(?i)\\.(png|jpe?g|gif|webp|bmp|tiff?|ico|svg|heic|heif|avif)$" }
+  ]
+}
