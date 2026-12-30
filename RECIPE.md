@@ -112,3 +112,38 @@ A terminal link handler and the window it opens.
   `sips` (macOS); an svg gets a larger size, as it is drawn once and then stretched.
 - **`main.js`** is a window (`kind: "window"`, one at a time by its `key`), not a dialog: you can go on typing to the
   agent while you look. It fits the image, and zooms at the pointer.
+
+## `layout-host`: an Expo project on any device
+
+The control panel of Layout Host, a separate macOS app. Optional: `host.pl find` answers nothing without the app, and
+then there is no button.
+
+- **`tabs-chat`** asks `host.pl find` once per visit of a space whether its folder holds an Expo project, shows the
+  button, and opens the panel as a window (`kind: "window"`). Shared state: `layout-host.project` (its folder),
+  `layout-host.open`, `layout-host.at` (under the button). In a space without a project the window closes, and comes
+  back in one with it.
+- **`main.js`** never polls. `host.pl wait` sleeps on the notification `io.screenagers.layout.state`, whose number holds
+  the device, orientation, appearance, zoom, hinge and Metro's port; every control answers with a notification of its own.
+  Nothing runs while the panel is closed.
+- **`host.pl`** also compares the project's pods with the ones Layout Host was built with, finds a free port, and opens the
+  project behind the other windows. Metro gets `nice -n 10` and three workers: as fast here as its own choice, at half
+  the memory.
+
+## `app-window`: a Mac app at any size
+
+A panel that builds a project's Mac app and opens it at a size, and a window with one screen at every size. Optional:
+without a description in `data/app-window` there is no button.
+
+- **`tabs-chat`** treats it like `layout-host`: its `TOOLS` lists both, with the helper that finds the project. A space
+  gets one button, for the first that finds something. Shared state: `app-window.project`, `app-window.open`, `app-window.at`.
+- **`app.pl`** does the work. `find` matches a space's folder with the descriptions; `build` runs in the tab and holds a lock
+  on `data/app-window/<name>/build`, so a build that was killed isn't taken for one that runs, and ends with `done`,
+  `failed` or `unopened` in it; `open` copies the app (`cp -c`, which takes no room on the same disk) and opens it with
+  `open -g -n`, so a build never writes over the program that runs.
+- **`parts.js`** follows the project with `app.pl wait`, which looks twice a second at the process, the build and the
+  newest source file, and answers when one changed. It ran at 0.4% of one core here, and only while a window is open.
+- **`select.js`** is the size dropdown: a `Popup` under its button. The kit draws no list and moves no mark, so the arrow
+  keys, Enter and Esc are handled there. `layout-host` has the same file for its devices, as each mod works without the
+  other: change both.
+- **`pictures.js`** draws each size's outline first, at the place its picture gets. Up to half the cores make pictures at
+  the same time. Each run has a folder of its own, since Herdr keeps an image by its path; the last three stay.

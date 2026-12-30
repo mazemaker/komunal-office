@@ -163,6 +163,11 @@ Everything stays on your computer (your agents still talk to their own providers
 - when you Cmd-click an image: read that terminal's text for other image paths, and link those images
   (a copy, if they are on another disk) in `data/image-viewer` in the app's folder until the next one you open;
 - send the paths of files you drop or pick in a group chat to its members;
+- only where Layout Host is installed: look for an Expo project in the shown space's folder, and, while its panel is
+  open, see which Metro serves it; start Metro in a tab when you press **Start Metro and open**;
+- only for projects you described in `data/app-window`: see when their code last changed while the panel is open, and run
+  the build and picture commands you wrote there when you press the buttons (the pictures also after each build while
+  their window is open). A copy of the built app and the last pictures stay in `data/app-window`;
 - keep your tasks, inbox, file list and group chats in the mod's local storage;
 - talk only to `127.0.0.1` (an optional local Bullpen server), never to the internet.
 
@@ -176,8 +181,8 @@ Without it, **+** opens Herdr's own new menu.
 
 ## Remove
 
-Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat`, `mods/spaces-drop`, `mods/image-viewer` from
-`~/.config/herdr-app/`, and switch to another layout.
+Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bullpen`, `mods/agents-cast`, `mods/tabs-chat`, `mods/spaces-drop`, `mods/image-viewer`, `mods/layout-host`, `mods/app-window` from
+`~/.config/herdr-app/`, and switch to another layout. Your project descriptions are in `data/app-window`.
 
 ## Spaces
 
@@ -209,6 +214,60 @@ Delete `layouts/komunal-office.json`, `layouts/komunal-office.svg` and `mods/bul
 - An image that can't be shown here (broken, or in a terminal on another machine) opens as it did before.
 - For agents: print the full path, on one line. A bare file name isn't a link.
 - Tested on macOS only. Like the project icons, it needs `perl`.
+
+## Layout Host (optional)
+
+Layout Host is a separate macOS app that shows an Expo project on an iPhone, iPhone Duo or iPad of any size, without
+the iOS Simulator. It isn't published yet; without it in `~/Developer/expo-layout-mac` nothing of this shows.
+
+- Spaces with an Expo project get a **Layout Host** button at the right of the tab bar. Its panel starts Metro, opens
+  the project, and switches the device, hinge, orientation, appearance and zoom.
+- It is made for working on something else meanwhile: Layout Host opens behind Herdr and never takes the keyboard, it
+  is silent unless it is in front, and Metro runs in its own tab at a low priority with three workers.
+- The panel says so when a project can't open: another Expo SDK, or native modules Layout Host wasn't built with.
+
+## App window (optional, macOS)
+
+For an app that also builds as a Mac app, like a SwiftUI one: see it at the size of a phone or a tablet without the iOS
+Simulator, while you go on working. Its spaces get an **App window** button at the right of the tab bar.
+
+- **Build and open** builds in a tab of its own, at a low priority, and opens the app behind Herdr without taking the
+  keyboard. The tab closes when the build is done, and stays with the output when it fails. A new build starts the app
+  over: there is no hot reload.
+- **Size** is the size it opens at. Another one starts an open app over at that size. The app that opens is a copy: an
+  app you opened yourself is left alone.
+- **See every size** shows one screen at every size, side by side, from the app's own pictures. No window opens. They
+  are taken again after each build. Click one to see it alone, **← →** for the next, **Esc** to go back.
+
+Describe a project in `~/.config/herdr-app/data/app-window/<any name>.json`. Commands are only run from there, never from
+a file in a repository:
+
+```json
+{
+  "name": "Notes",
+  "folder": "~/Developer/notes",
+  "build": "./build-mac.sh",
+  "app": "build/Notes.app",
+  "open": ["-device", "{size}"],
+  "sizes": [
+    { "id": "phone", "name": "iPhone", "w": 402, "h": 874, "radius": 55 },
+    { "id": "tablet", "name": "iPad", "w": 820, "h": 1180, "radius": 18 }
+  ],
+  "picture": [".build/release/Notes", "--picture", "{out}", "{size}", "{steps}"],
+  "screens": [
+    { "name": "Home", "steps": ["home"] },
+    { "name": "Settings", "steps": ["home", "settings"] }
+  ]
+}
+```
+
+- `folder` and `app` are needed; the rest is for what you want to use. `app` is where the build leaves it, in `folder`.
+- `open`: the arguments your app reads to pick its window's size, with `{size}` for the size's `id`.
+- `picture`: a program, run in `folder`, that saves a png in `{out}` and ends. `{steps}` becomes the screen's `steps`.
+  When it prints something, its last line stands under the picture.
+- `sources`: what counts as code, `["Package.swift", "Sources"]` when left out. `shownIn`: other folders whose spaces get
+  the button too.
+- `perl ~/.config/herdr-app/mods/app-window/app.pl list` says what is wrong with a description.
 
 ## Credits
 

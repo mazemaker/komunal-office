@@ -13,6 +13,10 @@
 - Spaces list: each space shows its project's app icon or favicon, or the `.idea/icon.svg` a team shares.
   Right-click a space to choose another image or hide it; the choice is kept for the project.
 - Image viewer: Cmd-click (Ctrl-click) an image's path in a terminal to see it in a window beside it.
+- Layout Host button (only where that app is installed): opens a space's Expo project on any iPhone or iPad size,
+  behind the other windows, and switches the device from a small panel.
+- App window button (only for projects you describe in a file): builds a Mac app and opens it at the size you pick, behind
+  the other windows, and shows one of its screens at every size without opening it.
 - Usage tab: tokens saved by graft and Token Optimizer, today and in 7 days, in US dollars at list prices and as a share of Claude Code's tokens.
 
 ### Fixed

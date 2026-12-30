@@ -3,13 +3,18 @@
 // layout a plain terminal tab shows its own TUI, an agent's tab the agent-chat mod.
 import { View, div, svg, image } from "gpui-kit";
 import { Button, h_flex, Scrollbar, ScrollHandle } from "gpui-base";
-import { spaces, panes, agents, checking, run, openOverlay, theme, window, shared, setShared, layout, settings, readTextFile, appHome } from "herdr";
+import { spaces, panes, agents, checking, exec, run, openOverlay, closeOverlay, theme, window, shared, setShared, layout, settings, readTextFile, appHome } from "herdr";
 import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode, railWidth, sidebarMode, sidebarWidthKey, resizeSidebar, rememberWidth, toggleSidebar, hideSidebar, showSidebar } from "./sidebar.js";
 
 
 // Same as the agents mod: drops a status glyph, keeps a leading bracket or quote.
 const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}]+/u, "").replace(/^\[ [!.] \] /, "").trim();
 const TAB_HEIGHT = 35;
+// Mods with a button at the right of the bar, only in spaces with a project they can open; the first that has one gets it.
+const TOOLS = [
+  { mod: "app-window", helper: "app.pl", label: "App window", icon: "window.svg" },
+  { mod: "layout-host", helper: "host.pl", label: "Layout Host", icon: "host.svg" },
+];
 
 // A tab Herdr named (unnamed, or after its program) follows its agent's live
 // title, as the agents list does; a name the person gave stays.
@@ -60,6 +65,15 @@ export default class Tabs extends View {
     this.chatLauncher = false;
     if (!checking()) cx.spawn(async (cx) => {
       try { this.chatLauncher = (await readTextFile(appHome() + "/mods/new-chat/mod.json")) != null; } catch { this.chatLauncher = false; }
+      cx.notify();
+    });
+    // the installed ones of TOOLS: a button in spaces with a project they can open
+    this.tools = [];
+    this.projects = new Map();   // a space's folder -> { tool, folder } of its project, null without one, undefined while asked
+    if (!checking()) cx.spawn(async (cx) => {
+      for (const tool of TOOLS) {
+        try { if (await readTextFile(`${appHome()}/mods/${tool.mod}/mod.json`) != null) this.tools.push(tool); } catch { /* not installed */ }
+      }
       cx.notify();
     });
     this.pressed = null;
@@ -160,6 +174,46 @@ export default class Tabs extends View {
     }
   }
 
+  // A tool's panel is a window: it shows while it's switched on ("<mod>.open") and the space has a project for it, and
+  // is told which one by "<mod>.project". Returns the tool this space gets a button for, or null.
+  syncTool(space, allPanes, cx) {
+    if (!this.tools.length || !space) return null;
+    const tabs = new Set(space.tabs.map(tab => tab.id));
+    const cwd = space.machine ? null : allPanes.find(p => tabs.has(p.tab) && p.cwd)?.cwd ?? space.folder ?? null;
+    // Asked once per visit of a space, so a project made meanwhile is found; until the answer the last one holds.
+    if (cwd && (!this.projects.has(cwd) || this.toolSpace !== space.id)) {
+      if (!this.projects.has(cwd)) this.projects.set(cwd, undefined);
+      cx.spawn(async (cx) => {
+        let found = null;
+        for (const tool of this.tools) {
+          try {
+            const { folder } = JSON.parse((await exec("/usr/bin/perl", [`${appHome()}/mods/${tool.mod}/${tool.helper}`, "find", cwd])).stdout);
+            if (folder) { found = { tool, folder }; break; }
+          } catch { /* no helper: no button */ }
+        }
+        const was = this.projects.get(cwd);
+        if (was !== undefined && was?.folder === found?.folder && was?.tool === found?.tool) return;
+        this.projects.set(cwd, found);
+        cx.notify();
+      });
+    }
+    this.toolSpace = space.id;
+    const project = cwd ? this.projects.get(cwd) : null;
+    if (project === undefined) return null;
+    const mod = project?.tool.mod;
+    if (mod && shared(`${mod}.project`) !== project.folder) setShared(`${mod}.project`, project.folder);
+    const want = mod && shared(`${mod}.open`) === true ? mod : null;
+    if (want !== this.toolShown) {
+      this.toolShown = want;
+      cx.timer.after(0, () => {   // a window can't be opened while drawing
+        if (this.toolWindow) closeOverlay(this.toolWindow);
+        const mod = this.toolShown;
+        this.toolWindow = mod ? openOverlay({ mod, kind: "window", key: mod, at: shared(`${mod}.at`) ?? undefined }) : null;
+      });
+    }
+    return project?.tool ?? null;
+  }
+
   // The chat layout's work area is a stack: agent-chat ("chat") for a tab with an agent or a herdr-chat
   // chat, the tab's own panes ("chat-term") for a plain terminal (its TUI as is). A tab is judged when
   // its panes first show; a terminal tab whose agent shows up within 3 s (one started from Herdr's menu)
@@ -215,8 +269,9 @@ export default class Tabs extends View {
     const captionWidth = w?.buttons && compact ? 3 * 20 + 2 * 4 : captions;
     const tabRoom = rowWidth - left - right - restore - captionWidth - 28;
     // Keep room for the active tab before giving any of it to the panels.
-    const panelWidths = (enabled.includes("files") ? 64 : 0) + (enabled.includes("changes") ? 86 : 0);
-    const iconWidths = enabled.filter(panel => panel === "files" || panel === "changes").length * 32;
+    const tool = this.syncTool(space, allPanes, cx);
+    const panelWidths = (enabled.includes("files") ? 64 : 0) + (enabled.includes("changes") ? 86 : 0) + (tool ? 112 : 0);
+    const iconWidths = (enabled.filter(panel => panel === "files" || panel === "changes").length + (tool ? 1 : 0)) * 32;
     const panelLabels = tabRoom >= 110 + panelWidths;
     const panelIcons = panelLabels || tabRoom >= 110 + iconWidths;
     const tabWidth = tabRoom - (panelLabels ? panelWidths : panelIcons ? iconWidths : 0);
@@ -272,14 +327,21 @@ export default class Tabs extends View {
     const panel = findNode(root, "panel"), body = findNode(root, "panel-body");
     this.syncPanel(space, panel, body, enabled, cx);
     this.syncView(root, shown[active]);
+    const barButton = (id, label, icon, on, press, action) => h_flex().id(`panel-${id}`).h(28).px(9).gap(6).flex_none().items_center().rounded(7)
+      .accessibility_label(label).when(!panelLabels, el => el.tooltip(label))
+      .text_size(12.5).when(on, el => el.bg(t.selected)).text_color(on ? t.foreground : t.muted)
+      .hover(s => s.bg(t.hover)).on_mouse_down("left", press)
+      .on_click(action).child(svg(icon).size(14)).when(panelLabels, el => el.child(label));
     const panelButton = (id, label, icon) => {
       const on = panel && !panel.hidden && body?.active === id;
-      return h_flex().id(`panel-${id}`).h(28).px(9).gap(6).flex_none().items_center().rounded(7)
-        .accessibility_label(label).when(!panelLabels, el => el.tooltip(label))
-        .text_size(12.5).when(on, el => el.bg(t.selected)).text_color(on ? t.foreground : t.muted)
-        .hover(s => s.bg(t.hover)).on_mouse_down("left", stop)
-        .on_click((_e, cx) => this.choosePanel(space, on ? null : id, cx)).child(svg(icon).size(14)).when(panelLabels, el => el.child(label));
+      return barButton(id, label, icon, on, stop, (_e, cx) => this.choosePanel(space, on ? null : id, cx));
     };
+    // Its window opens under the button, their right edges in line, and stays where it is dragged to.
+    const toolButton = ({ mod, label, icon }) => barButton(mod, label, `mods/${mod}/${icon}`, shared(`${mod}.open`) === true, (e, cx) => {
+      cx.stop_propagation();
+      const b = e.bounds;
+      if (b) setShared(`${mod}.at`, { x: Math.max(8, Math.round(b.x + b.width - 300 * settings().zoom)), y: Math.round(b.y + b.height + 8) });
+    }, () => setShared(`${mod}.open`, shared(`${mod}.open`) !== true));
     const windowIcon = name => svg(`mods/tabs-chat/win-${name}.svg`).size(windows && !compact ? 16 : 14);
     const captionSize = compact ? 20 : windows ? 28 : 22;
     return h_flex().id("sheet-tab-row").relative().size_full().min_w(0).pl(left).pr(right)
@@ -310,6 +372,7 @@ export default class Tabs extends View {
       .child(h_flex().h(TAB_HEIGHT).self_end().flex_none().items_center()
         .when(panelIcons && enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
         .when(panelIcons && enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
+        .when(tool && panelIcons, el => el.child(toolButton(tool)))
         .when(w?.buttons, el => el.child(h_flex().ml(compact ? 0 : 16).gap(compact ? 4 : 8).flex_none()
           .child(button("minimize", windowIcon("min"), "Minimize", () => run("window.minimize"), !windows, captionSize))
           .child(button("maximize", windowIcon(w.maximized ? "restore" : "max"), w.maximized ? "Restore" : "Maximize", () => run("window.maximize"), !windows, captionSize))
